@@ -12,7 +12,10 @@ public class GameEvent : ScriptableObject
     /// </summary>
     private void Raise()
     {
-
+        for(int i =0; i < listeners.Count; i++)
+        {
+            listeners[i].OnInvoke();
+        }
     }
 
     #region Listener Manager
@@ -21,7 +24,7 @@ public class GameEvent : ScriptableObject
     /// Register listener from GameEventListener
     /// </summary>
     /// <param name="listener"></param>
-    private void RegisterListener(GameEventListener listener) 
+    public void RegisterListener(GameEventListener listener) 
     {   
         if(listeners.Contains(listener))
         {
@@ -33,7 +36,7 @@ public class GameEvent : ScriptableObject
     /// Unregister listener (remove) from GameEventListener
     /// </summary>
     /// <param name="listener"></param>
-    private void UnregisterListener(GameEventListener listener)
+    public void UnregisterListener(GameEventListener listener)
     {
         if(listeners.Contains(listener))
         {
