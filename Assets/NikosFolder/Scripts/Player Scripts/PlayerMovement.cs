@@ -36,6 +36,6 @@ public class PlayerMovement : MonoBehaviour
         Vector3 move = new Vector3(moveInput.x,0,moveInput.y);
         rb.MovePosition(rb.position + move * speed * Time.deltaTime);
         Quaternion targetRotation = Quaternion.LookRotation(move);
-        transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, speed);
+        transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, speed*Time.deltaTime);
     }
 }
