@@ -1,15 +1,15 @@
 {
     "version": 1,
-    "name": "PlayerInput_System",
+    "name": "PlayerInput",
     "maps": [
         {
-            "name": "Gameplay",
-            "id": "074c144a-8b33-4df6-a946-4f1b6a0edcfb",
+            "name": "Player",
+            "id": "00945ada-e089-4791-aec6-f317b0c36725",
             "actions": [
                 {
                     "name": "New action",
                     "type": "Button",
-                    "id": "2ade5f17-f5b7-4e55-ab6f-a5ad59cc1e15",
+                    "id": "be63dfe6-5cd9-4fc4-b709-58ad4304b3c7",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -17,18 +17,18 @@
                 },
                 {
                     "name": "Movement",
-                    "type": "PassThrough",
-                    "id": "d4acfc23-beef-4001-87aa-ceb2b5716c7c",
-                    "expectedControlType": "Vector2",
+                    "type": "Value",
+                    "id": "175e6acf-f1a4-4351-ae00-81496ea1a50d",
+                    "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
-                    "initialStateCheck": false
+                    "initialStateCheck": true
                 }
             ],
             "bindings": [
                 {
                     "name": "",
-                    "id": "45d92ec5-ff2c-4ee4-8304-c625f562de59",
+                    "id": "df52d39d-dc15-48fe-a1f9-bf04c7ef6eac",
                     "path": "",
                     "interactions": "",
                     "processors": "",
@@ -38,8 +38,8 @@
                     "isPartOfComposite": false
                 },
                 {
-                    "name": "2D Vector",
-                    "id": "34ec17b6-24fe-4e00-9e4c-681cf0863b8d",
+                    "name": "WASD",
+                    "id": "d66cc1db-0910-4f73-9e38-2f4348f9d4c7",
                     "path": "2DVector",
                     "interactions": "",
                     "processors": "",
@@ -50,7 +50,7 @@
                 },
                 {
                     "name": "up",
-                    "id": "858cc63e-501b-4fb4-bea5-aff4bd4af60c",
+                    "id": "552c9733-bf36-4a92-b761-4f4de6733081",
                     "path": "<Keyboard>/w",
                     "interactions": "",
                     "processors": "",
@@ -61,7 +61,7 @@
                 },
                 {
                     "name": "down",
-                    "id": "c405be95-f514-41aa-9a63-0c648750b89a",
+                    "id": "a75218d7-d9d6-49c0-b464-a30e2d648938",
                     "path": "<Keyboard>/s",
                     "interactions": "",
                     "processors": "",
@@ -72,7 +72,7 @@
                 },
                 {
                     "name": "left",
-                    "id": "40d57d38-f69c-4d45-9b93-34fff5edc18c",
+                    "id": "d26dadb3-df96-4846-8aea-8c4cbd16e6c5",
                     "path": "<Keyboard>/a",
                     "interactions": "",
                     "processors": "",
@@ -83,7 +83,7 @@
                 },
                 {
                     "name": "right",
-                    "id": "3d1112d2-045e-4d7e-b9f1-ae29ee5e6d8a",
+                    "id": "384ea5b9-779b-4462-8adc-f9dde5ad41ed",
                     "path": "<Keyboard>/d",
                     "interactions": "",
                     "processors": "",
