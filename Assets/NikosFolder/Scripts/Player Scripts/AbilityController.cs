@@ -15,27 +15,27 @@ public class AbilityController : MonoBehaviour
     }
 
     // Update is called once per frame
-    void Update()
-    {
-        if (Input.GetKeyDown(KeyCode.H))
-        {
-            currentAbility = AbilitiesState.CatTransformation;
-        }
-        else if (Input.GetKeyDown(KeyCode.J))
-        {
-            currentAbility = AbilitiesState.BearTrasformation;
-        }
+    //void Update()
+    //{
+    //    if (Input.GetKeyDown(KeyCode.H))
+    //    {
+    //        currentAbility = AbilitiesState.CatTransformation;
+    //    }
+    //    else if (Input.GetKeyDown(KeyCode.J))
+    //    {
+    //        currentAbility = AbilitiesState.BearTrasformation;
+    //    }
 
-        switch(currentAbility) 
-        {
-            case AbilitiesState.CatTransformation:
-                player.gameObject.transform.localScale = new Vector3(0.3f, 0.3f, 0.3f);
-                     break;
-            case AbilitiesState.BearTrasformation:
-                player.gameObject.transform.localScale = new Vector3(1.4f, 1.4f, 1.4f);
-                break;
-        }
-    }
+    //    switch(currentAbility) 
+    //    {
+    //        case AbilitiesState.CatTransformation:
+    //            player.gameObject.transform.localScale = new Vector3(0.3f, 0.3f, 0.3f);
+    //                 break;
+    //        case AbilitiesState.BearTrasformation:
+    //            player.gameObject.transform.localScale = new Vector3(1.4f, 1.4f, 1.4f);
+    //            break;
+    //    }
+    //}
 }
 
 enum AbilitiesState
