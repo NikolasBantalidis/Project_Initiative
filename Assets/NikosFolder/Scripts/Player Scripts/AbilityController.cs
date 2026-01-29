@@ -1,10 +1,26 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class AbilityController : MonoBehaviour
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
+
+    [Header("Input Actions")]
+    [SerializeField] private InputAction transformBearAction;
+    [SerializeField] private InputAction transformCatAction;
+    [SerializeField] private InputAction transformHumanAction;
+
+    [Header("Player")]
+    [SerializeField] private Transform player;
+
+    [Header("Scales")]
+    [SerializeField] private Vector3 humanScale = Vector3.one;
+    [SerializeField] private Vector3 bearScale = new Vector3(1.4f,1.4f,1.4f);
+    [SerializeField] private Vector3 catScale = new Vector3(0.3f,0.3f,0.3f);
+    
     private AbilitiesState currentAbility = AbilitiesState.HumanTransformation;
-    [SerializeField] private GameObject player;
+    public event System.Action<AbilitiesState> AbilityChanged;
+
     private void Awake()
     {
 
@@ -14,31 +30,72 @@ public class AbilityController : MonoBehaviour
         Debug.Log($"Current State {currentAbility}");
     }
 
-    // Update is called once per frame
-    //void Update()
-    //{
-    //    if (Input.GetKeyDown(KeyCode.H))
-    //    {
-    //        currentAbility = AbilitiesState.CatTransformation;
-    //    }
-    //    else if (Input.GetKeyDown(KeyCode.J))
-    //    {
-    //        currentAbility = AbilitiesState.BearTrasformation;
-    //    }
+    private void OnEnable()
+    {
+        transformHumanAction.Enable();
+        transformCatAction.Enable();
+        transformBearAction.Enable();
 
-    //    switch(currentAbility) 
-    //    {
-    //        case AbilitiesState.CatTransformation:
-    //            player.gameObject.transform.localScale = new Vector3(0.3f, 0.3f, 0.3f);
-    //                 break;
-    //        case AbilitiesState.BearTrasformation:
-    //            player.gameObject.transform.localScale = new Vector3(1.4f, 1.4f, 1.4f);
-    //            break;
-    //    }
-    //}
+        transformBearAction.performed += OnTransformBear;
+        transformHumanAction.performed += OnTransformHuman;
+        transformCatAction.performed += OnTransformCat;
+    }
+
+    private void OnDisable()
+    {
+        transformHumanAction.Disable();
+        transformCatAction.Disable();
+        transformBearAction.Disable();
+
+        transformBearAction.performed -= OnTransformBear;
+        transformHumanAction.performed -= OnTransformHuman;
+        transformCatAction.performed -= OnTransformCat;
+
+    }
+
+
+    private void OnTransformBear(InputAction.CallbackContext context)
+    {
+        SetAbility(AbilitiesState.BearTrasformation);
+    }
+
+    private void OnTransformCat(InputAction.CallbackContext context)
+    {
+        SetAbility(AbilitiesState.CatTransformation);
+    }
+    private void OnTransformHuman(InputAction.CallbackContext context)
+    {
+        SetAbility(AbilitiesState.HumanTransformation);
+    }
+
+    private void SetAbility(AbilitiesState  newAbility)
+    {
+        if(currentAbility == newAbility) return;
+
+        currentAbility = newAbility;
+        AbilityChanged?.Invoke(currentAbility);
+        ApplyAbility(currentAbility);
+    }
+
+    private void ApplyAbility(AbilitiesState ability)
+    {
+        if(ability == AbilitiesState.HumanTransformation)
+        {
+            player.localScale = humanScale;
+        }
+        else if (ability == AbilitiesState.BearTrasformation)
+        {
+            player.localScale = bearScale;
+        }
+        else if(ability == AbilitiesState.CatTransformation)
+        {
+            player.localScale = catScale;
+        }
+    }
+
 }
 
-enum AbilitiesState
+public enum AbilitiesState
 {
     HumanTransformation,
     BearTrasformation,
