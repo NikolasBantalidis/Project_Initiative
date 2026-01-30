@@ -5,6 +5,7 @@ public class CatsAI : MonoBehaviour
 {
     [SerializeField] private GameObject cat;
     [SerializeField] private TMP_Text catsName;
+    [SerializeField] private TMP_Text catDialogue;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -20,7 +21,10 @@ public class CatsAI : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
-            catsName.text = "Mischevious Named Cat";
+            catsName.gameObject.SetActive(true);
+            catDialogue.gameObject.SetActive(true);
+            catsName.text = "Deceitful Cat";
+            catDialogue.text = "\nThe correct portal is to the left";
             Debug.Log($" The cat is called : {catsName}");
         }
     }
