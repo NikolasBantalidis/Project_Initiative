@@ -9,7 +9,7 @@ public class InteractionControl : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
-            panel.gameObject.SetActive(false);
+            panel.gameObject.SetActive(true);
             Debug.Log("Interaction Started");
         }
     }
@@ -19,6 +19,7 @@ public class InteractionControl : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             panel.gameObject.SetActive(false);
+            Destroy(panel);
             Debug.Log("Interaction Ended");
         }
     }

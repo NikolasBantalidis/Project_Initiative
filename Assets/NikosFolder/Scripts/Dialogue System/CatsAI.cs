@@ -42,6 +42,6 @@ public class CatsAI : MonoBehaviour
 
     private void OnTriggerExit(Collider other)
     {
-        Destroy(cat);
+        catTextGeneral.gameObject.SetActive(false);
     }
 }
