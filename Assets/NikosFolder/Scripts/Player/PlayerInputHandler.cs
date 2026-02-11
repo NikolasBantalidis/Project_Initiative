@@ -5,12 +5,7 @@ using UnityEngine.InputSystem;
 public class PlayerInputHandler : MonoBehaviour
 {
     [SerializeField] private InputActionReference moveAction;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-
-
-    public event Action<Vector2> moveChanged;
-
-    private Vector2 moveValue { get; set; }
+    public event Action clickToMoveInstatiated;
 
     #region OnEnable & OnDisable
     private void OnEnable()
@@ -32,6 +27,8 @@ public class PlayerInputHandler : MonoBehaviour
         if (moveAction != null)
         {
             moveAction.action.Enable();
+            Debug.Log($"{moveAction.action.enabled}");
+            Debug.Log($"{moveAction.action.controls.Count}");
         }
     }
 
@@ -59,6 +56,6 @@ public class PlayerInputHandler : MonoBehaviour
     private void OnMove(InputAction.CallbackContext context)
     {
         bool pressed = context.ReadValueAsButton();
-        moveChanged?.Invoke(moveValue);
+        if(pressed) clickToMoveInstatiated?.Invoke();
     }
 }
