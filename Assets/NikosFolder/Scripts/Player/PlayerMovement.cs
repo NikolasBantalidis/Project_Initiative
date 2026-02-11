@@ -7,7 +7,7 @@ public class PlayerMovement : MonoBehaviour
     #region SerializeFields private
     [SerializeField] private PlayerInputHandler inputHandler;
     [SerializeField] private float speed;
-   [SerializeField] private NavMeshAgent agent;
+    [SerializeField] private NavMeshAgent agent;
     #endregion
 
     #region Private variables
@@ -32,17 +32,11 @@ public class PlayerMovement : MonoBehaviour
     private void OnEnable()
     {
         inputHandler.clickToMoveInstatiated += OnMouseMovementClick;
-        Debug.Log("I am getting enabled on Player Movement");
     }
 
     private void OnDisable()
     {
         inputHandler.clickToMoveInstatiated -= OnMouseMovementClick;
-    }
-
-    private void Start()
-    {
-        
     }
 
     private void FixedUpdate()
@@ -76,7 +70,6 @@ public class PlayerMovement : MonoBehaviour
     private void OnMouseMovementClick()
     {
       haveIClicked = true;
-        Debug.Log("OnMouseMovementClick has been called");
     }
 
     #endregion
