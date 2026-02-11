@@ -15,42 +15,50 @@ public class PlayerInputHandler : MonoBehaviour
     #region OnEnable & OnDisable
     private void OnEnable()
     {
-        
+        EnableActions();
+        SubscribeCallbacks();
     }
 
     private void OnDisable()
     {
-        
+        DisableActions();
+        UnsubscribeCallbacks();
     }
     #endregion
 
     #region Enable & Disable Actions
     private void EnableActions()
     {
-
+        if (moveAction != null)
+        {
+            moveAction.action.Enable();
+        }
     }
 
     private void DisableActions()
     {
-
+        if (moveAction != null)
+        {
+            moveAction.action.Disable();
+        }
     }
     #endregion
 
     #region Subscribe & Unsubscribe Callbacks
     private void SubscribeCallbacks()
     {
-
+        moveAction.action.performed += OnMove;
     }
 
     private void UnsubscribeCallbacks()
     {
-
+        moveAction.action.performed -= OnMove;
     }
     #endregion
 
     private void OnMove(InputAction.CallbackContext context)
     {
-        moveValue = context.ReadValue<Vector2>();
+        bool pressed = context.ReadValueAsButton();
         moveChanged?.Invoke(moveValue);
     }
 }

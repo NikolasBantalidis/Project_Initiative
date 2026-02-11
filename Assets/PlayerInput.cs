@@ -94,7 +94,7 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
             ""actions"": [
                 {
                     ""name"": ""Movement"",
-                    ""type"": ""Value"",
+                    ""type"": ""Button"",
                     ""id"": ""175e6acf-f1a4-4351-ae00-81496ea1a50d"",
                     ""expectedControlType"": """",
                     ""processors"": """",

@@ -13,6 +13,8 @@ public class PlayerMovement : MonoBehaviour
     private Camera cam;
     private Vector2 moveInput;
     private Vector3 startPosition;
+    private LayerMask mask = 6;
+    private bool haveIClicked = false;
     #endregion
 
     private void Awake()
@@ -50,18 +52,18 @@ public class PlayerMovement : MonoBehaviour
     {
         Ray ray = cam.ScreenPointToRay(Mouse.current.position.ReadValue());
         RaycastHit hit;
-        Vector3 currentVelocity = rb.linearVelocity;
-        Vector3 move = new Vector3(moveInput.x * speed, moveInput.y * speed, 0f);
-        if (Physics.Raycast(transform.position,transform.TransformDirection(Vector3.forward*-1),out hit, 100f)) 
+        bool didIHit = Physics.Raycast(ray, out hit, mask);
+        if (didIHit && haveIClicked)
         {
-
-            rb.linearVelocity = new Vector3(move.x, currentVelocity.y, 0f);
+           gameObject.transform.position = Vector3.MoveTowards(gameObject.transform.position,hit.point,speed*Time.deltaTime);
+           // rb.MovePosition(hit.point);
+           Debug.Log($"hit point position is : {hit.point}");
         }
     }
 
-    private void OnMovementValueChanged(Vector2 value)
+    private void OnMouseMovementClick()
     {
-        moveInput = value;
+      haveIClicked = true;
     }
 
     #endregion
