@@ -1,16 +1,57 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class CombatTurn_EventSystem : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+
+    [SerializeField] private InGameEvent_InputHandler startTurnBaseMode;
+
+    //Maybe have this in mind later? maxMS? for each player round ? 
+    private float speed;
+
+    private bool keyboardStartPressed;
+    private bool keyboardEndPressed;
+
+
+    private void OnEnable()
+    {
+      startTurnBaseMode.ButtonStartPressed += OnKeyboardStartPressed;
+      startTurnBaseMode.ButtonStartPressed += OnKeyboardEndPressed;
+    }
+
+    private void OnDisable()
+    {
+        startTurnBaseMode.ButtonStartPressed -= OnKeyboardStartPressed;
+        startTurnBaseMode.ButtonStartPressed -= OnKeyboardEndPressed;
+    }
+
+
+    //Propably will add this later for each combat round? 
+    //Will see 
+    private void Update()
     {
         
     }
 
-    // Update is called once per frame
-    void Update()
+    private void EachTurnCycle()
     {
-        
+        if (keyboardStartPressed)
+        {
+            //Put The Player On Turn base mode
+        }
+        else if(keyboardEndPressed) 
+        {
+
+        }
+    }
+
+    private void OnKeyboardStartPressed()
+    {
+        keyboardStartPressed = true;
+    }
+
+    private void OnKeyboardEndPressed()
+    {
+        keyboardEndPressed = true;
     }
 }

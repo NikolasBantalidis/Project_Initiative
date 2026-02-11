@@ -5,8 +5,11 @@ using UnityEngine.InputSystem;
 public class InGameEvent_InputHandler : MonoBehaviour
 {
     [Header("Gameplay Input Action References")]
-    [SerializeField] private InputActionReference turnBaseMode;
-    public event Action ButtonPressed;
+    [SerializeField] private InputActionReference turnBaseModeStart;
+    [SerializeField] private InputActionReference turnBaseModeEnd;
+
+    public event Action ButtonStartPressed;
+    public event Action ButtonEndPressed;
 
     #region Enable & Disable 
 
@@ -28,12 +31,12 @@ public class InGameEvent_InputHandler : MonoBehaviour
 
     private void EnableAction()
     {
-        turnBaseMode.action.Enable();
+        turnBaseModeStart.action.Enable();
     }
 
     private void DisableAction()
     {
-        turnBaseMode.action.Disable();
+        turnBaseModeStart.action.Disable();
     }
 
     #endregion
@@ -43,21 +46,28 @@ public class InGameEvent_InputHandler : MonoBehaviour
 
     private void SubscribeCallbacks()
     {
-        turnBaseMode.action.performed += OnButtonPressed;
+        turnBaseModeStart.action.performed += OnButtonStartPressed;
+        turnBaseModeEnd.action.performed += OnButtonEndPressed;
     }
 
     private void UnsubscribeCallbacks()
     {
-        turnBaseMode.action.performed -= OnButtonPressed;   
+        turnBaseModeStart.action.performed -= OnButtonStartPressed;  
+        turnBaseModeEnd.action.performed -= OnButtonEndPressed;
     }
 
     #endregion
 
 
-    private void OnButtonPressed(InputAction.CallbackContext context)
+    private void OnButtonStartPressed(InputAction.CallbackContext context)
     {
         bool pressed = context.ReadValueAsButton();
-        if(pressed) ButtonPressed?.Invoke();
+        if(pressed) ButtonStartPressed?.Invoke();
     }
 
+    private void OnButtonEndPressed(InputAction.CallbackContext context)
+    {
+        bool pressed = context.ReadValueAsButton();
+        if(pressed) ButtonEndPressed?.Invoke();
+    }
 }
