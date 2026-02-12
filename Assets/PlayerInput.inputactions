@@ -3,7 +3,7 @@
     "name": "PlayerInput",
     "maps": [
         {
-            "name": "Player",
+            "name": "Player(Out Of Combat)",
             "id": "00945ada-e089-4791-aec6-f317b0c36725",
             "actions": [
                 {
@@ -25,6 +25,34 @@
                     "processors": "",
                     "groups": "",
                     "action": "Movement",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
+        },
+        {
+            "name": "CombatTurn",
+            "id": "14b2a521-2d18-4de5-aa67-a5581cab2813",
+            "actions": [
+                {
+                    "name": "End Turn",
+                    "type": "Button",
+                    "id": "f1390e41-f4db-4ca3-84e3-b1b844355ba1",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "6b84142f-703b-47a1-8281-0a63ad0bd330",
+                    "path": "",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "End Turn",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

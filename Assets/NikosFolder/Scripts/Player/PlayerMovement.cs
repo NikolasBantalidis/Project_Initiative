@@ -41,7 +41,7 @@ public class PlayerMovement : MonoBehaviour
 
     private void FixedUpdate()
     {
-      RayCastHitChecker();
+      OutOfCombatMovement();
     }
 
 
@@ -49,7 +49,7 @@ public class PlayerMovement : MonoBehaviour
     #region Base Movement
 
 
-    private void RayCastHitChecker()
+    private void OutOfCombatMovement()
     {
         if (haveIClicked) 
         { 

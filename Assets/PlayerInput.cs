@@ -89,7 +89,7 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
     ""name"": ""PlayerInput"",
     ""maps"": [
         {
-            ""name"": ""Player"",
+            ""name"": ""Player(Out Of Combat)"",
             ""id"": ""00945ada-e089-4791-aec6-f317b0c36725"",
             ""actions"": [
                 {
@@ -115,6 +115,34 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
                     ""isPartOfComposite"": false
                 }
             ]
+        },
+        {
+            ""name"": ""CombatTurn"",
+            ""id"": ""14b2a521-2d18-4de5-aa67-a5581cab2813"",
+            ""actions"": [
+                {
+                    ""name"": ""End Turn"",
+                    ""type"": ""Button"",
+                    ""id"": ""f1390e41-f4db-4ca3-84e3-b1b844355ba1"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                }
+            ],
+            ""bindings"": [
+                {
+                    ""name"": """",
+                    ""id"": ""6b84142f-703b-47a1-8281-0a63ad0bd330"",
+                    ""path"": """",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""End Turn"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                }
+            ]
         }
     ],
     ""controlSchemes"": [
@@ -131,14 +159,18 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
         }
     ]
 }");
-        // Player
-        m_Player = asset.FindActionMap("Player", throwIfNotFound: true);
-        m_Player_Movement = m_Player.FindAction("Movement", throwIfNotFound: true);
+        // Player(Out Of Combat)
+        m_PlayerOutOfCombat = asset.FindActionMap("Player(Out Of Combat)", throwIfNotFound: true);
+        m_PlayerOutOfCombat_Movement = m_PlayerOutOfCombat.FindAction("Movement", throwIfNotFound: true);
+        // CombatTurn
+        m_CombatTurn = asset.FindActionMap("CombatTurn", throwIfNotFound: true);
+        m_CombatTurn_EndTurn = m_CombatTurn.FindAction("End Turn", throwIfNotFound: true);
     }
 
     ~@PlayerInput()
     {
-        UnityEngine.Debug.Assert(!m_Player.enabled, "This will cause a leak and performance issues, PlayerInput.Player.Disable() has not been called.");
+        UnityEngine.Debug.Assert(!m_PlayerOutOfCombat.enabled, "This will cause a leak and performance issues, PlayerInput.PlayerOutOfCombat.Disable() has not been called.");
+        UnityEngine.Debug.Assert(!m_CombatTurn.enabled, "This will cause a leak and performance issues, PlayerInput.CombatTurn.Disable() has not been called.");
     }
 
     /// <summary>
@@ -211,29 +243,29 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
         return asset.FindBinding(bindingMask, out action);
     }
 
-    // Player
-    private readonly InputActionMap m_Player;
-    private List<IPlayerActions> m_PlayerActionsCallbackInterfaces = new List<IPlayerActions>();
-    private readonly InputAction m_Player_Movement;
+    // Player(Out Of Combat)
+    private readonly InputActionMap m_PlayerOutOfCombat;
+    private List<IPlayerOutOfCombatActions> m_PlayerOutOfCombatActionsCallbackInterfaces = new List<IPlayerOutOfCombatActions>();
+    private readonly InputAction m_PlayerOutOfCombat_Movement;
     /// <summary>
-    /// Provides access to input actions defined in input action map "Player".
+    /// Provides access to input actions defined in input action map "Player(Out Of Combat)".
     /// </summary>
-    public struct PlayerActions
+    public struct PlayerOutOfCombatActions
     {
         private @PlayerInput m_Wrapper;
 
         /// <summary>
         /// Construct a new instance of the input action map wrapper class.
         /// </summary>
-        public PlayerActions(@PlayerInput wrapper) { m_Wrapper = wrapper; }
+        public PlayerOutOfCombatActions(@PlayerInput wrapper) { m_Wrapper = wrapper; }
         /// <summary>
-        /// Provides access to the underlying input action "Player/Movement".
+        /// Provides access to the underlying input action "PlayerOutOfCombat/Movement".
         /// </summary>
-        public InputAction @Movement => m_Wrapper.m_Player_Movement;
+        public InputAction @Movement => m_Wrapper.m_PlayerOutOfCombat_Movement;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
-        public InputActionMap Get() { return m_Wrapper.m_Player; }
+        public InputActionMap Get() { return m_Wrapper.m_PlayerOutOfCombat; }
         /// <inheritdoc cref="UnityEngine.InputSystem.InputActionMap.Enable()" />
         public void Enable() { Get().Enable(); }
         /// <inheritdoc cref="UnityEngine.InputSystem.InputActionMap.Disable()" />
@@ -241,9 +273,9 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
         /// <inheritdoc cref="UnityEngine.InputSystem.InputActionMap.enabled" />
         public bool enabled => Get().enabled;
         /// <summary>
-        /// Implicitly converts an <see ref="PlayerActions" /> to an <see ref="InputActionMap" /> instance.
+        /// Implicitly converts an <see ref="PlayerOutOfCombatActions" /> to an <see ref="InputActionMap" /> instance.
         /// </summary>
-        public static implicit operator InputActionMap(PlayerActions set) { return set.Get(); }
+        public static implicit operator InputActionMap(PlayerOutOfCombatActions set) { return set.Get(); }
         /// <summary>
         /// Adds <see cref="InputAction.started"/>, <see cref="InputAction.performed"/> and <see cref="InputAction.canceled"/> callbacks provided via <param cref="instance" /> on all input actions contained in this map.
         /// </summary>
@@ -251,11 +283,11 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
         /// <remarks>
         /// If <paramref name="instance" /> is <c>null</c> or <paramref name="instance"/> have already been added this method does nothing.
         /// </remarks>
-        /// <seealso cref="PlayerActions" />
-        public void AddCallbacks(IPlayerActions instance)
+        /// <seealso cref="PlayerOutOfCombatActions" />
+        public void AddCallbacks(IPlayerOutOfCombatActions instance)
         {
-            if (instance == null || m_Wrapper.m_PlayerActionsCallbackInterfaces.Contains(instance)) return;
-            m_Wrapper.m_PlayerActionsCallbackInterfaces.Add(instance);
+            if (instance == null || m_Wrapper.m_PlayerOutOfCombatActionsCallbackInterfaces.Contains(instance)) return;
+            m_Wrapper.m_PlayerOutOfCombatActionsCallbackInterfaces.Add(instance);
             @Movement.started += instance.OnMovement;
             @Movement.performed += instance.OnMovement;
             @Movement.canceled += instance.OnMovement;
@@ -267,8 +299,8 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
         /// <remarks>
         /// Calling this method when <paramref name="instance" /> have not previously been registered has no side-effects.
         /// </remarks>
-        /// <seealso cref="PlayerActions" />
-        private void UnregisterCallbacks(IPlayerActions instance)
+        /// <seealso cref="PlayerOutOfCombatActions" />
+        private void UnregisterCallbacks(IPlayerOutOfCombatActions instance)
         {
             @Movement.started -= instance.OnMovement;
             @Movement.performed -= instance.OnMovement;
@@ -276,12 +308,12 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
         }
 
         /// <summary>
-        /// Unregisters <param cref="instance" /> and unregisters all input action callbacks via <see cref="PlayerActions.UnregisterCallbacks(IPlayerActions)" />.
+        /// Unregisters <param cref="instance" /> and unregisters all input action callbacks via <see cref="PlayerOutOfCombatActions.UnregisterCallbacks(IPlayerOutOfCombatActions)" />.
         /// </summary>
-        /// <seealso cref="PlayerActions.UnregisterCallbacks(IPlayerActions)" />
-        public void RemoveCallbacks(IPlayerActions instance)
+        /// <seealso cref="PlayerOutOfCombatActions.UnregisterCallbacks(IPlayerOutOfCombatActions)" />
+        public void RemoveCallbacks(IPlayerOutOfCombatActions instance)
         {
-            if (m_Wrapper.m_PlayerActionsCallbackInterfaces.Remove(instance))
+            if (m_Wrapper.m_PlayerOutOfCombatActionsCallbackInterfaces.Remove(instance))
                 UnregisterCallbacks(instance);
         }
 
@@ -291,21 +323,117 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
         /// <remarks>
         /// If <paramref name="instance" /> is <c>null</c>, calling this method will only unregister all existing callbacks but not register any new callbacks.
         /// </remarks>
-        /// <seealso cref="PlayerActions.AddCallbacks(IPlayerActions)" />
-        /// <seealso cref="PlayerActions.RemoveCallbacks(IPlayerActions)" />
-        /// <seealso cref="PlayerActions.UnregisterCallbacks(IPlayerActions)" />
-        public void SetCallbacks(IPlayerActions instance)
+        /// <seealso cref="PlayerOutOfCombatActions.AddCallbacks(IPlayerOutOfCombatActions)" />
+        /// <seealso cref="PlayerOutOfCombatActions.RemoveCallbacks(IPlayerOutOfCombatActions)" />
+        /// <seealso cref="PlayerOutOfCombatActions.UnregisterCallbacks(IPlayerOutOfCombatActions)" />
+        public void SetCallbacks(IPlayerOutOfCombatActions instance)
         {
-            foreach (var item in m_Wrapper.m_PlayerActionsCallbackInterfaces)
+            foreach (var item in m_Wrapper.m_PlayerOutOfCombatActionsCallbackInterfaces)
                 UnregisterCallbacks(item);
-            m_Wrapper.m_PlayerActionsCallbackInterfaces.Clear();
+            m_Wrapper.m_PlayerOutOfCombatActionsCallbackInterfaces.Clear();
             AddCallbacks(instance);
         }
     }
     /// <summary>
-    /// Provides a new <see cref="PlayerActions" /> instance referencing this action map.
+    /// Provides a new <see cref="PlayerOutOfCombatActions" /> instance referencing this action map.
     /// </summary>
-    public PlayerActions @Player => new PlayerActions(this);
+    public PlayerOutOfCombatActions @PlayerOutOfCombat => new PlayerOutOfCombatActions(this);
+
+    // CombatTurn
+    private readonly InputActionMap m_CombatTurn;
+    private List<ICombatTurnActions> m_CombatTurnActionsCallbackInterfaces = new List<ICombatTurnActions>();
+    private readonly InputAction m_CombatTurn_EndTurn;
+    /// <summary>
+    /// Provides access to input actions defined in input action map "CombatTurn".
+    /// </summary>
+    public struct CombatTurnActions
+    {
+        private @PlayerInput m_Wrapper;
+
+        /// <summary>
+        /// Construct a new instance of the input action map wrapper class.
+        /// </summary>
+        public CombatTurnActions(@PlayerInput wrapper) { m_Wrapper = wrapper; }
+        /// <summary>
+        /// Provides access to the underlying input action "CombatTurn/EndTurn".
+        /// </summary>
+        public InputAction @EndTurn => m_Wrapper.m_CombatTurn_EndTurn;
+        /// <summary>
+        /// Provides access to the underlying input action map instance.
+        /// </summary>
+        public InputActionMap Get() { return m_Wrapper.m_CombatTurn; }
+        /// <inheritdoc cref="UnityEngine.InputSystem.InputActionMap.Enable()" />
+        public void Enable() { Get().Enable(); }
+        /// <inheritdoc cref="UnityEngine.InputSystem.InputActionMap.Disable()" />
+        public void Disable() { Get().Disable(); }
+        /// <inheritdoc cref="UnityEngine.InputSystem.InputActionMap.enabled" />
+        public bool enabled => Get().enabled;
+        /// <summary>
+        /// Implicitly converts an <see ref="CombatTurnActions" /> to an <see ref="InputActionMap" /> instance.
+        /// </summary>
+        public static implicit operator InputActionMap(CombatTurnActions set) { return set.Get(); }
+        /// <summary>
+        /// Adds <see cref="InputAction.started"/>, <see cref="InputAction.performed"/> and <see cref="InputAction.canceled"/> callbacks provided via <param cref="instance" /> on all input actions contained in this map.
+        /// </summary>
+        /// <param name="instance">Callback instance.</param>
+        /// <remarks>
+        /// If <paramref name="instance" /> is <c>null</c> or <paramref name="instance"/> have already been added this method does nothing.
+        /// </remarks>
+        /// <seealso cref="CombatTurnActions" />
+        public void AddCallbacks(ICombatTurnActions instance)
+        {
+            if (instance == null || m_Wrapper.m_CombatTurnActionsCallbackInterfaces.Contains(instance)) return;
+            m_Wrapper.m_CombatTurnActionsCallbackInterfaces.Add(instance);
+            @EndTurn.started += instance.OnEndTurn;
+            @EndTurn.performed += instance.OnEndTurn;
+            @EndTurn.canceled += instance.OnEndTurn;
+        }
+
+        /// <summary>
+        /// Removes <see cref="InputAction.started"/>, <see cref="InputAction.performed"/> and <see cref="InputAction.canceled"/> callbacks provided via <param cref="instance" /> on all input actions contained in this map.
+        /// </summary>
+        /// <remarks>
+        /// Calling this method when <paramref name="instance" /> have not previously been registered has no side-effects.
+        /// </remarks>
+        /// <seealso cref="CombatTurnActions" />
+        private void UnregisterCallbacks(ICombatTurnActions instance)
+        {
+            @EndTurn.started -= instance.OnEndTurn;
+            @EndTurn.performed -= instance.OnEndTurn;
+            @EndTurn.canceled -= instance.OnEndTurn;
+        }
+
+        /// <summary>
+        /// Unregisters <param cref="instance" /> and unregisters all input action callbacks via <see cref="CombatTurnActions.UnregisterCallbacks(ICombatTurnActions)" />.
+        /// </summary>
+        /// <seealso cref="CombatTurnActions.UnregisterCallbacks(ICombatTurnActions)" />
+        public void RemoveCallbacks(ICombatTurnActions instance)
+        {
+            if (m_Wrapper.m_CombatTurnActionsCallbackInterfaces.Remove(instance))
+                UnregisterCallbacks(instance);
+        }
+
+        /// <summary>
+        /// Replaces all existing callback instances and previously registered input action callbacks associated with them with callbacks provided via <param cref="instance" />.
+        /// </summary>
+        /// <remarks>
+        /// If <paramref name="instance" /> is <c>null</c>, calling this method will only unregister all existing callbacks but not register any new callbacks.
+        /// </remarks>
+        /// <seealso cref="CombatTurnActions.AddCallbacks(ICombatTurnActions)" />
+        /// <seealso cref="CombatTurnActions.RemoveCallbacks(ICombatTurnActions)" />
+        /// <seealso cref="CombatTurnActions.UnregisterCallbacks(ICombatTurnActions)" />
+        public void SetCallbacks(ICombatTurnActions instance)
+        {
+            foreach (var item in m_Wrapper.m_CombatTurnActionsCallbackInterfaces)
+                UnregisterCallbacks(item);
+            m_Wrapper.m_CombatTurnActionsCallbackInterfaces.Clear();
+            AddCallbacks(instance);
+        }
+    }
+    /// <summary>
+    /// Provides a new <see cref="CombatTurnActions" /> instance referencing this action map.
+    /// </summary>
+    public CombatTurnActions @CombatTurn => new CombatTurnActions(this);
     private int m_KeyboardSchemeIndex = -1;
     /// <summary>
     /// Provides access to the input control scheme.
@@ -320,11 +448,11 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
         }
     }
     /// <summary>
-    /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "Player" which allows adding and removing callbacks.
+    /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "Player(Out Of Combat)" which allows adding and removing callbacks.
     /// </summary>
-    /// <seealso cref="PlayerActions.AddCallbacks(IPlayerActions)" />
-    /// <seealso cref="PlayerActions.RemoveCallbacks(IPlayerActions)" />
-    public interface IPlayerActions
+    /// <seealso cref="PlayerOutOfCombatActions.AddCallbacks(IPlayerOutOfCombatActions)" />
+    /// <seealso cref="PlayerOutOfCombatActions.RemoveCallbacks(IPlayerOutOfCombatActions)" />
+    public interface IPlayerOutOfCombatActions
     {
         /// <summary>
         /// Method invoked when associated input action "Movement" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
@@ -333,5 +461,20 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnMovement(InputAction.CallbackContext context);
+    }
+    /// <summary>
+    /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "CombatTurn" which allows adding and removing callbacks.
+    /// </summary>
+    /// <seealso cref="CombatTurnActions.AddCallbacks(ICombatTurnActions)" />
+    /// <seealso cref="CombatTurnActions.RemoveCallbacks(ICombatTurnActions)" />
+    public interface ICombatTurnActions
+    {
+        /// <summary>
+        /// Method invoked when associated input action "End Turn" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnEndTurn(InputAction.CallbackContext context);
     }
 }
