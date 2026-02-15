@@ -6,70 +6,51 @@ public class PlayerMovement : MonoBehaviour
 {
     #region SerializeFields private
     [SerializeField] private PlayerInputHandler inputHandler;
-    [SerializeField] private float speed;
     [SerializeField] private NavMeshAgent agent;
-    #endregion
-
-    #region Private variables
-    private Rigidbody rb;
-    private Camera cam;
-    private Vector2 moveInput;
-    private Vector3 startPosition;
-    private LayerMask mask = 6;
-    private bool haveIClicked = false;
-    private Ray ray;
-    private bool didIHit;
+    [SerializeField] private Camera cam;
+    [SerializeField] private LayerMask tileMask;
+    [SerializeField] private float rayDistance = 200f;
+ 
+    [SerializeField] private float destinationYOffset = 0f;
     #endregion
 
     private void Awake()
     {
-        rb = GetComponent<Rigidbody>();
-        rb.interpolation = RigidbodyInterpolation.Extrapolate;
-        cam = Camera.main;
-         mask = LayerMask.GetMask("Ground");
+        if (cam == null) cam = Camera.main;
+        if (agent == null) agent = GetComponent<NavMeshAgent>();
     }
 
     private void OnEnable()
     {
-        inputHandler.clickToMoveInstatiated += OnMouseMovementClick;
+        if (inputHandler != null)
+        {
+            inputHandler.clickToMoveInstatiated += OnClickToMove;
+        }
     }
 
     private void OnDisable()
     {
-        inputHandler.clickToMoveInstatiated -= OnMouseMovementClick;
-    }
-
-    private void FixedUpdate()
-    {
-      OutOfCombatMovement();
-    }
-
-
-
-    #region Base Movement
-
-
-    private void OutOfCombatMovement()
-    {
-        if (haveIClicked) 
-        { 
-            ray = cam.ScreenPointToRay(Mouse.current.position.ReadValue());
-            RaycastHit hit;
-            didIHit = Physics.Raycast(ray, out hit,mask);
-            if(didIHit)
-            {
-                agent.SetDestination(hit.point);
-                haveIClicked = false; 
-                return;
-            }
+        if (inputHandler != null)
+        {
+            inputHandler.clickToMoveInstatiated -= OnClickToMove;
         }
-       
-      
     }
-
-    private void OnMouseMovementClick()
+    #region Methods
+    private void OnClickToMove()
     {
-      haveIClicked = true;
+        if (cam == null) return;
+        if (agent == null) return;
+        if (Mouse.current == null) return;
+
+        Vector2 mousePos = Mouse.current.position.ReadValue();
+        Ray ray = cam.ScreenPointToRay(new Vector3(mousePos.x, mousePos.y, 0f));
+
+        RaycastHit hit;
+        bool didHit = Physics.Raycast(ray, out hit, rayDistance, tileMask);
+        if (!didHit) return;
+        Vector3 destination = hit.collider.transform.position + Vector3.up * destinationYOffset;
+
+        agent.SetDestination(destination);
     }
 
     #endregion

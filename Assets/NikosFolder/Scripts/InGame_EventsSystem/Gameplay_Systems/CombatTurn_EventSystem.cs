@@ -41,7 +41,7 @@ public class CombatTurn_EventSystem : MonoBehaviour
         }
         else if(keyboardEndPressed) 
         {
-
+            // If he presses end button end the turn base mode for the moment this will later be replaced 
         }
     }
 
