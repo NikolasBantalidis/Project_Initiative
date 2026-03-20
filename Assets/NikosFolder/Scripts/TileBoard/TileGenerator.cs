@@ -9,9 +9,7 @@ public class TileGenerator : MonoBehaviour
     [SerializeField] private Transform tileParent;
 
     private Vector3Int tilePosition;
-
-   
-
+    
     public GameObject[,] GenerateTileGrid()
     {
         GameObject[,] tiles = new GameObject[tileBoardX, tileBoardY];
@@ -26,6 +24,4 @@ public class TileGenerator : MonoBehaviour
         }
         return tiles;
     }
-
-  
 }

@@ -293,8 +293,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 797045a265c45f64aa4cd77a5034f75c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TileGenerator
-  tileBoardX: 5
-  tileBoardY: 5
+  tileBoardX: 10
+  tileBoardY: 10
   tileObject: {fileID: 3754245314984960266, guid: 26722445fba9dda4f9c4df46ad18e7d8, type: 3}
   tileParent: {fileID: 805471922}
 --- !u!114 &805471924
