@@ -66,13 +66,19 @@ public class TileGenerator : MonoBehaviour
     private void DefineRegion()
     {
         //Middle Region (Center of it all)
-        int middleWidth = Random.Range(minZoneSize, maxZoneSize);
-        int middleHeight = Random.Range(minZoneSize, maxZoneSize);
+        int middleWidth = UnityEngine.Random.Range(minZoneSize, maxZoneSize);
+        int middleHeight =  UnityEngine.Random.Range(minZoneSize, maxZoneSize);
         middleZone = new RectInt((tileBoardX/2)-(middleWidth/2),(tileBoardY/2) - (middleHeight/2),middleWidth,middleHeight);
         
         
         //Left Expanding Region
-        
+        int leftWidth = UnityEngine.Random.Range(minZoneSize, maxZoneSize);
+        int leftHeight = UnityEngine.Random.Range(minZoneSize, maxZoneSize);
+        leftZone = new RectInt(middleZone.xMin-leftWidth,);
+
         //Right Expanding Region
+        int rightWidth = UnityEngine.Random.Range(minZoneSize, maxZoneSize);
+        int rightHeight = UnityEngine.Random.Range(minZoneSize, maxZoneSize);
+        rightZone = new RectInt(middleZone.xMax,);
     }
 }
