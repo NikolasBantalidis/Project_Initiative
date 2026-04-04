@@ -34,16 +34,16 @@ public class TileGenerator : MonoBehaviour
     
     public GameObject[,] GenerateTileGrid()
     {
-        TileType[,] randomBlueprint =  new TileType[tileBoardX,tileBoardY];
+        //TileType[,] randomBlueprint =  new TileType[tileBoardX,tileBoardY];
 
-        //An attempt to fill out the whole blueprint with empty spaces (TileType.EmptyVoid) i dont know if it will work
-        for (int x = 0; x < tileBoardX; x++)
-        {
-            for (int y = 0; y < tileBoardY; y++)
-            {
-                randomBlueprint[x,y] = TileType.EmptyVoid;
-            }
-        }
+        ////An attempt to fill out the whole blueprint with empty spaces (TileType.EmptyVoid) i dont know if it will work
+        //for (int x = 0; x < tileBoardX; x++)
+        //{
+        //    for (int y = 0; y < tileBoardY; y++)
+        //    {
+        //        randomBlueprint[x,y] = TileType.EmptyVoid;
+        //    }
+        //}
 
         
         //Grid Space Multiplation
@@ -63,22 +63,22 @@ public class TileGenerator : MonoBehaviour
     }
 
     //Here each region will be split among three / five regions left middle right top and bottom (top and bottom may not will see)
-    private void DefineRegion()
-    {
-        //Middle Region (Center of it all)
-        int middleWidth = UnityEngine.Random.Range(minZoneSize, maxZoneSize);
-        int middleHeight =  UnityEngine.Random.Range(minZoneSize, maxZoneSize);
-        middleZone = new RectInt((tileBoardX/2)-(middleWidth/2),(tileBoardY/2) - (middleHeight/2),middleWidth,middleHeight);
+    //private void DefineRegion()
+    //{
+    //    //Middle Region (Center of it all)
+    //    int middleWidth = UnityEngine.Random.Range(minZoneSize, maxZoneSize);
+    //    int middleHeight =  UnityEngine.Random.Range(minZoneSize, maxZoneSize);
+    //    middleZone = new RectInt((tileBoardX/2)-(middleWidth/2),(tileBoardY/2) - (middleHeight/2),middleWidth,middleHeight);
         
         
-        //Left Expanding Region
-        int leftWidth = UnityEngine.Random.Range(minZoneSize, maxZoneSize);
-        int leftHeight = UnityEngine.Random.Range(minZoneSize, maxZoneSize);
-        //leftZone = new RectInt(middleZone.xMin-leftWidth,);//
+    //    //Left Expanding Region
+    //    int leftWidth = UnityEngine.Random.Range(minZoneSize, maxZoneSize);
+    //    int leftHeight = UnityEngine.Random.Range(minZoneSize, maxZoneSize);
+    //    //leftZone = new RectInt(middleZone.xMin-leftWidth,);//
 
-        //Right Expanding Region
-        int rightWidth = UnityEngine.Random.Range(minZoneSize, maxZoneSize);
-        int rightHeight = UnityEngine.Random.Range(minZoneSize, maxZoneSize);
-       //rightZone = new RectInt(middleZone.xMax,);//
-    }
+    //    //Right Expanding Region
+    //    int rightWidth = UnityEngine.Random.Range(minZoneSize, maxZoneSize);
+    //    int rightHeight = UnityEngine.Random.Range(minZoneSize, maxZoneSize);
+    //   //rightZone = new RectInt(middleZone.xMax,);//
+    //}
 }
