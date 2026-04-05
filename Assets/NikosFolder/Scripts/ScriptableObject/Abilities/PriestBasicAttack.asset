@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AbilityData
   abilityName: Healing Ray
   abilityDescription: Choose up to 1 ally to heal an X amount
+  abilityType: 1
+  targetType: 0
   damageType: 2
   abilityDamage: -50
-  targetType: 1

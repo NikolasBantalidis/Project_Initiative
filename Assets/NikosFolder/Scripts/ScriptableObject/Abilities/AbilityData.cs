@@ -1,0 +1,45 @@
+using UnityEngine;
+
+
+
+public enum AbilityType  //If the ability is related to damage dealing , healing , or utility based like taunt
+{
+    Damage,
+    Heal,
+    Utility
+}
+public enum AbilityDamageType //What type of damage does the ability have
+{
+    Magical,
+    Physical,
+    None
+}
+
+public enum TargetType // How many targets does the ability effect
+{
+    Single,
+    Multiple,
+    AOE
+}
+
+[CreateAssetMenu(fileName = "AbilityData", menuName = "Scriptable Objects/AbilityData")]
+public class AbilityData : ScriptableObject
+{
+    #region Private Variables
+    [SerializeField] private string abilityName;
+    [SerializeField] private string abilityDescription;
+    [SerializeField] private AbilityType abilityType;
+    [SerializeField] private TargetType targetType;
+    [SerializeField] private AbilityDamageType damageType;
+    [SerializeField] private float abilityDamageNumber; //For priests healing it will be -abilityDamabe propably
+    #endregion
+
+    #region Public Getters
+    public string GetAbilityName() => abilityName;
+    public string GetAbilityDescription() => abilityDescription;
+    public AbilityType GetAbilityType() => abilityType;
+    public TargetType GetTargetType() => targetType;
+    public AbilityDamageType GetDamageType() => damageType;
+    public float GetAbilityDamageNumber() => abilityDamageNumber;
+    #endregion
+}

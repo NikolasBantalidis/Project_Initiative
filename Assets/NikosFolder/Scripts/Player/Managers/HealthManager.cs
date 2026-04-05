@@ -1,46 +1,55 @@
+using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class HealthManager : MonoBehaviour
 {
+    public event Action<float,float> OnHealthChange;
+    public event Action OnDeath;
+
+    private Dictionary<AbilityDamageType,float> resistances = new Dictionary<AbilityDamageType,float>();
+
     [SerializeField] private float maxHeroHealth;
     [SerializeField] private float currentHeroHealth;
-    [SerializeField] private float physicalResistance;
-    [SerializeField] private float magicalResistance;
-    private float damageNumber =0;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+  
+    //Sets the health and adds the resistances
+    private void InitializeHealth(float maxHealth,float physResistance,float magResistnace)
     {
-        
+        maxHeroHealth = maxHealth;
+        currentHeroHealth = maxHeroHealth;
+        resistances.Add(AbilityDamageType.Physical, physResistance);
+        resistances.Add(AbilityDamageType.Magical, magResistnace);
+      //  OnHealthChange?.Invoke(currentHeroHealth,maxHeroHealth); //Something like this propalby
+      
     }
 
-    // Update is called once per frame
-    void Update()
+    //Calculates the basDdamage alongside the resistances to give a final damage number if that number reaches lower or 0 it forces it to be 0 and calls the Die method
+    private void TakeDamage(float baseDamage,AbilityDamageType incomingDamageType)
     {
+
+       float baseResistanceValue = 0f;
         
+        if(resistances.ContainsKey(incomingDamageType))
+        {
+            baseResistanceValue = resistances[incomingDamageType];
+        }
+
+        float damageMultiplier = 100f/(100f + baseResistanceValue);
+
+        float finalDamage = baseDamage * damageMultiplier;
+
+        currentHeroHealth -= finalDamage;
+        currentHeroHealth -= Mathf.Max(currentHeroHealth, 0f);
+         if(currentHeroHealth ==  0f)
+        {
+            Die();
+        }
     }
 
-    //WIP Trying to make this more modular but this is the logic 
-    private float CalculateDamageNumber(float physicalDamage,float magicDamage,bool isItPhysical,bool isItMagical,float physicalResistance,float magicalResistance)
+    //Invokes the OnDeath event
+    private void Die()
     {
-        if(isItPhysical)
-        {
-            float damageMultiplier = 100f/(100f+physicalResistance);
-            damageNumber = physicalDamage*damageMultiplier;
-            return damageNumber;
-        }
-        else if(isItMagical)
-        {
-            float damageMultiplier = 100f / (100f + magicalResistance);
-            damageNumber = magicDamage * damageMultiplier;
-            return damageNumber;
-        }
-        return damageNumber;
-    }
-    private float TakeDamage(float HeroHealth)
-    {
-        HeroHealth = maxHeroHealth;
-        HeroHealth -= damageNumber;
-        return HeroHealth;
+        OnDeath?.Invoke();
     }
 
 }
