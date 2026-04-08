@@ -223,6 +223,7 @@ GameObject:
   - component: {fileID: 374999871}
   - component: {fileID: 374999870}
   - component: {fileID: 374999869}
+  - component: {fileID: 374999872}
   m_Layer: 5
   m_Name: MageSelectButton
   m_TagString: Untagged
@@ -293,7 +294,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 374999870}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 374999872}
+        m_TargetAssemblyTypeName: SelectHeroButton, Assembly-CSharp
+        m_MethodName: OnButtonPressed
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &374999870
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -332,6 +345,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 374999867}
   m_CullTransparentMesh: 1
+--- !u!114 &374999872
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 374999867}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 390078faff89736428e8a38f8d214902, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SelectHeroButton
+  heroDataOfButton: {fileID: 11400000, guid: 65848b78bc8890443956e85f1862cffb, type: 2}
+  buttonComponent: {fileID: 374999869}
 --- !u!1 &392427474
 GameObject:
   m_ObjectHideFlags: 0
@@ -629,6 +656,50 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 468441251}
   m_CullTransparentMesh: 1
+--- !u!1 &508509621
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 508509623}
+  - component: {fileID: 508509622}
+  m_Layer: 0
+  m_Name: PartySaver
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &508509622
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 508509621}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 20637f1f31059db4bb0e52343b118f69, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PartySaver
+--- !u!4 &508509623
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 508509621}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 1970.1764, y: 375.7525, z: -622.50226}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &654704794
 GameObject:
   m_ObjectHideFlags: 0
@@ -686,9 +757,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Party Memebers 0/3
-
-'
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -715,7 +784,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 72
+  m_fontSize: 36
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -780,6 +849,7 @@ GameObject:
   - component: {fileID: 676094547}
   - component: {fileID: 676094546}
   - component: {fileID: 676094545}
+  - component: {fileID: 676094548}
   m_Layer: 5
   m_Name: FighterSelectButton
   m_TagString: Untagged
@@ -850,7 +920,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 676094546}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 676094548}
+        m_TargetAssemblyTypeName: SelectHeroButton, Assembly-CSharp
+        m_MethodName: OnButtonPressed
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &676094546
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -889,6 +971,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 676094543}
   m_CullTransparentMesh: 1
+--- !u!114 &676094548
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 676094543}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 390078faff89736428e8a38f8d214902, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SelectHeroButton
+  heroDataOfButton: {fileID: 11400000, guid: b72d3b1e9dd92ba4a9d3962a5735397c, type: 2}
+  buttonComponent: {fileID: 676094545}
 --- !u!1 &738950555
 GameObject:
   m_ObjectHideFlags: 0
@@ -1199,7 +1295,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Player 1 '
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -1226,7 +1322,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 72
+  m_fontSize: 36
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -1279,6 +1375,56 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1137201807}
   m_CullTransparentMesh: 1
+--- !u!1 &1258164873
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1258164875}
+  - component: {fileID: 1258164874}
+  m_Layer: 0
+  m_Name: DraftManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1258164874
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1258164873}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cc9efff395a86424bae33d6817f270b1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DraftManager
+  allCharacterButtons:
+  - {fileID: 676094548}
+  - {fileID: 1985971634}
+  - {fileID: 374999872}
+  currentPlayerSelectText: {fileID: 1137201809}
+  totalHeroNumberText: {fileID: 654704796}
+--- !u!4 &1258164875
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1258164873}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 1970.1764, y: 375.7525, z: -622.50226}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1632263118
 GameObject:
   m_ObjectHideFlags: 0
@@ -1833,6 +1979,7 @@ GameObject:
   - component: {fileID: 1985971633}
   - component: {fileID: 1985971632}
   - component: {fileID: 1985971631}
+  - component: {fileID: 1985971634}
   m_Layer: 5
   m_Name: PriestSelectButton
   m_TagString: Untagged
@@ -1903,7 +2050,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1985971632}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1985971634}
+        m_TargetAssemblyTypeName: SelectHeroButton, Assembly-CSharp
+        m_MethodName: OnButtonPressed
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1985971632
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1942,6 +2101,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1985971629}
   m_CullTransparentMesh: 1
+--- !u!114 &1985971634
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1985971629}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 390078faff89736428e8a38f8d214902, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SelectHeroButton
+  heroDataOfButton: {fileID: 11400000, guid: fc4b562d6ad2cba4088cb3021ddf05ee, type: 2}
+  buttonComponent: {fileID: 1985971631}
 --- !u!1 &2053220589
 GameObject:
   m_ObjectHideFlags: 0
@@ -1960,7 +2133,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &2053220590
 RectTransform:
   m_ObjectHideFlags: 0
@@ -2071,3 +2244,5 @@ SceneRoots:
   - {fileID: 1638791583}
   - {fileID: 738950560}
   - {fileID: 431969148}
+  - {fileID: 508509623}
+  - {fileID: 1258164875}

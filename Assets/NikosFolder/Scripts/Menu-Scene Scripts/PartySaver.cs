@@ -33,6 +33,7 @@ public class PartySaver : MonoBehaviour
     public static PartySaver Instance;
 
     private List<PlayerRoster> playerRosterList = new List<PlayerRoster>();
+    public List<PlayerRoster> HeroesInList() => playerRosterList;
     private PlayerRoster playerRoster;
     private PlayerIDs currentPlayerSelect = PlayerIDs.Player1;
 
@@ -50,7 +51,6 @@ public class PartySaver : MonoBehaviour
         }
     }
 
-    //In Character Select 
     public void SetUpMatch(int numberOfPlayers)
     {
         playerRosterList.Clear();
@@ -64,35 +64,24 @@ public class PartySaver : MonoBehaviour
         currentPlayerSelect = PlayerIDs.Player1;
     }
 
-    public void TrySelectHero(HeroData chosenHeroData)
+    public void AddHeroToPlayer(PlayerIDs playerID, HeroData hero)
     {
-        PlayerRoster currentRoster = null;
-        foreach(PlayerRoster roster in playerRosterList)
+        foreach (PlayerRoster roster in playerRosterList)
         {
-            currentRoster = roster;
-            break;
-        }
-
-        currentRoster.AddHeroToRoster(chosenHeroData);
-
-        if (currentRoster.GetSelectedHeroes().Count >= 3)
-        {
-            AdvanceToNextPlayer();
+            if (roster.GetPlayerID() == playerID)
+            {
+                roster.AddHeroToRoster(hero);
+                return;
+            }
         }
     }
 
-    private void AdvanceToNextPlayer()
+    public int GetPlayerHeroCount(PlayerIDs playerID)
     {
-            if (currentPlayerSelect == PlayerIDs.Player1)
-            {
-                currentPlayerSelect = PlayerIDs.Player2;
-                Debug.Log("Player 1 is done.Its now Player 2s turn.");
-            //Todo add button stuff functions
-            }
-            else
-            {
-                Debug.Log("Draft is completely finished");
-            //Start game function button
-            }
+        foreach (PlayerRoster roster in playerRosterList)
+        {
+            if (roster.GetPlayerID() == playerID) return roster.GetSelectedHeroes().Count;
+        }
+        return 0;
     }
 }
