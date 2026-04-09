@@ -17,6 +17,7 @@ public class HeroData : ScriptableObject
    [SerializeField]private float physicalResistance;
    [SerializeField]private float magicalResistance;
    [SerializeField]private float heroHealth;
+   [SerializeField]private GameObject heroPrefab;
     #endregion
 
     #region Public Getters
@@ -24,5 +25,6 @@ public class HeroData : ScriptableObject
     public float GetPhysicalResistance() => physicalResistance;
     public float GetMagicalResistance() => magicalResistance;
     public float GetHeroHealth() => heroHealth;
+    public GameObject GetHeroPrefab() => heroPrefab;
     #endregion
 }

@@ -19,10 +19,12 @@ public class SceneTransitionManager : MonoBehaviour
             Destroy(gameObject);
         }
     }
+    //Loads the main menu scene
     public void LoadMainMenu()
     {
         SceneManager.LoadScene(0);
     }
+    //Loads the next scene 
     public void LoadNextScene()
     {
         int currentSceneIndex = SceneManager.GetActiveScene().buildIndex;
@@ -34,6 +36,7 @@ public class SceneTransitionManager : MonoBehaviour
         }
     }
 
+    //Returns the player to the previous scene
     public void ReturnScene()
     {
         int currentSceneIndex = SceneManager.GetActiveScene().buildIndex;
@@ -44,6 +47,7 @@ public class SceneTransitionManager : MonoBehaviour
         }
     }
 
+    //Quits the game
     public void QuitGame()
     {
         Application.Quit();

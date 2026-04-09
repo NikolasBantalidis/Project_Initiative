@@ -36,7 +36,6 @@ public class DraftManager : MonoBehaviour
     {
         if (currentPlayerSelect == PlayerIDs.Player1)
         {
-            Debug.Log("Player 1 is done! Player 2's turn.");
             currentPlayerSelect = PlayerIDs.Player2;
             ResetBoard();
             UpdateText();
@@ -54,7 +53,6 @@ public class DraftManager : MonoBehaviour
         {
             button.ResetButton();
         }
-        Debug.Log("Board reset for Player 2!");
     }
 
     //Updates the text for the second and the first player 

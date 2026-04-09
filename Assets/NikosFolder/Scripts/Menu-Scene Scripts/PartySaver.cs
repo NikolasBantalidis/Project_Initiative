@@ -8,7 +8,6 @@ public enum PlayerIDs
     Player2,
 }
 
-[System.Serializable]
 public class PlayerRoster
 {
     [SerializeField] private PlayerIDs playerID;
@@ -50,7 +49,7 @@ public class PartySaver : MonoBehaviour
             Destroy(gameObject);
         }
     }
-
+    // Adds the number of players with their ids to the roster
     public void SetUpMatch(int numberOfPlayers)
     {
         playerRosterList.Clear();
@@ -64,6 +63,7 @@ public class PartySaver : MonoBehaviour
         currentPlayerSelect = PlayerIDs.Player1;
     }
 
+    //Adds the hero to that specific player
     public void AddHeroToPlayer(PlayerIDs playerID, HeroData hero)
     {
         foreach (PlayerRoster roster in playerRosterList)
@@ -76,6 +76,7 @@ public class PartySaver : MonoBehaviour
         }
     }
 
+    //Finds how many horoes each player has 
     public int GetPlayerHeroCount(PlayerIDs playerID)
     {
         foreach (PlayerRoster roster in playerRosterList)

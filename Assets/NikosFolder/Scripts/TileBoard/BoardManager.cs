@@ -7,12 +7,12 @@ public class BoardManager : MonoBehaviour
     [SerializeField] private PartySpawner partySpawner;
     [SerializeField] private NavMeshSurface navMeshSurface;
 
-    private GameObject[,] tilesPos;
-    private void Awake()
-    {
-      tilesPos= tileGenerator.GenerateTileGrid();
+    //private GameObject[,] tilesPos;
+    //private void Awake()
+    //{
+    //  tilesPos= tileGenerator.GenerateTileGrid();
         
-    }
+    //}
 
     private void Start()
     {
@@ -20,7 +20,7 @@ public class BoardManager : MonoBehaviour
         {
             navMeshSurface.BuildNavMesh();
         }
-        Vector3 spawnPos = tilesPos[0, 0].transform.position + Vector3.up * 1f;
-        partySpawner.InstatiatePlayer(spawnPos);
+       // Vector3 spawnPos = tilesPos[0, 0].transform.position + Vector3.up * 1f;
+        partySpawner.Spawners();
     }
 }

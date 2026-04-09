@@ -16,3 +16,4 @@ MonoBehaviour:
   physicalResistance: 5
   magicalResistance: 10
   heroHealth: 80
+  heroPrefab: {fileID: 239754527332066540, guid: f95b48fecd1f6d94fa350da4d55800c7, type: 3}
