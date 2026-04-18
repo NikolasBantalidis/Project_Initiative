@@ -27,8 +27,8 @@ public class PlayerInputHandler : MonoBehaviour
         if (moveAction != null)
         {
             moveAction.action.Enable();
-            Debug.Log($"{moveAction.action.enabled}");
-            Debug.Log($"{moveAction.action.controls.Count}");
+            //Debug.Log($"{moveAction.action.enabled}");
+            //Debug.Log($"{moveAction.action.controls.Count}");
         }
     }
 

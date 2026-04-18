@@ -70,7 +70,12 @@ public class PartySaver : MonoBehaviour
         {
             if (roster.GetPlayerID() == playerID)
             {
-                roster.AddHeroToRoster(hero);
+  
+                HeroData clonedHero = Instantiate(hero);
+
+                clonedHero.SetOwnerId(playerID);
+
+                roster.AddHeroToRoster(clonedHero);
                 return;
             }
         }
@@ -84,5 +89,19 @@ public class PartySaver : MonoBehaviour
             if (roster.GetPlayerID() == playerID) return roster.GetSelectedHeroes().Count;
         }
         return 0;
+    }
+
+    //Grabs the actual list of the hero data for a specific player
+    public List<HeroData> GetHeroesForPlayer(PlayerIDs playerID)
+    {
+        foreach (PlayerRoster roster in playerRosterList)
+        {
+            if (roster.GetPlayerID() == playerID)
+            {
+              
+                return roster.GetSelectedHeroes();
+            }
+        }
+        return new List<HeroData>(); 
     }
 }

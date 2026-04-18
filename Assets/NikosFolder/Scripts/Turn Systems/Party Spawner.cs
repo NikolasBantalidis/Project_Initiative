@@ -8,11 +8,6 @@ public class PartySpawner : MonoBehaviour
     [SerializeField] private Transform[] player2SpawnPoints;
 
 
-    private void Start()
-    {
-      
-    }
-
 
     //if inside the roster the playerids match they spawn the heroes of that player
     public void Spawners()

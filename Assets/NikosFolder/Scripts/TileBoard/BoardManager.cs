@@ -16,10 +16,6 @@ public class BoardManager : MonoBehaviour
 
     private void Start()
     {
-        if (navMeshSurface != null)
-        {
-            navMeshSurface.BuildNavMesh();
-        }
        // Vector3 spawnPos = tilesPos[0, 0].transform.position + Vector3.up * 1f;
         partySpawner.Spawners();
     }
