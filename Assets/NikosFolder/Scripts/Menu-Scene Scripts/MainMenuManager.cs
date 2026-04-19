@@ -7,15 +7,15 @@ public class MainMenuManager : MonoBehaviour
 
     public void OpenExitPanel()
     {
-        mainMenuCanvasGroup.interactable = false;
-        mainMenuCanvasGroup.blocksRaycasts = false;
+        //mainMenuCanvasGroup.interactable = false;
+        //mainMenuCanvasGroup.blocksRaycasts = false;
         exitPanel.SetActive(true);
     }
 
     public void CloseExitPanel()
     {
-        mainMenuCanvasGroup.interactable = true;
-        mainMenuCanvasGroup.blocksRaycasts = true;
+        //mainMenuCanvasGroup.interactable = true;
+        //mainMenuCanvasGroup.blocksRaycasts = true;
         exitPanel.SetActive(false);
     }
 }

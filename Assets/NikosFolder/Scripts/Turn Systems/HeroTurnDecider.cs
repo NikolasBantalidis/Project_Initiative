@@ -7,10 +7,8 @@ using TMPro;
 public class HeroTurnDecider : MonoBehaviour
 {
     List<HeroData> allHeroes = new List<HeroData>();
-   
    [SerializeField] private Transform contentContainer;
-   [SerializeField] private GameObject heroIndicatorPrefab;
-   [SerializeField] private TextMeshProUGUI thisText;
+   [SerializeField] private TurnPortraitUi heroIndicatorPrefab;
 
     private void Start()
     {
@@ -20,6 +18,7 @@ public class HeroTurnDecider : MonoBehaviour
     //Assigns all the heroes under a single list 
     private void DetermineTurnOrders()
     {
+        List<HeroActor> myHeroActor = new List<HeroActor>();
         allHeroes.AddRange(PartySaver.Instance.GetHeroesForPlayer(PlayerIDs.Player1));
         allHeroes.AddRange(PartySaver.Instance.GetHeroesForPlayer(PlayerIDs.Player2));
         Debug.Log($"There are {allHeroes.Count} items in the master list.");
@@ -27,9 +26,11 @@ public class HeroTurnDecider : MonoBehaviour
 
         for (int i = 0; i < finalTurnOrder.Count; i++)
         {
-            Debug.Log($"Turn {i + 1} : {finalTurnOrder[i].name},Speed {finalTurnOrder[i].GetSpeed()},{finalTurnOrder[i].GetOwnerId()}");
+            HeroActor actorOnBoard = finalTurnOrder[i].GetHeroPrefab().GetComponent<HeroActor>();
+            myHeroActor.Add(actorOnBoard);
         }
         SpawnTurnOrderUI(finalTurnOrder);
+        TurnOrderIndicator.Instance.AdvanceTurnOrder(myHeroActor);
     }
 
 
@@ -37,11 +38,8 @@ public class HeroTurnDecider : MonoBehaviour
         {
             for (int i = 0; i < turnOrderList.Count; i++)
             {
-                GameObject newIndicator = Instantiate(heroIndicatorPrefab,contentContainer); 
-            if (thisText != null)
-            {
-                thisText.text = $"{i + 1}. {turnOrderList[i].name}\n({turnOrderList[i].GetOwnerId()})";
+                TurnPortraitUi newPortrait = Instantiate(heroIndicatorPrefab,contentContainer); 
+                newPortrait.SetUpPortrait(turnOrderList[i],i+1);
             }
-        }
         }
 }

@@ -37,7 +37,7 @@ public class DraftManager : MonoBehaviour
         if (currentPlayerSelect == PlayerIDs.Player1)
         {
             currentPlayerSelect = PlayerIDs.Player2;
-            ResetBoard();
+            ResetPicks();
             UpdateText();
 
         }
@@ -47,7 +47,7 @@ public class DraftManager : MonoBehaviour
         }
     }
     //Resets the buttons for the second player so he can choose 
-    private void ResetBoard()
+    private void ResetPicks()
     {
         foreach (SelectHeroButton button in allCharacterButtons)
         {
