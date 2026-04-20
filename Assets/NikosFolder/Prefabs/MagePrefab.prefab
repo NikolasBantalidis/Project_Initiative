@@ -182,6 +182,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6589545308714894084}
+  - component: {fileID: 393567112551439630}
   m_Layer: 0
   m_Name: MagePrefab
   m_TagString: Untagged
@@ -206,6 +207,21 @@ Transform:
   - {fileID: 8996057912968086718}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &393567112551439630
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 239754527332066540}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 242359f8a7b63c9469e32fcd2585087d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HeroActor
+  childRenderer: {fileID: 5136623146791779260}
+  defaultWhiteMaterial: {fileID: 2100000, guid: ad41087758192d742b8db1a80a8b7926, type: 2}
+  activeGreenMaterial: {fileID: 2100000, guid: 07ef9b57b9fa6ff4aa3970895d5c502d, type: 2}
 --- !u!1 &5068209409853759453
 GameObject:
   m_ObjectHideFlags: 0
@@ -218,7 +234,6 @@ GameObject:
   - component: {fileID: 5499780210492212310}
   - component: {fileID: 5136623146791779260}
   - component: {fileID: 3184982734434224904}
-  - component: {fileID: 1285508734970358444}
   m_Layer: 0
   m_Name: PlayerIndicator
   m_TagString: Untagged
@@ -274,7 +289,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
+  - {fileID: 2100000, guid: ad41087758192d742b8db1a80a8b7926, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -319,20 +334,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &1285508734970358444
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5068209409853759453}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 242359f8a7b63c9469e32fcd2585087d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HeroActor
-  turnIndicator: {r: 1, g: 1, b: 1, a: 1}
-  indicatorMaterial: {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
 --- !u!1 &7221341466770681642
 GameObject:
   m_ObjectHideFlags: 0

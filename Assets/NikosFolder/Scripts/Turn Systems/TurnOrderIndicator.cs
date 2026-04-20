@@ -21,9 +21,22 @@ public class TurnOrderIndicator : MonoBehaviour
         }
     }
 
-    public void AdvanceTurnOrder(List<HeroActor> incomingActors)
+    public void RecieveOrderAndStart(List<HeroActor> incomingActors)
     {
         finalTurnOrder = incomingActors;
         StartBattleLoop();
+    }
+
+    public void AdvanceTurnOrder()
+    {
+        finalTurnOrder[currentIndex].EndTurn();
+
+        currentIndex++;
+        if (currentIndex >= finalTurnOrder.Count)
+        {
+            currentIndex = 0;
+        }
+
+        finalTurnOrder[currentIndex].BeginTurn();
     }
 }

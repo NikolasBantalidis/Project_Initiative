@@ -6,40 +6,34 @@ using TMPro;
 
 public class HeroTurnDecider : MonoBehaviour
 {
-    List<HeroData> allHeroes = new List<HeroData>();
+    
    [SerializeField] private Transform contentContainer;
    [SerializeField] private TurnPortraitUi heroIndicatorPrefab;
 
     private void Start()
     {
+        PartySpawner.Instance.Spawners();
         DetermineTurnOrders();
     }
 
     //Assigns all the heroes under a single list 
     private void DetermineTurnOrders()
     {
-        List<HeroActor> myHeroActor = new List<HeroActor>();
-        allHeroes.AddRange(PartySaver.Instance.GetHeroesForPlayer(PlayerIDs.Player1));
-        allHeroes.AddRange(PartySaver.Instance.GetHeroesForPlayer(PlayerIDs.Player2));
-        Debug.Log($"There are {allHeroes.Count} items in the master list.");
-        List<HeroData> finalTurnOrder = allHeroes.OrderByDescending(hero => hero.GetSpeed()).ThenBy(hero => Random.value).ToList();
+        List<HeroActor> activeHeroActors = PartySpawner.Instance.spawnedActorsOnBoard;
 
-        for (int i = 0; i < finalTurnOrder.Count; i++)
-        {
-            HeroActor actorOnBoard = finalTurnOrder[i].GetHeroPrefab().GetComponent<HeroActor>();
-            myHeroActor.Add(actorOnBoard);
-        }
-        SpawnTurnOrderUI(finalTurnOrder);
-        TurnOrderIndicator.Instance.AdvanceTurnOrder(myHeroActor);
+        Debug.Log($"There are {activeHeroActors.Count} physical actors on the board.");
+        List<HeroActor> finalActorOrder = activeHeroActors.OrderByDescending(actor => actor.GetHeroData().GetSpeed()).ThenBy(actor => Random.value).ToList();
+        SpawnTurnOrderUI(finalActorOrder);
+        TurnOrderIndicator.Instance.RecieveOrderAndStart(finalActorOrder);
     }
 
 
-    private void SpawnTurnOrderUI(List<HeroData> turnOrderList) 
+    private void SpawnTurnOrderUI(List<HeroActor> turnOrderList)
+    {
+        for (int i = 0; i < turnOrderList.Count; i++)
         {
-            for (int i = 0; i < turnOrderList.Count; i++)
-            {
-                TurnPortraitUi newPortrait = Instantiate(heroIndicatorPrefab,contentContainer); 
-                newPortrait.SetUpPortrait(turnOrderList[i],i+1);
-            }
+            TurnPortraitUi newPortrait = Instantiate(heroIndicatorPrefab, contentContainer);
+            newPortrait.SetUpPortrait(turnOrderList[i].GetHeroData(), i + 1);
         }
+    }
 }

@@ -4,14 +4,22 @@ using System.Collections.Generic;
 
 public class PartySpawner : MonoBehaviour
 {
+
+    public static PartySpawner Instance;
+
     [SerializeField] private Transform[] player1SpawnPoints;
     [SerializeField] private Transform[] player2SpawnPoints;
+    public List<HeroActor> spawnedActorsOnBoard = new List<HeroActor>();
 
-
+    private void Awake()
+    {
+        Instance = this;
+    }
 
     //if inside the roster the playerids match they spawn the heroes of that player
     public void Spawners()
     {
+        spawnedActorsOnBoard.Clear();
         foreach (PlayerRoster roster in PartySaver.Instance.HeroesInList())
         {
             if (roster.GetPlayerID() == PlayerIDs.Player1)
@@ -32,7 +40,17 @@ public class PartySpawner : MonoBehaviour
         {
             if(i>=spawnPoints.Length) break;
             GameObject prefabSpawn = teamHeroes[i].GetHeroPrefab();
-            Instantiate(prefabSpawn, spawnPoints[i].position, spawnPoints[i].rotation);
+            GameObject spawnedClone = Instantiate(prefabSpawn, spawnPoints[i].position, spawnPoints[i].rotation);
+            HeroActor actorOnBoard = spawnedClone.GetComponent<HeroActor>();
+            if (actorOnBoard != null)
+            {
+                actorOnBoard.SetHeroData(teamHeroes[i]);
+                spawnedActorsOnBoard.Add(actorOnBoard);
+            }
+            else
+            {
+                Debug.Log($"{prefabSpawn.name} is missing the HeroActor script");
+            }
         }
     }
 }

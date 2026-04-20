@@ -1061,6 +1061,7 @@ MonoBehaviour:
   - {fileID: 1412116721}
   - {fileID: 1358535611}
   - {fileID: 1733083866}
+  spawnedActorsOnBoard: []
 --- !u!1 &805471921
 GameObject:
   m_ObjectHideFlags: 0
@@ -2367,9 +2368,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 249774746}
-        m_TargetAssemblyTypeName: TurnManager, Assembly-CSharp
-        m_MethodName: 
+      - m_Target: {fileID: 249774750}
+        m_TargetAssemblyTypeName: TurnOrderIndicator, Assembly-CSharp
+        m_MethodName: AdvanceTurnOrder
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
