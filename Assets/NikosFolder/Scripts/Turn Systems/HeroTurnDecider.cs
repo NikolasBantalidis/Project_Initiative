@@ -24,7 +24,7 @@ public class HeroTurnDecider : MonoBehaviour
         Debug.Log($"There are {activeHeroActors.Count} physical actors on the board.");
         List<HeroActor> finalActorOrder = activeHeroActors.OrderByDescending(actor => actor.GetHeroData().GetSpeed()).ThenBy(actor => Random.value).ToList();
         SpawnTurnOrderUI(finalActorOrder);
-        TurnOrderIndicator.Instance.RecieveOrderAndStart(finalActorOrder);
+        TurnManager.Instance.RecieveOrderAndStart(finalActorOrder);
     }
 
 

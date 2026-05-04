@@ -19,6 +19,7 @@ public class PartySpawner : MonoBehaviour
     //if inside the roster the playerids match they spawn the heroes of that player
     public void Spawners()
     {
+        Debug.Log($"CRITICAL CHECK: PartySaver has {PartySaver.Instance.HeroesInList().Count} rosters in its list.");
         spawnedActorsOnBoard.Clear();
         foreach (PlayerRoster roster in PartySaver.Instance.HeroesInList())
         {

@@ -5,6 +5,7 @@ using UnityEngine.AI;
 public class PlayerMovement : MonoBehaviour
 {
     #region SerializeFields private
+    [SerializeField] private HeroActor myHeroActor;
     [SerializeField] private PlayerInputHandler inputHandler;
     [SerializeField] private NavMeshAgent agent;
     [SerializeField] private Camera cam;
@@ -38,18 +39,19 @@ public class PlayerMovement : MonoBehaviour
     #region Methods
     private void OnClickToMove()
     {
-        if (cam == null) return;
-        if (agent == null) return;
-        if (Mouse.current == null) return;
-
+        if (!TurnManager.Instance.IsItMyTurn(myHeroActor))
+        {
+            return;
+        }
+        if (cam == null || agent == null || Mouse.current == null) return;
         Vector2 mousePos = Mouse.current.position.ReadValue();
         Ray ray = cam.ScreenPointToRay(new Vector3(mousePos.x, mousePos.y, 0f));
-
         RaycastHit hit;
         bool didHit = Physics.Raycast(ray, out hit, rayDistance, tileMask);
-        if (!didHit) return;
-        Vector3 destination = hit.collider.transform.position + Vector3.up * destinationYOffset;
 
+        if (!didHit) return;
+        
+        Vector3 destination = hit.point + Vector3.up * destinationYOffset;
         agent.SetDestination(destination);
     }
 

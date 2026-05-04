@@ -1,12 +1,61 @@
 using UnityEngine;
 using System.Collections.Generic;
 using System.Linq;
+using System;
 
 public class TurnManager : MonoBehaviour
 {
 
-    private void Start()
+    public static TurnManager Instance;
+
+    public static event Action<HeroActor> OnTurnChanged;
+
+    private int currentIndex = 0;
+
+    private List<HeroActor> finalTurnOrder = new List<HeroActor>();
+
+    private void Awake()
     {
-        
+        Instance = this;
+    }
+
+    public void StartBattleLoop()
+    {
+        currentIndex = 0;
+        if (finalTurnOrder.Count > 0)
+        {
+            HeroActor startingHero =  finalTurnOrder[currentIndex];
+            startingHero.BeginTurn();
+            OnTurnChanged?.Invoke(startingHero);
+        }
+    }
+
+    public void RecieveOrderAndStart(List<HeroActor> incomingActors)
+    {
+        finalTurnOrder = incomingActors;
+        StartBattleLoop();
+    }
+
+    public void AdvanceTurnOrder()
+    {
+        finalTurnOrder[currentIndex].EndTurn();
+
+        currentIndex++;
+        if (currentIndex >= finalTurnOrder.Count)
+        {
+            currentIndex = 0;
+        }
+        HeroActor nextHero = finalTurnOrder[currentIndex];
+        nextHero.BeginTurn();
+        OnTurnChanged?.Invoke(nextHero);
+    }
+
+
+    public bool IsItMyTurn(HeroActor requestingActor)
+    {
+        if(finalTurnOrder == null || finalTurnOrder.Count == 0)  return false;
+
+
+        return finalTurnOrder[currentIndex] == requestingActor;
     }
 }

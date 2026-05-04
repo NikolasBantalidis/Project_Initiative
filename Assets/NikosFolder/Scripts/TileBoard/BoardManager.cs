@@ -17,6 +17,6 @@ public class BoardManager : MonoBehaviour
     private void Start()
     {
        // Vector3 spawnPos = tilesPos[0, 0].transform.position + Vector3.up * 1f;
-        partySpawner.Spawners();
+        //partySpawner.Spawners();
     }
 }

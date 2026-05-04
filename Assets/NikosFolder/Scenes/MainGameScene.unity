@@ -1073,7 +1073,7 @@ GameObject:
   - component: {fileID: 805471922}
   - component: {fileID: 805471923}
   - component: {fileID: 805471924}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: BoardManager
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1987,7 +1987,7 @@ GameObject:
   - component: {fileID: 1633377396}
   - component: {fileID: 1633377395}
   - component: {fileID: 1633377399}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Plane
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2368,8 +2368,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 249774750}
-        m_TargetAssemblyTypeName: TurnOrderIndicator, Assembly-CSharp
+      - m_Target: {fileID: 249774749}
+        m_TargetAssemblyTypeName: TurnManager, Assembly-CSharp
         m_MethodName: AdvanceTurnOrder
         m_Mode: 1
         m_Arguments:

@@ -36,6 +36,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 7828464586901864132}
+  - {fileID: 8742334186115153300}
   m_Father: {fileID: 6589545308714894084}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &5403664975772979207
@@ -143,6 +144,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f5e052a3514f86a4eafc6045ca8f1e69, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
+  myHeroActor: {fileID: 4276648502769729513}
   inputHandler: {fileID: 8632001882522409643}
   agent: {fileID: 4851065948954598277}
   cam: {fileID: 0}
@@ -203,7 +205,6 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 8742334186115153300}
   - {fileID: 8996057912968086718}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -366,7 +367,7 @@ Transform:
   m_LocalScale: {x: 1, y: 0.14343, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 6589545308714894084}
+  m_Father: {fileID: 8996057912968086718}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &7215008819629427479
 MeshFilter:
