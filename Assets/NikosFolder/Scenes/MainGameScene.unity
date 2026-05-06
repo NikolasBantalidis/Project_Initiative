@@ -330,6 +330,7 @@ GameObject:
   - component: {fileID: 249774747}
   - component: {fileID: 249774749}
   - component: {fileID: 249774750}
+  - component: {fileID: 249774751}
   m_Layer: 0
   m_Name: Turn PlaceHolders
   m_TagString: Untagged
@@ -390,6 +391,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d11d3c5617e27aa438322b4c9e07d98a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TurnOrderIndicator
+--- !u!114 &249774751
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 249774746}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5ab190adc27d6554bb98103f9a52b74e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TimerManager
+  totalTimer: 40
 --- !u!1 &313107121
 GameObject:
   m_ObjectHideFlags: 0
@@ -1260,7 +1274,7 @@ MonoBehaviour:
   m_HandleRect: {fileID: 506956249}
   m_Direction: 0
   m_Value: 0
-  m_Size: 0.9999736
+  m_Size: 1
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
