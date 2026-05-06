@@ -2,10 +2,13 @@ using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
+using System;
 
 public class TimerManager:MonoBehaviour
 {
     public static TimerManager Instance;
+
+    public static event Action<float> OnTimerTicked;
 
     #region Private Variables
     [SerializeField] private float totalTimer;
@@ -23,7 +26,7 @@ public class TimerManager:MonoBehaviour
     }
     #endregion
 
-    private void Start()
+    private void Awake()
     {
         Instance = this;
 
@@ -33,10 +36,12 @@ public class TimerManager:MonoBehaviour
 
     //Sets the currentTimer to the max value which is totalTimer
     //Will be used at the start of each heroes turn so the timer always resets
-    public void StartTimer()
+    public void StartTimer(float time)
     {
         StopTimer();
-        //GetCurentTimer();
+        totalTimer = time; // for now this is like that because i havent made the options accesiblity stuff yet :0 karkinos
+        currentTimer = totalTimer;
+        OnTimerTicked?.Invoke(currentTimer);
         startTurnTimer = StartCoroutine(StartTurnTimerNumerator());
     }
 
@@ -44,7 +49,7 @@ public class TimerManager:MonoBehaviour
     {
         if(startTurnTimer != null)
             {
-                StopCoroutine(StartTurnTimerNumerator());
+                StopCoroutine(startTurnTimer);
                 startTurnTimer = null;
             }
     }
@@ -58,6 +63,7 @@ public class TimerManager:MonoBehaviour
             Debug.Log($"Time Remaining For Turn : {currentTimer}");
             yield return new WaitForSeconds(1f);
             currentTimer -= 1f;
+            OnTimerTicked?.Invoke(currentTimer);
         }
         Debug.Log($"Time is up for the turn to advance");
         TurnManager.Instance.AdvanceTurnOrder();

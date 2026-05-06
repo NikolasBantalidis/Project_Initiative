@@ -27,7 +27,7 @@ public class TurnManager : MonoBehaviour
             HeroActor startingHero =  finalTurnOrder[currentIndex];
             startingHero.BeginTurn();
             OnTurnChanged?.Invoke(startingHero);
-            TimerManager.Instance.StartTimer();
+            TimerManager.Instance.StartTimer(30f);
         }
     }
 
@@ -51,7 +51,7 @@ public class TurnManager : MonoBehaviour
         nextHero.BeginTurn();
         OnTurnChanged?.Invoke(nextHero);
 
-        TimerManager.Instance.StartTimer();
+        TimerManager.Instance.StartTimer(30f);
     }
 
 
