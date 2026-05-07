@@ -22,7 +22,7 @@ public class HeroTurnDecider : MonoBehaviour
         List<HeroActor> activeHeroActors = PartySpawner.Instance.spawnedActorsOnBoard;
 
         Debug.Log($"There are {activeHeroActors.Count} physical actors on the board.");
-        List<HeroActor> finalActorOrder = activeHeroActors.OrderByDescending(actor => actor.GetHeroData().GetSpeed()).ThenBy(actor => Random.value).ToList();
+        List<HeroActor> finalActorOrder = activeHeroActors.OrderByDescending(actor => actor.GetHeroData().GetInitiative()).ThenBy(actor => Random.value).ToList();
         SpawnTurnOrderUI(finalActorOrder);
         TurnManager.Instance.RecieveOrderAndStart(finalActorOrder);
     }
