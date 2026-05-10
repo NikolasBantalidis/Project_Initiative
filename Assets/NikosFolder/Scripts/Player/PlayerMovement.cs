@@ -1,6 +1,8 @@
+using System.Collections;
+using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.InputSystem;
 using UnityEngine.AI;
+using UnityEngine.InputSystem;
 
 public class PlayerMovement : MonoBehaviour
 {
@@ -12,7 +14,9 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private LayerMask tileMask;
     [SerializeField] private float rayDistance = 200f;
     private float heroDistanceSpeed;
+    private float totalSpeed;
     private NavMeshPath navMeshPath;
+    private bool amICurrentlyMoving;
     
  
     [SerializeField] private float destinationYOffset = 0f;
@@ -28,7 +32,9 @@ public class PlayerMovement : MonoBehaviour
 
     private void Start()
     {
-        heroDistanceSpeed = myHeroActor.GetHeroData().GetHeroTotalMovementSpeed();
+        totalSpeed = myHeroActor.GetHeroData().GetHeroTotalMovementSpeed();
+        heroDistanceSpeed = totalSpeed;
+        amICurrentlyMoving = false;
     }
 
     private void OnEnable()
@@ -49,10 +55,8 @@ public class PlayerMovement : MonoBehaviour
     #region Methods
     private void OnClickToMove()
     {
-        if (!TurnManager.Instance.IsItMyTurn(myHeroActor))
-        {
-            return;
-        }
+        if(amICurrentlyMoving) return;
+        if (!TurnManager.Instance.IsItMyTurn(myHeroActor)) return;
         if (cam == null || agent == null || Mouse.current == null) return;
         Vector2 mousePos = Mouse.current.position.ReadValue();
         Ray ray = cam.ScreenPointToRay(new Vector3(mousePos.x, mousePos.y, 0f));
@@ -85,11 +89,13 @@ public class PlayerMovement : MonoBehaviour
         return Mathf.Infinity;
     }
 
-
+    //Walks along the calculated path and forces the hero to stop exactly when their movement speed hits zero.
     private void MoveAsFarAsPossible()
     {
         float remainingMovement = heroDistanceSpeed;
         Vector3 finalDestination = transform.position;
+        Debug.Log($"I start with {remainingMovement}");
+
 
         for(int i = 0; i < navMeshPath.corners.Length - 1; i++)
         {
@@ -113,8 +119,57 @@ public class PlayerMovement : MonoBehaviour
         }
         float movementUsed = heroDistanceSpeed - remainingMovement;
         heroDistanceSpeed -= movementUsed;
+        Debug.Log($"My movent speed is : {heroDistanceSpeed}");
         agent.SetDestination(finalDestination);
+        amICurrentlyMoving = true;
+        StartCoroutine(WaitForArrival());
     }
 
+    //Method that gets called on heroActor so it can refill the movementSpeed at the begining of the turn
+    public void RefillMovementSpeed()
+    {
+        heroDistanceSpeed = totalSpeed; 
+    }
+
+    //IEnumerator used so i dont have a whole update checking if agent arrived at destination so it can unlock the mouse click 
+    private IEnumerator WaitForArrival()
+    {
+        yield return new WaitUntil(() => !agent.pathPending);
+        while (true)
+        {
+            if (!agent.isActiveAndEnabled || !agent.isOnNavMesh)
+            {
+                break;
+            }
+            if (agent.remainingDistance <= agent.stoppingDistance)
+            {
+                break;
+            }
+            if (agent.velocity.sqrMagnitude < 0.01f)
+            {
+                yield return new WaitForSeconds(0.2f);
+                if (agent.isActiveAndEnabled && agent.isOnNavMesh && agent.velocity.sqrMagnitude < 0.01f)
+                {
+                    agent.ResetPath();
+                    break;
+                }
+            }
+            yield return null;
+    }
+            yield return new WaitUntil(() => agent.remainingDistance <= agent.stoppingDistance);
+        amICurrentlyMoving = false;
+        
+    }
+   // Instantly stops the character from moving and cancels any active pathfinding.
+    public void ForceStopMovement()
+    {
+      
+        StopAllCoroutines();
+        amICurrentlyMoving = false;
+        if (agent != null && agent.isActiveAndEnabled && agent.isOnNavMesh)
+        {
+            agent.ResetPath();
+        }
+    }
     #endregion
 }

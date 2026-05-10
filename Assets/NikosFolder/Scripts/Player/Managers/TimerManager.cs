@@ -60,7 +60,7 @@ public class TimerManager:MonoBehaviour
     {
         while(currentTimer > 0)   
         { 
-            Debug.Log($"Time Remaining For Turn : {currentTimer}");
+            //Debug.Log($"Time Remaining For Turn : {currentTimer}");
             yield return new WaitForSeconds(1f);
             currentTimer -= 1f;
             OnTimerTicked?.Invoke(currentTimer);

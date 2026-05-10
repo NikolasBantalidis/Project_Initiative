@@ -16,6 +16,7 @@ MonoBehaviour:
   physicalResistance: 10
   magicalResistance: 10
   heroHealth: 100
-  speed: 7
+  iniative: 3
   heroPrefab: {fileID: 239754527332066540, guid: 7339b7168c0427a4eab6a6da0f6a93e9, type: 3}
   ownerId: 0
+  heroTotalMovementSpeed: 20

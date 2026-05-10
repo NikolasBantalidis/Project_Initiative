@@ -8,6 +8,8 @@ public class HeroActor : MonoBehaviour
 
     [SerializeField] private Material defaultWhiteMaterial;
     [SerializeField] private Material activeGreenMaterial;
+    [SerializeField] private PlayerMovement movementScript;
+    [SerializeField] private NavMeshSwitcher navMeshSwitcher;
 
     public HeroData GetHeroData() => heroData; 
 
@@ -19,16 +21,10 @@ public class HeroActor : MonoBehaviour
     public void BeginTurn()
     {
         isMyTurn = true;
-        if (childRenderer != null)
-        {
-            childRenderer.material = activeGreenMaterial;
-            Debug.Log($"[COLOR LOG] {gameObject.name} successfully turned GREEN.");
-        }
-        else
-        {
-            // If it fails to turn green, this will scream at you in red text!
-            Debug.Log($"[COLOR ERROR] {gameObject.name} tried to turn green, but the childRenderer slot in the Inspector is EMPTY");
-        }
+        movementScript.RefillMovementSpeed();
+        if (childRenderer != null) childRenderer.material = activeGreenMaterial;
+        
+       if(navMeshSwitcher !=null ) navMeshSwitcher.EnableAgent();
     }
 
     public void EndTurn()
@@ -36,5 +32,7 @@ public class HeroActor : MonoBehaviour
 
         isMyTurn=false;
         childRenderer.material = defaultWhiteMaterial;
+        movementScript.ForceStopMovement();
+        if (navMeshSwitcher != null) navMeshSwitcher.EnableObstacle();
     }
 }
