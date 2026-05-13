@@ -134,6 +134,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInputHandler
   moveAction: {fileID: -9091002136063395385, guid: 2c09cdac2c5ecf742910f887843be9c6, type: 3}
+  panAction: {fileID: -7998125480996337402, guid: 2c09cdac2c5ecf742910f887843be9c6, type: 3}
+  toggleAction: {fileID: 7404254984648473050, guid: 2c09cdac2c5ecf742910f887843be9c6, type: 3}
 --- !u!114 &3142097115286149995
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -257,6 +259,7 @@ MonoBehaviour:
   activeGreenMaterial: {fileID: 2100000, guid: 07ef9b57b9fa6ff4aa3970895d5c502d, type: 2}
   movementScript: {fileID: 3142097115286149995}
   navMeshSwitcher: {fileID: 1405776305478040915}
+  myInputHandler: {fileID: 8632001882522409643}
 --- !u!1 &450360817136604171
 GameObject:
   m_ObjectHideFlags: 0

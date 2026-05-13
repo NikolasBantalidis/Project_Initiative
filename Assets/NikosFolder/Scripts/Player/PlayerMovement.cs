@@ -41,7 +41,7 @@ public class PlayerMovement : MonoBehaviour
     {
         if (inputHandler != null)
         {
-            inputHandler.clickToMoveInstatiated += OnClickToMove;
+            inputHandler.ClickToMoveInstatiated += OnClickToMove;
         }
     }
 
@@ -49,10 +49,11 @@ public class PlayerMovement : MonoBehaviour
     {
         if (inputHandler != null)
         {
-            inputHandler.clickToMoveInstatiated -= OnClickToMove;
+            inputHandler.ClickToMoveInstatiated -= OnClickToMove;
         }
     }
     #region Methods
+
     private void OnClickToMove()
     {
         if(amICurrentlyMoving) return;

@@ -11,7 +11,9 @@ public class HeroActor : MonoBehaviour
     [SerializeField] private PlayerMovement movementScript;
     [SerializeField] private NavMeshSwitcher navMeshSwitcher;
 
+    [SerializeField] private PlayerInputHandler myInputHandler;
     public HeroData GetHeroData() => heroData; 
+    public PlayerInputHandler GetPlayerInputHandler() => myInputHandler;
 
     public void SetHeroData(HeroData myData)
     {
