@@ -133,6 +133,9 @@ MonoBehaviour:
   moveAction: {fileID: -9091002136063395385, guid: 2c09cdac2c5ecf742910f887843be9c6, type: 3}
   panAction: {fileID: -7998125480996337402, guid: 2c09cdac2c5ecf742910f887843be9c6, type: 3}
   toggleAction: {fileID: 7404254984648473050, guid: 2c09cdac2c5ecf742910f887843be9c6, type: 3}
+  rotateButtonAction: {fileID: 8718902867654502953, guid: 2c09cdac2c5ecf742910f887843be9c6, type: 3}
+  rotateDeltaAction: {fileID: 775272527821435769, guid: 2c09cdac2c5ecf742910f887843be9c6, type: 3}
+  zoomAction: {fileID: 6115125496245521273, guid: 2c09cdac2c5ecf742910f887843be9c6, type: 3}
 --- !u!114 &1405776305478040915
 MonoBehaviour:
   m_ObjectHideFlags: 0

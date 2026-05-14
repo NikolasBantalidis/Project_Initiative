@@ -313,8 +313,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 154383759}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.6087611, y: 0, z: 0, w: 0.7933537}
-  m_LocalPosition: {x: 0, y: 4.2999983, z: -8.251667}
+  m_LocalRotation: {x: 0.4331888, y: 0.00000015248534, z: -0.00000007328826, w: 0.90130323}
+  m_LocalPosition: {x: 0, y: -0.7000017, z: -1.251667}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2062,6 +2062,7 @@ GameObject:
   - component: {fileID: 1409530572}
   - component: {fileID: 1409530573}
   - component: {fileID: 1409530574}
+  - component: {fileID: 1409530575}
   m_Layer: 0
   m_Name: LockedCinemachineCamera
   m_TagString: Untagged
@@ -2145,7 +2146,36 @@ MonoBehaviour:
     AngularDampingMode: 0
     RotationDamping: {x: 1, y: 1, z: 1}
     QuaternionDamping: 1
-  FollowOffset: {x: 0, y: 15, z: 0}
+  FollowOffset: {x: 0, y: 10, z: -8}
+--- !u!114 &1409530575
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1409530571}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f38bda98361e1de48a4ca2bd86ea3c17, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineRotationComposer
+  Composition:
+    ScreenPosition: {x: 0, y: 0}
+    DeadZone:
+      Enabled: 0
+      Size: {x: 0.2, y: 0.2}
+    HardLimits:
+      Enabled: 0
+      Size: {x: 0.8, y: 0.8}
+      Offset: {x: 0, y: 0}
+  CenterOnActivate: 1
+  TargetOffset: {x: 0, y: 0, z: 0}
+  Damping: {x: 0, y: 0}
+  Lookahead:
+    Enabled: 0
+    Time: 0
+    Smoothing: 0
+    IgnoreY: 0
 --- !u!1 &1412116720
 GameObject:
   m_ObjectHideFlags: 0
@@ -2781,7 +2811,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CameraManager
   lockedCamera: {fileID: 1409530573}
   freeLookCamera: {fileID: 2060423119}
-  wasdCameraTarget: {fileID: 1409530572}
+  wasdCameraTarget: {fileID: 1961202833}
   cameraController: {fileID: 2089769375}
 --- !u!1 &2027621612
 GameObject:
@@ -2927,6 +2957,7 @@ GameObject:
   - component: {fileID: 2060423118}
   - component: {fileID: 2060423119}
   - component: {fileID: 2060423120}
+  - component: {fileID: 2060423121}
   m_Layer: 0
   m_Name: FreeLookCinemachineCamera
   m_TagString: Untagged
@@ -2942,8 +2973,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2060423117}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.38268343, y: 0, z: 0, w: 0.92387956}
-  m_LocalPosition: {x: 0, y: 5.4903994, z: -23.090376}
+  m_LocalRotation: {x: 0.18515423, y: 0.00000012832118, z: -0.000000110257055, w: 0.9827095}
+  m_LocalPosition: {x: 0, y: 4.6602654, z: -14.528199}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3010,7 +3041,36 @@ MonoBehaviour:
     AngularDampingMode: 0
     RotationDamping: {x: 1, y: 1, z: 1}
     QuaternionDamping: 1
-  FollowOffset: {x: 0, y: 15, z: -15}
+  FollowOffset: {x: 0, y: 10, z: -8}
+--- !u!114 &2060423121
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2060423117}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f38bda98361e1de48a4ca2bd86ea3c17, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineRotationComposer
+  Composition:
+    ScreenPosition: {x: 0, y: 0}
+    DeadZone:
+      Enabled: 0
+      Size: {x: 0.2, y: 0.2}
+    HardLimits:
+      Enabled: 0
+      Size: {x: 0.8, y: 0.8}
+      Offset: {x: 0, y: 0}
+  CenterOnActivate: 1
+  TargetOffset: {x: 0, y: 0, z: 0}
+  Damping: {x: 0, y: 0}
+  Lookahead:
+    Enabled: 0
+    Time: 0
+    Smoothing: 0
+    IgnoreY: 0
 --- !u!1 &2089769373
 GameObject:
   m_ObjectHideFlags: 0
@@ -3058,7 +3118,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4e688ef608eca734a8852622e3de9c15, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraController
+  lockedCameraFollow: {fileID: 1409530574}
+  freeLookCameraFollow: {fileID: 2060423120}
   panSpeed: 15
+  rotationSpeed: 20
+  zoomSpeed: 2
+  minZoom: 5
+  maxZoom: 30
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

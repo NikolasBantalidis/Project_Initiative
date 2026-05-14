@@ -46,6 +46,10 @@ public class CameraManager : MonoBehaviour
         isCameraLocked = true;
         lockedCamera.Priority = 10;
         freeLookCamera.Priority = 0;
+        if (cameraController != null)
+        {
+            cameraController.CameraRotationReset();
+        }
     }
 
     private void UnlockCamera()
@@ -53,7 +57,7 @@ public class CameraManager : MonoBehaviour
         isCameraLocked = false;
 
 
-        if(currentActiveHero != null)
+        if (currentActiveHero != null)
         {
             wasdCameraTarget.position = currentActiveHero.transform.position;
         }
