@@ -7,12 +7,21 @@ public class PlayerInputHandler : MonoBehaviour
     [SerializeField] private InputActionReference moveAction; // Pont and click player movement
     [SerializeField] private InputActionReference panAction; //Camera Movement
     [SerializeField] private InputActionReference toggleAction;
+
+
+    [SerializeField] private InputActionReference rotateButtonAction; //The button for the rotate
+    [SerializeField] private InputActionReference rotateDeltaAction; // The actual rotating
+    [SerializeField] private InputActionReference zoomAction; //zooming in and out action
+
     public event Action ClickToMoveInstatiated;
     public event Action CameraToggleInstantiated;
 
     private bool toggleRequest;
 
     public Vector2 PanInput() => panAction.action.ReadValue<Vector2>();
+    public bool IsRotatePressed() => rotateButtonAction != null && rotateButtonAction.action.IsPressed();
+    public float RotationInput() => rotateDeltaAction != null ? rotateDeltaAction.action.ReadValue<Vector2>().x : 0f; 
+    public float ZoomInput() => zoomAction != null ? zoomAction.action.ReadValue<Vector2>().y : 0f;
 
     #region OnEnable & OnDisable
     private void OnEnable()
@@ -31,16 +40,22 @@ public class PlayerInputHandler : MonoBehaviour
     #region Enable & Disable Actions
     private void EnableActions()
     {
-        if (moveAction != null) moveAction.action.Enable();
-        if (panAction != null) panAction.action.Enable();
-        if (toggleAction != null) toggleAction.action.Enable();
+        moveAction?.action.Enable();
+        panAction?.action.Enable();
+        toggleAction?.action.Enable();
+        rotateButtonAction?.action.Enable();
+        rotateDeltaAction?.action.Enable();
+        zoomAction?.action.Enable();
     }
 
     private void DisableActions()
     {
-        if (moveAction != null) moveAction.action.Disable();
-        if (panAction != null) panAction.action.Disable();
-        if (toggleAction != null) toggleAction.action.Disable();
+        moveAction?.action.Disable();
+        panAction?.action.Disable();
+        toggleAction?.action.Disable();
+        rotateButtonAction?.action.Disable();
+        rotateDeltaAction?.action.Disable();
+        zoomAction?.action.Disable();
     }
     #endregion
 

@@ -13,9 +13,6 @@ GameObject:
   - component: {fileID: 6455038956554056643}
   - component: {fileID: 3965724599422586957}
   - component: {fileID: 8632001882522409643}
-  - component: {fileID: 3142097115286149995}
-  - component: {fileID: 4851065948954598277}
-  - component: {fileID: 271263343866643389}
   - component: {fileID: 834025965660512996}
   m_Layer: 0
   m_Name: Player
@@ -136,65 +133,6 @@ MonoBehaviour:
   moveAction: {fileID: -9091002136063395385, guid: 2c09cdac2c5ecf742910f887843be9c6, type: 3}
   panAction: {fileID: -7998125480996337402, guid: 2c09cdac2c5ecf742910f887843be9c6, type: 3}
   toggleAction: {fileID: 7404254984648473050, guid: 2c09cdac2c5ecf742910f887843be9c6, type: 3}
---- !u!114 &3142097115286149995
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 53620788477277997}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f5e052a3514f86a4eafc6045ca8f1e69, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
-  myHeroActor: {fileID: 393567112551439630}
-  inputHandler: {fileID: 8632001882522409643}
-  agent: {fileID: 4851065948954598277}
-  cam: {fileID: 0}
-  tileMask:
-    serializedVersion: 2
-    m_Bits: 128
-  rayDistance: 200
-  destinationYOffset: 0
---- !u!195 &4851065948954598277
-NavMeshAgent:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 53620788477277997}
-  m_Enabled: 1
-  m_AgentTypeID: 0
-  m_Radius: 0.5
-  m_Speed: 3.5
-  m_Acceleration: 8
-  avoidancePriority: 50
-  m_AngularSpeed: 120
-  m_StoppingDistance: 0.5
-  m_AutoTraverseOffMeshLink: 1
-  m_AutoBraking: 1
-  m_AutoRepath: 1
-  m_Height: 2
-  m_BaseOffset: 1
-  m_WalkableMask: 4294967295
-  m_ObstacleAvoidanceType: 4
---- !u!208 &271263343866643389
-NavMeshObstacle:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 53620788477277997}
-  m_Enabled: 0
-  serializedVersion: 3
-  m_Shape: 0
-  m_Extents: {x: 0.5, y: 1, z: 0.5}
-  m_MoveThreshold: 0.1
-  m_Carve: 1
-  m_CarveOnlyStationary: 1
-  m_Center: {x: 0, y: 0, z: 0}
-  m_TimeToStationary: 0.5
 --- !u!114 &834025965660512996
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -207,8 +145,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f4ea866db0ba9f5479e053004f1e5712, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NavMeshSwitcher
-  agent: {fileID: 4851065948954598277}
-  obstacle: {fileID: 271263343866643389}
+  agent: {fileID: 2448165657223410263}
+  obstacle: {fileID: 7126872831248694084}
 --- !u!1 &239754527332066540
 GameObject:
   m_ObjectHideFlags: 0
@@ -219,6 +157,9 @@ GameObject:
   m_Component:
   - component: {fileID: 6589545308714894084}
   - component: {fileID: 393567112551439630}
+  - component: {fileID: 8996160903938337996}
+  - component: {fileID: 2448165657223410263}
+  - component: {fileID: 7126872831248694084}
   m_Layer: 0
   m_Name: MagePrefab
   m_TagString: Untagged
@@ -257,9 +198,68 @@ MonoBehaviour:
   childRenderer: {fileID: 5136623146791779260}
   defaultWhiteMaterial: {fileID: 2100000, guid: ad41087758192d742b8db1a80a8b7926, type: 2}
   activeGreenMaterial: {fileID: 2100000, guid: 07ef9b57b9fa6ff4aa3970895d5c502d, type: 2}
-  movementScript: {fileID: 3142097115286149995}
+  movementScript: {fileID: 8996160903938337996}
   navMeshSwitcher: {fileID: 834025965660512996}
   myInputHandler: {fileID: 8632001882522409643}
+--- !u!114 &8996160903938337996
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 239754527332066540}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f5e052a3514f86a4eafc6045ca8f1e69, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
+  myHeroActor: {fileID: 393567112551439630}
+  inputHandler: {fileID: 8632001882522409643}
+  agent: {fileID: 2448165657223410263}
+  cam: {fileID: 0}
+  tileMask:
+    serializedVersion: 2
+    m_Bits: 128
+  rayDistance: 200
+  destinationYOffset: 0
+--- !u!195 &2448165657223410263
+NavMeshAgent:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 239754527332066540}
+  m_Enabled: 1
+  m_AgentTypeID: 0
+  m_Radius: 0.5
+  m_Speed: 3.5
+  m_Acceleration: 8
+  avoidancePriority: 50
+  m_AngularSpeed: 120
+  m_StoppingDistance: 0.5
+  m_AutoTraverseOffMeshLink: 1
+  m_AutoBraking: 1
+  m_AutoRepath: 1
+  m_Height: 2
+  m_BaseOffset: 1
+  m_WalkableMask: 4294967295
+  m_ObstacleAvoidanceType: 4
+--- !u!208 &7126872831248694084
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 239754527332066540}
+  m_Enabled: 0
+  serializedVersion: 3
+  m_Shape: 0
+  m_Extents: {x: 0.5, y: 1, z: 0.5}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 0, y: 0, z: 0}
+  m_TimeToStationary: 0.5
 --- !u!1 &5068209409853759453
 GameObject:
   m_ObjectHideFlags: 0

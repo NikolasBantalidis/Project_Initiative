@@ -1,4 +1,5 @@
 using UnityEngine;
+using Unity.Cinemachine;
 
 public class CameraController : MonoBehaviour
 {
@@ -7,7 +8,11 @@ public class CameraController : MonoBehaviour
      private PlayerInputHandler inputHandler;
 
     [Header("Settings")]
-    [SerializeField] private float panSpeed ;
+    [SerializeField] private float panSpeed = 10f;
+    [SerializeField] private float rotationSpeed = 20f;
+    [SerializeField] private float zoomSpeed = 2f;
+    [SerializeField] private float minZoom = 5f;
+    [SerializeField] private float maxZoom = 30f;
 
     public PlayerInputHandler CameraControlerInput() => inputHandler;
 
@@ -15,13 +20,8 @@ public class CameraController : MonoBehaviour
     {
         inputHandler = newInputHandler;
     }
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
-
-    // Update is called once per frame
+    
+    
     private void LateUpdate()
     {
         CameraMovement();
@@ -33,8 +33,16 @@ public class CameraController : MonoBehaviour
         if (inputHandler == null) return;
         Vector2 inputDirection = inputHandler.PanInput();
         if(inputDirection == Vector2.zero) return;
+            
+        Vector3 camForward = Camera.main.transform.forward;
+        Vector3 camRight = Camera.main.transform.right;
 
-        Vector3 moveDirection = new Vector3(inputDirection.x,0f,inputDirection.y);
+        camForward.y = 0f;
+        camRight.y = 0f;
+        camForward.Normalize();
+        camRight.Normalize();
+
+        Vector3 moveDirection = (camForward*inputDirection.y) + (camRight*inputDirection.x);
         transform.Translate(moveDirection*panSpeed*Time.deltaTime,Space.World);
         
     }
