@@ -13,18 +13,19 @@ public class HealthManager : MonoBehaviour
     [SerializeField] private float currentHeroHealth;
   
     //Sets the health and adds the resistances
-    private void InitializeHealth(float maxHealth,float physResistance,float magResistnace)
+    public void InitializeHealth(float maxHealth,float physResistance,float magResistnace)
     {
         maxHeroHealth = maxHealth;
         currentHeroHealth = maxHeroHealth;
+        resistances.Clear();
         resistances.Add(AbilityDamageType.Physical, physResistance);
         resistances.Add(AbilityDamageType.Magical, magResistnace);
-      //  OnHealthChange?.Invoke(currentHeroHealth,maxHeroHealth); //Something like this propalby
+       OnHealthChange?.Invoke(currentHeroHealth,maxHeroHealth); //Something like this propalby
       
     }
 
     //Calculates the basDdamage alongside the resistances to give a final damage number if that number reaches lower or 0 it forces it to be 0 and calls the Die method
-    private void TakeDamage(float baseDamage,AbilityDamageType incomingDamageType)
+   public void TakeDamage(float baseDamage,AbilityDamageType incomingDamageType)
     {
 
        float baseResistanceValue = 0f;
@@ -39,7 +40,11 @@ public class HealthManager : MonoBehaviour
         float finalDamage = baseDamage * damageMultiplier;
 
         currentHeroHealth -= finalDamage;
-        currentHeroHealth -= Mathf.Max(currentHeroHealth, 0f);
+
+        currentHeroHealth = Mathf.Max(currentHeroHealth, 0f);
+
+        OnHealthChange?.Invoke(currentHeroHealth,maxHeroHealth);
+        Debug.Log($"{gameObject.name} took {finalDamage} {incomingDamageType} damage , current health {currentHeroHealth}");
          if(currentHeroHealth ==  0f)
         {
             Die();
@@ -50,6 +55,17 @@ public class HealthManager : MonoBehaviour
     private void Die()
     {
         OnDeath?.Invoke();
+    }
+
+    //This is possibly revartable because its just minus damage
+    public void Heal(float healAmount)
+    {
+        currentHeroHealth += healAmount;
+
+        currentHeroHealth = MathF.Min(currentHeroHealth,maxHeroHealth);
+
+        OnHealthChange?.Invoke(currentHeroHealth,maxHeroHealth);
+        Debug.Log($"{gameObject.name} healed for {healAmount} hp : {currentHeroHealth}");
     }
 
 }

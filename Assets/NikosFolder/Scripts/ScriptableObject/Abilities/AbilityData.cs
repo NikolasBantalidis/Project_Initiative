@@ -22,6 +22,12 @@ public enum TargetType // How many targets does the ability effect
     AOE
 }
 
+public enum TargetAligment
+{
+    Enemy,
+    Ally
+}
+
 [CreateAssetMenu(fileName = "AbilityData", menuName = "Scriptable Objects/AbilityData")]
 public class AbilityData : ScriptableObject
 {
@@ -30,8 +36,11 @@ public class AbilityData : ScriptableObject
     [SerializeField] private string abilityDescription;
     [SerializeField] private AbilityType abilityType;
     [SerializeField] private TargetType targetType;
+    [SerializeField] private TargetAligment allowedTargets;
     [SerializeField] private AbilityDamageType damageType;
     [SerializeField] private float abilityDamageNumber; //For priests healing it will be -abilityDamabe propably
+    [SerializeField] private float abilityRange;
+    [SerializeField] private float aoeRadius;
     #endregion
 
     #region Public Getters
@@ -41,5 +50,8 @@ public class AbilityData : ScriptableObject
     public TargetType GetTargetType() => targetType;
     public AbilityDamageType GetDamageType() => damageType;
     public float GetAbilityDamageNumber() => abilityDamageNumber;
+    public float GetAbilityRange() => abilityRange;
+    public TargetAligment GetAllowedTargets() => allowedTargets;
+    public float GetAoeRadius() => aoeRadius;
     #endregion
 }

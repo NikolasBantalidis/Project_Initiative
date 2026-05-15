@@ -1,5 +1,6 @@
 using UnityEngine;
 
+
 public class HeroActor : MonoBehaviour
 {
     private HeroData heroData;
@@ -12,12 +13,22 @@ public class HeroActor : MonoBehaviour
     [SerializeField] private NavMeshSwitcher navMeshSwitcher;
 
     [SerializeField] private PlayerInputHandler myInputHandler;
+    [SerializeField] private string ownerID;
+    [SerializeField] private HealthManager myHealth;
+
     public HeroData GetHeroData() => heroData; 
     public PlayerInputHandler GetPlayerInputHandler() => myInputHandler;
+    public string GetOwnerID() => ownerID;
+    public HealthManager GetMyHealth() => myHealth;
 
     public void SetHeroData(HeroData myData)
     {
         heroData = myData;
+    }
+
+    public void InitializeActor(string newOwnerID)
+    {
+        ownerID = newOwnerID;
     }
 
     public void BeginTurn()
