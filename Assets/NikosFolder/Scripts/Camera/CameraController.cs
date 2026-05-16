@@ -4,9 +4,9 @@ using Unity.Cinemachine;
 public class CameraController : MonoBehaviour
 {
 
+    #region Private Variables
     [Header("References")]
      private PlayerInputHandler inputHandler;
-
     [SerializeField] private CinemachineFollow lockedCameraFollow;
     [SerializeField] private CinemachineFollow freeLookCameraFollow;
 
@@ -16,15 +16,18 @@ public class CameraController : MonoBehaviour
     [SerializeField] private float zoomSpeed = 2f;
     [SerializeField] private float minZoom = 5f;
     [SerializeField] private float maxZoom = 30f;
+    #endregion
 
+    #region Public Getters & Setters
     public PlayerInputHandler CameraControlerInput() => inputHandler;
 
     public void SetCameraControllerInput(PlayerInputHandler newInputHandler)
     {
         inputHandler = newInputHandler;
     }
-    
-    
+    #endregion
+
+
     private void LateUpdate()
     {
         if(inputHandler == null) return;
@@ -32,7 +35,7 @@ public class CameraController : MonoBehaviour
         CameraZoomAndRotate();
     }
 
-
+    #region Methods
     private void CameraMovement()
     {
         if (inputHandler == null) return;
@@ -61,7 +64,6 @@ public class CameraController : MonoBehaviour
         if (inputHandler.IsRotatePressed())
         {
             rotateDelta = inputHandler.RotationInput();
-            Debug.Log("Holding Right Click! Mouse Delta X is: " + rotateDelta);
         }
         ApplyModifications(lockedCameraFollow,zoomDelta,rotateDelta);
         ApplyModifications(freeLookCameraFollow,zoomDelta,rotateDelta);
@@ -110,4 +112,5 @@ public class CameraController : MonoBehaviour
             freeLookCameraFollow.FollowOffset = defaultOffset;
         }
     }
+    #endregion
 }
