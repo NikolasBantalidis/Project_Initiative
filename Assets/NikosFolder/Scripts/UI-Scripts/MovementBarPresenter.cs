@@ -24,9 +24,16 @@ public class MovementBarPresenter : MonoBehaviour
     }
 
 
-    private void UpdateSlider(float amountWalked, float maxSpeed)
+    private void UpdateSlider(float amountWalked, float maximumDistance)
     {
-        movementSliderImage.fillAmount = amountWalked / maxSpeed;
+       if(maximumDistance <= 0.001f)
+        {
+            movementSliderImage.fillAmount = 0f;
+        }
+        else
+        {
+            movementSliderImage.fillAmount = amountWalked / maximumDistance;
+        }
     }
 
     private void OnDestroy()
