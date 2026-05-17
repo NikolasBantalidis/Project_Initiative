@@ -16,10 +16,13 @@ public class HeroActor : MonoBehaviour
     [SerializeField] private string ownerID;
     [SerializeField] private HealthManager myHealth;
 
+    [SerializeField] private PlayerMovement myMovement;
+
     public HeroData GetHeroData() => heroData; 
     public PlayerInputHandler GetPlayerInputHandler() => myInputHandler;
     public string GetOwnerID() => ownerID;
     public HealthManager GetMyHealth() => myHealth;
+    public PlayerMovement GetPlayerMovement() => myMovement;
 
     public void SetHeroData(HeroData myData)
     {

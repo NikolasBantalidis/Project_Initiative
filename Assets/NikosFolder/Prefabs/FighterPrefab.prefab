@@ -347,6 +347,9 @@ MonoBehaviour:
   movementScript: {fileID: 4711519279599003757}
   navMeshSwitcher: {fileID: 7601793059125546420}
   myInputHandler: {fileID: 8632001882522409643}
+  ownerID: 
+  myHealth: {fileID: 0}
+  myMovement: {fileID: 4711519279599003757}
 --- !u!114 &4711519279599003757
 MonoBehaviour:
   m_ObjectHideFlags: 0

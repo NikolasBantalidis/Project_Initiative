@@ -13,6 +13,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private Camera cam;
     [SerializeField] private LayerMask tileMask;
     [SerializeField] private float rayDistance = 200f;
+
     private float heroDistanceSpeed;
     private float totalSpeed;
     private NavMeshPath navMeshPath;
@@ -20,6 +21,9 @@ public class PlayerMovement : MonoBehaviour
     
  
     [SerializeField] private float destinationYOffset = 0f;
+
+    public event System.Action<float, float> OnMovementChange;
+    private float totalDistanceWalkedThisTurn = 0f;
     #endregion
 
     private void Awake()
@@ -129,15 +133,26 @@ public class PlayerMovement : MonoBehaviour
     //Method that gets called on heroActor so it can refill the movementSpeed at the begining of the turn
     public void RefillMovementSpeed()
     {
-        heroDistanceSpeed = totalSpeed; 
+        heroDistanceSpeed = totalSpeed;
+        totalDistanceWalkedThisTurn = 0f;
+        OnMovementChange?.Invoke(totalDistanceWalkedThisTurn, totalSpeed);
+
     }
 
     //IEnumerator used so i dont have a whole update checking if agent arrived at destination so it can unlock the mouse click 
     private IEnumerator WaitForArrival()
     {
         yield return new WaitUntil(() => !agent.pathPending);
+        Vector3 lastPos = transform.position;
         while (true)
         {
+            float distThisFrame = Vector3.Distance(transform.position, lastPos);
+            if (distThisFrame > 0.001f)
+            {
+                totalDistanceWalkedThisTurn += distThisFrame;
+                OnMovementChange?.Invoke(totalDistanceWalkedThisTurn, totalSpeed);
+                lastPos = transform.position;
+            }
             if (!agent.isActiveAndEnabled || !agent.isOnNavMesh)
             {
                 break;

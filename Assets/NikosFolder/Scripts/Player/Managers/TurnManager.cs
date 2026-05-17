@@ -15,6 +15,7 @@ public class TurnManager : MonoBehaviour
     private List<HeroActor> finalTurnOrder = new List<HeroActor>();
 
     [SerializeField] private CameraManager mainCameraManager;
+    [SerializeField] private MovementBarPresenter movementBarPresenter;
 
     private void Awake()
     {
@@ -28,10 +29,13 @@ public class TurnManager : MonoBehaviour
         if (finalTurnOrder.Count > 0)
         {
             HeroActor startingHero =  finalTurnOrder[currentIndex];
+            PlayerMovement movementScript = startingHero.GetPlayerMovement();
+            if (movementScript != null) movementBarPresenter.SetActiveHero(movementScript);
             startingHero.BeginTurn();
             OnTurnChanged?.Invoke(startingHero);
             TimerManager.Instance.StartTimer(30f);
             mainCameraManager.StartTurn(startingHero);
+            
         }
     }
 
@@ -46,18 +50,28 @@ public class TurnManager : MonoBehaviour
         TimerManager.Instance.StopTimer();
         finalTurnOrder[currentIndex].EndTurn();
 
+        PlayerMovement oldMovement = finalTurnOrder[currentIndex].GetPlayerMovement();
+        if (oldMovement != null) oldMovement.ForceStopMovement();
+
         currentIndex++;
         if (currentIndex >= finalTurnOrder.Count)
         {
             currentIndex = 0;
         }
         HeroActor nextHero = finalTurnOrder[currentIndex];
+
+        PlayerMovement nextMovement = nextHero.GetPlayerMovement();
+        if (nextMovement != null)
+        {
+            movementBarPresenter.SetActiveHero(nextMovement);
+        }
         nextHero.BeginTurn();
         OnTurnChanged?.Invoke(nextHero);
 
         TimerManager.Instance.StartTimer(30f);
 
         mainCameraManager.StartTurn(nextHero);
+
     }
 
 

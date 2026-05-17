@@ -1,0 +1,39 @@
+using UnityEngine;
+using UnityEngine.UI;
+
+public class MovementBarPresenter : MonoBehaviour
+{
+    [SerializeField] private Image movementSliderImage;
+
+    private PlayerMovement currentHeroMovement;
+
+    public void SetActiveHero(PlayerMovement newHero)
+    {
+
+        if (currentHeroMovement != null)
+        {
+            currentHeroMovement.OnMovementChange -= UpdateSlider;
+        }
+
+        currentHeroMovement = newHero;
+        if (currentHeroMovement != null)
+        {
+            currentHeroMovement.OnMovementChange += UpdateSlider;
+            movementSliderImage.fillAmount = 0f;
+        }
+    }
+
+
+    private void UpdateSlider(float amountWalked, float maxSpeed)
+    {
+        movementSliderImage.fillAmount = amountWalked / maxSpeed;
+    }
+
+    private void OnDestroy()
+    {
+        if (currentHeroMovement != null)
+        {
+            currentHeroMovement.OnMovementChange -= UpdateSlider;
+        }
+    }
+}
