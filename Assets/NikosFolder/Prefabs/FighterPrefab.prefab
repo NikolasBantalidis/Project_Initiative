@@ -222,7 +222,6 @@ MonoBehaviour:
   navMeshSwitcher: {fileID: 7601793059125546420}
   playerCollider: {fileID: 3965724599422586957}
   myInputHandler: {fileID: 8632001882522409643}
-  ownerID: 
   myHealth: {fileID: 8979917455969773609}
   myMovement: {fileID: 4711519279599003757}
 --- !u!114 &4711519279599003757
@@ -244,6 +243,9 @@ MonoBehaviour:
   tileMask:
     serializedVersion: 2
     m_Bits: 128
+  uiMask:
+    serializedVersion: 2
+    m_Bits: 32
   rayDistance: 200
   destinationYOffset: 0
 --- !u!195 &929370215828875250

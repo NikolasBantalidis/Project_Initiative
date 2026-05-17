@@ -12,6 +12,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private NavMeshAgent agent;
     [SerializeField] private Camera cam;
     [SerializeField] private LayerMask tileMask;
+    [SerializeField] private LayerMask uiMask;
     [SerializeField] private float rayDistance = 200f;
 
     private float currentMovement;
@@ -66,10 +67,14 @@ public class PlayerMovement : MonoBehaviour
         Vector2 mousePos = Mouse.current.position.ReadValue();
         Ray ray = cam.ScreenPointToRay(new Vector3(mousePos.x, mousePos.y, 0f));
         RaycastHit hit;
+        RaycastHit2D hitUI2D = Physics2D.GetRayIntersection(ray, Mathf.Infinity, uiMask);
+        if (hitUI2D)
+        {
+            Debug.Log("<color=red> I hit the ui dmb </color>");
+            return;
+        }
         bool didHit = Physics.Raycast(ray, out hit, rayDistance, tileMask);
-
         if (!didHit) return;
-        
         Vector3 destination = hit.point + Vector3.up * destinationYOffset;
         CalculatePathLength(destination);
         MoveAsFarAsPossible();

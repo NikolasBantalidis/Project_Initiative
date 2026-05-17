@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 5716553170888443511}
   - component: {fileID: 9073947804332012100}
   - component: {fileID: 2784244042045601385}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Ability One
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -144,7 +144,7 @@ GameObject:
   - component: {fileID: 1033096120785785958}
   - component: {fileID: 8552339622100841221}
   - component: {fileID: 3311277292043419315}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: MovementSlider
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -257,7 +257,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 450859491341761359}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Fill Area
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -295,7 +295,7 @@ GameObject:
   - component: {fileID: 2037674649204940490}
   - component: {fileID: 7439358433463215231}
   - component: {fileID: 5274554061061236379}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Background (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -370,7 +370,7 @@ GameObject:
   - component: {fileID: 4975366622490189442}
   - component: {fileID: 1329364025425772706}
   - component: {fileID: 1579096091281123190}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: PlayerPanel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -449,7 +449,7 @@ GameObject:
   - component: {fileID: 1798374980369649063}
   - component: {fileID: 1817622684760084865}
   - component: {fileID: 3238140511509971119}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Background (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -524,7 +524,7 @@ GameObject:
   - component: {fileID: 5136951881303413605}
   - component: {fileID: 704255205745157884}
   - component: {fileID: 5620911746397821357}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Image
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -599,7 +599,7 @@ GameObject:
   - component: {fileID: 2616770230140925678}
   - component: {fileID: 3993842291057265714}
   - component: {fileID: 7386505461488243500}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Fill
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -674,7 +674,7 @@ GameObject:
   - component: {fileID: 6283888259823371116}
   - component: {fileID: 7347470310847719143}
   - component: {fileID: 4815236343800681124}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Background
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -749,7 +749,7 @@ GameObject:
   - component: {fileID: 1986630435954441090}
   - component: {fileID: 2455354932381644698}
   - component: {fileID: 6554906481142154048}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Fill
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -825,7 +825,8 @@ GameObject:
   - component: {fileID: 697220149902517212}
   - component: {fileID: 6247968749250835584}
   - component: {fileID: 342730385740756316}
-  m_Layer: 0
+  - component: {fileID: 2175077343365136775}
+  m_Layer: 5
   m_Name: PlayerHUD
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -909,6 +910,52 @@ MonoBehaviour:
     abilityIcon: {fileID: 3188713131420226139}
   - abilityButton: {fileID: 5130826139750185319}
     abilityIcon: {fileID: 916663712163892826}
+--- !u!61 &2175077343365136775
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6286675495666492059}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 383.34207, y: 78.850235}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 765.68427, y: 155.56482}
+  m_EdgeRadius: 0
 --- !u!1 &6373726985124092912
 GameObject:
   m_ObjectHideFlags: 0
@@ -921,7 +968,7 @@ GameObject:
   - component: {fileID: 1032424836710238666}
   - component: {fileID: 4030908602929998581}
   - component: {fileID: 1599022339056741517}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: EndTurn Button
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1053,7 +1100,7 @@ GameObject:
   - component: {fileID: 7307920009934711523}
   - component: {fileID: 5072285852993536673}
   - component: {fileID: 4658807452890473972}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1191,7 +1238,7 @@ GameObject:
   - component: {fileID: 7705275268330672169}
   - component: {fileID: 2596901685089359312}
   - component: {fileID: 5130826139750185319}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Ability Two
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1215,7 +1262,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.6, y: 0.07}
   m_AnchorMax: {x: 0.8, y: 0.93}
-  m_AnchoredPosition: {x: 0.000061035156, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7705275268330672169
@@ -1321,7 +1368,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4494409409558314996}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Fill Area
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1358,7 +1405,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6235217328813231284}
   - component: {fileID: 345971146013236517}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: HealthCircle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1450,7 +1497,7 @@ GameObject:
   - component: {fileID: 4309038967854930947}
   - component: {fileID: 2917610653208873683}
   - component: {fileID: 916663712163892826}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: ImageAbility2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1525,7 +1572,7 @@ GameObject:
   - component: {fileID: 2521780922199294763}
   - component: {fileID: 2599682751276585309}
   - component: {fileID: 3188713131420226139}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: ImageAbility1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1600,7 +1647,7 @@ GameObject:
   - component: {fileID: 5441903814907901071}
   - component: {fileID: 1303332451774667090}
   - component: {fileID: 4869450625023925946}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Background
   m_TagString: Untagged
   m_Icon: {fileID: 0}
