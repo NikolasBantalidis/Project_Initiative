@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 
 
@@ -41,6 +42,7 @@ public class AbilityData : ScriptableObject
     [SerializeField] private float abilityDamageNumber; //For priests healing it will be -abilityDamabe propably
     [SerializeField] private float abilityRange;
     [SerializeField] private float aoeRadius;
+    [SerializeField] private Sprite abilityIcon;
     #endregion
 
     #region Public Getters
@@ -53,5 +55,6 @@ public class AbilityData : ScriptableObject
     public float GetAbilityRange() => abilityRange;
     public TargetAligment GetAllowedTargets() => allowedTargets;
     public float GetAoeRadius() => aoeRadius;
+    public Sprite GetAbilityIcon() => abilityIcon;
     #endregion
 }

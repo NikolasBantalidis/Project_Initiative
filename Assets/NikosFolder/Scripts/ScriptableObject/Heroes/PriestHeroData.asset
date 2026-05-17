@@ -22,3 +22,4 @@ MonoBehaviour:
   heroTotalMovementSpeed: 30
   heroAbilities:
   - {fileID: 11400000, guid: ef11dbf01cfe50c489effffceb8c292a, type: 2}
+  - {fileID: 11400000, guid: 51ca7c66d3b387a4fb4aae5ccd433585, type: 2}

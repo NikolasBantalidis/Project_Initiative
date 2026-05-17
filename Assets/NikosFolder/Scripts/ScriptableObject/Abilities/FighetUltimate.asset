@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cf3d448ddf1a62742a62a3492fa61ce6, type: 3}
+  m_Name: FighetUltimate
+  m_EditorClassIdentifier: Assembly-CSharp::AbilityData
+  abilityName: Nothing At The Moment
+  abilityDescription: I dont know
+  abilityType: 0
+  targetType: 0
+  allowedTargets: 0
+  damageType: 1
+  abilityDamageNumber: 40
+  abilityRange: 5
+  aoeRadius: 0
+  abilityIcon: {fileID: 21300000, guid: 7e029ccd4fa2a9d4c849194f47c7028f, type: 3}

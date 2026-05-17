@@ -20,4 +20,6 @@ MonoBehaviour:
   heroPrefab: {fileID: 239754527332066540, guid: 7339b7168c0427a4eab6a6da0f6a93e9, type: 3}
   ownerId: 0
   heroTotalMovementSpeed: 20
-  heroAbilities: []
+  heroAbilities:
+  - {fileID: 11400000, guid: 2005e8dddb73a614193c946ed4fcabdc, type: 2}
+  - {fileID: 11400000, guid: cd7d9702bb430c14da208d0f14a1d5b2, type: 2}
