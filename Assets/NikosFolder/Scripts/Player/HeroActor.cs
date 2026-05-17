@@ -11,16 +11,16 @@ public class HeroActor : MonoBehaviour
     [SerializeField] private Material activeGreenMaterial;
     [SerializeField] private PlayerMovement movementScript;
     [SerializeField] private NavMeshSwitcher navMeshSwitcher;
+    [SerializeField] private Collider playerCollider;
 
     [SerializeField] private PlayerInputHandler myInputHandler;
-    [SerializeField] private string ownerID;
     [SerializeField] private HealthManager myHealth;
 
     [SerializeField] private PlayerMovement myMovement;
 
     public HeroData GetHeroData() => heroData; 
     public PlayerInputHandler GetPlayerInputHandler() => myInputHandler;
-    public string GetOwnerID() => ownerID;
+    public PlayerIDs GetOwnerID() => heroData.GetOwnerId();
     public HealthManager GetMyHealth() => myHealth;
     public PlayerMovement GetPlayerMovement() => myMovement;
 
@@ -31,11 +31,6 @@ public class HeroActor : MonoBehaviour
         {
             myHealth.InitializeHealth(heroData.GetHeroHealth(), heroData.GetPhysicalResistance(), heroData.GetMagicalResistance());
         }
-    }
-
-    public void InitializeActor(string newOwnerID)
-    {
-        ownerID = newOwnerID;
     }
 
     public void BeginTurn()
@@ -54,5 +49,18 @@ public class HeroActor : MonoBehaviour
         childRenderer.material = defaultWhiteMaterial;
         movementScript.ForceStopMovement();
         if (navMeshSwitcher != null) navMeshSwitcher.EnableObstacle();
+    }
+
+    private void OnEnable()
+    {
+        if (playerCollider != null)
+        {
+            HeroRegistry.Register(playerCollider, this);
+            Debug.Log($"<color=green>Registered:</color> {gameObject.name} successfully joined the Registry!");
+        }
+        else
+        {
+            Debug.LogError($"<color=red>REGISTRY FAILED:</color> {gameObject.name} has no Collider assigned in the HeroActor script!");
+        }
     }
 }

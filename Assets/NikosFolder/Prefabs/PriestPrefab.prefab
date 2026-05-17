@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 8632001882522409643}
   - component: {fileID: 1405776305478040915}
   - component: {fileID: 5007031964945333645}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Player
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -177,7 +177,7 @@ GameObject:
   - component: {fileID: 1603950093274601761}
   - component: {fileID: 1500019036396882051}
   - component: {fileID: 4144821868889883847}
-  m_Layer: 5
+  m_Layer: 8
   m_Name: Text (TMP)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -316,7 +316,7 @@ GameObject:
   - component: {fileID: 6822620924726664299}
   - component: {fileID: 1579073961502503749}
   - component: {fileID: 8837017848102432672}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: PriestPrefab
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -357,6 +357,7 @@ MonoBehaviour:
   activeGreenMaterial: {fileID: 2100000, guid: 07ef9b57b9fa6ff4aa3970895d5c502d, type: 2}
   movementScript: {fileID: 6822620924726664299}
   navMeshSwitcher: {fileID: 1405776305478040915}
+  playerCollider: {fileID: 3965724599422586957}
   myInputHandler: {fileID: 8632001882522409643}
   ownerID: 
   myHealth: {fileID: 5007031964945333645}
@@ -432,7 +433,7 @@ GameObject:
   - component: {fileID: 1243797042775886397}
   - component: {fileID: 5036357596136791658}
   - component: {fileID: 4648022682984084815}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Cube
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -528,7 +529,7 @@ BoxCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
@@ -546,7 +547,7 @@ GameObject:
   - component: {fileID: 4280968562107570711}
   - component: {fileID: 5388837196356546218}
   - component: {fileID: 7173740793625809616}
-  m_Layer: 5
+  m_Layer: 8
   m_Name: Canvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -674,7 +675,7 @@ GameObject:
   - component: {fileID: 7215008819629427479}
   - component: {fileID: 1221663350246080207}
   - component: {fileID: 5199332449033162096}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: PlayerIndicator
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -786,7 +787,7 @@ GameObject:
   - component: {fileID: 2872029094642613384}
   - component: {fileID: 2613847428571334825}
   - component: {fileID: 5318368230980034615}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Cube (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -882,7 +883,7 @@ BoxCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
