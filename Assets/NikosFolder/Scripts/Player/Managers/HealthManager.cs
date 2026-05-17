@@ -57,15 +57,15 @@ public class HealthManager : MonoBehaviour
         OnDeath?.Invoke();
     }
 
-    //This is possibly revartable because its just minus damage
-    public void Heal(float healAmount)
-    {
-        currentHeroHealth += healAmount;
+    ////This is possibly revartable because its just minus damage
+    //public void Heal(float healAmount)
+    //{
+    //    currentHeroHealth += healAmount;
 
-        currentHeroHealth = MathF.Min(currentHeroHealth,maxHeroHealth);
+    //    currentHeroHealth = MathF.Min(currentHeroHealth,maxHeroHealth);
 
-        OnHealthChange?.Invoke(currentHeroHealth,maxHeroHealth);
-        Debug.Log($"{gameObject.name} healed for {healAmount} hp : {currentHeroHealth}");
-    }
+    //    OnHealthChange?.Invoke(currentHeroHealth,maxHeroHealth);
+    //    Debug.Log($"{gameObject.name} healed for {healAmount} hp : {currentHeroHealth}");
+    //}
 
 }

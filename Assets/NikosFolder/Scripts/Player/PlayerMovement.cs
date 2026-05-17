@@ -14,8 +14,8 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private LayerMask tileMask;
     [SerializeField] private float rayDistance = 200f;
 
-    private float heroDistanceSpeed;
-    private float totalSpeed;
+    private float currentMovement;
+    private float maximumMovement;
     private NavMeshPath navMeshPath;
     private bool amICurrentlyMoving;
     
@@ -36,8 +36,8 @@ public class PlayerMovement : MonoBehaviour
 
     private void Start()
     {
-        totalSpeed = myHeroActor.GetHeroData().GetHeroTotalMovementSpeed();
-        heroDistanceSpeed = totalSpeed;
+        maximumMovement = myHeroActor.GetHeroData().GetHeroTotalMovementSpeed();
+        currentMovement = maximumMovement;
         amICurrentlyMoving = false;
     }
 
@@ -97,7 +97,7 @@ public class PlayerMovement : MonoBehaviour
     //Walks along the calculated path and forces the hero to stop exactly when their movement speed hits zero.
     private void MoveAsFarAsPossible()
     {
-        float remainingMovement = heroDistanceSpeed;
+        float remainingMovement = currentMovement;
         Vector3 finalDestination = transform.position;
         Debug.Log($"I start with {remainingMovement}");
 
@@ -122,9 +122,9 @@ public class PlayerMovement : MonoBehaviour
                 break;
             }
         }
-        float movementUsed = heroDistanceSpeed - remainingMovement;
-        heroDistanceSpeed -= movementUsed;
-        Debug.Log($"My movent speed is : {heroDistanceSpeed}");
+        float movementUsed = currentMovement - remainingMovement;
+        currentMovement -= movementUsed;
+        Debug.Log($"My movent speed is : {currentMovement}");
         agent.SetDestination(finalDestination);
         amICurrentlyMoving = true;
         StartCoroutine(WaitForArrival());
@@ -133,9 +133,9 @@ public class PlayerMovement : MonoBehaviour
     //Method that gets called on heroActor so it can refill the movementSpeed at the begining of the turn
     public void RefillMovementSpeed()
     {
-        heroDistanceSpeed = totalSpeed;
+        currentMovement = maximumMovement;
         totalDistanceWalkedThisTurn = 0f;
-        OnMovementChange?.Invoke(totalDistanceWalkedThisTurn, totalSpeed);
+        OnMovementChange?.Invoke(totalDistanceWalkedThisTurn, maximumMovement);
 
     }
 
@@ -150,7 +150,7 @@ public class PlayerMovement : MonoBehaviour
             if (distThisFrame > 0.001f)
             {
                 totalDistanceWalkedThisTurn += distThisFrame;
-                OnMovementChange?.Invoke(totalDistanceWalkedThisTurn, totalSpeed);
+                OnMovementChange?.Invoke(totalDistanceWalkedThisTurn, maximumMovement);
                 lastPos = transform.position;
             }
             if (!agent.isActiveAndEnabled || !agent.isOnNavMesh)
@@ -174,6 +174,10 @@ public class PlayerMovement : MonoBehaviour
     }
             yield return new WaitUntil(() => agent.remainingDistance <= agent.stoppingDistance);
         amICurrentlyMoving = false;
+
+        float trueDistanceUsed = maximumMovement - currentMovement;
+        totalDistanceWalkedThisTurn = trueDistanceUsed;
+        OnMovementChange?.Invoke(totalDistanceWalkedThisTurn,maximumMovement);
         
     }
    // Instantly stops the character from moving and cancels any active pathfinding.

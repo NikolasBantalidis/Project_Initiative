@@ -27,6 +27,10 @@ public class HeroActor : MonoBehaviour
     public void SetHeroData(HeroData myData)
     {
         heroData = myData;
+        if (myHealth != null)
+        {
+            myHealth.InitializeHealth(heroData.GetHeroHealth(), heroData.GetPhysicalResistance(), heroData.GetMagicalResistance());
+        }
     }
 
     public void InitializeActor(string newOwnerID)
