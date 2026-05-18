@@ -21,7 +21,10 @@ public class TurnManager : MonoBehaviour
     {
         Instance = this;
     }
-
+    private void Start()
+    {
+        Invoke(nameof(StartBattleLoop), 0.1f);
+    }
     public void StartBattleLoop()
     {
 
