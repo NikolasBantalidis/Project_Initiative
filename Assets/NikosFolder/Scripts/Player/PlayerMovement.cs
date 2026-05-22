@@ -3,6 +3,7 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.InputSystem;
+using UnityEngine.EventSystems;
 
 public class PlayerMovement : MonoBehaviour
 {
@@ -67,10 +68,9 @@ public class PlayerMovement : MonoBehaviour
         Vector2 mousePos = Mouse.current.position.ReadValue();
         Ray ray = cam.ScreenPointToRay(new Vector3(mousePos.x, mousePos.y, 0f));
         RaycastHit hit;
-        RaycastHit2D hitUI2D = Physics2D.GetRayIntersection(ray, Mathf.Infinity, uiMask);
-        if (hitUI2D)
+        if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
         {
-            Debug.Log("<color=red> I hit the ui dmb </color>");
+            Debug.Log("<color=red>Movement blocked: Clicked on UI.</color>");
             return;
         }
         bool didHit = Physics.Raycast(ray, out hit, rayDistance, tileMask);
