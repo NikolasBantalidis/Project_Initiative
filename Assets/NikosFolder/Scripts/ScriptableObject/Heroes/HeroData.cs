@@ -25,6 +25,7 @@ public class HeroData : ScriptableObject
         [SerializeField]private PlayerIDs ownerId;
         [SerializeField]private float heroTotalMovementSpeed;
         [SerializeField]private List<AbilityData> heroAbilities = new List<AbilityData>();
+        [SerializeField]private  int armourClass;
    #endregion
 
     #region Public Getters
@@ -37,6 +38,7 @@ public class HeroData : ScriptableObject
         public PlayerIDs GetOwnerId() => ownerId;
         public float GetHeroTotalMovementSpeed() => heroTotalMovementSpeed;
         public List<AbilityData> GetHeroAbilities() => heroAbilities;
+        public int GetArmourClass() => armourClass;
     #endregion
 
     #region Public Setters

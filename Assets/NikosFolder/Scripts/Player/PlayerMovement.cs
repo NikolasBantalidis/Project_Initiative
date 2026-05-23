@@ -65,6 +65,7 @@ public class PlayerMovement : MonoBehaviour
         if(amICurrentlyMoving) return;
         if (!TurnManager.Instance.IsItMyTurn(myHeroActor)) return;
         if (cam == null || agent == null || Mouse.current == null) return;
+        if (CombatHandler.Instance != null && CombatHandler.Instance.HasQueuedAbility()) return;
         Vector2 mousePos = Mouse.current.position.ReadValue();
         Ray ray = cam.ScreenPointToRay(new Vector3(mousePos.x, mousePos.y, 0f));
         RaycastHit hit;

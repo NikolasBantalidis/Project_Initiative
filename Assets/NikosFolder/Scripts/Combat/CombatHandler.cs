@@ -25,7 +25,6 @@ public class CombatHandler : MonoBehaviour
     {
         Instance = this;    
         if (cam == null) cam = Camera.main;
-        Debug.Log("<b>[1] Combat Manager AWAKE and ready.</b>");
     }
 
     private void OnEnable()
@@ -44,54 +43,39 @@ public class CombatHandler : MonoBehaviour
 
     public void SelectAbility(int index)
     {
-        Debug.Log($"<b>[4] UI told Combat Manager to equip ability at index {index}.</b>");
         if (index >= 0 && index < activeAbilities.Count)
         {
             currentSelectedAbility = activeAbilities[index];
-            Debug.Log($"<color=cyan>{currentActiveHero.gameObject.name} readied ability: {currentSelectedAbility.GetAbilityName()}</color>");
-        }
-        else
-        {
-            Debug.LogError($"<color=red>FAILED:</color> Index {index} is out of bounds or abilities list is empty!");
-        }
+        }        
+    }
+    public bool HasQueuedAbility()
+    {
+        return currentSelectedAbility != null;
     }
 
     private void OnCombatClick()
     {
-        Debug.Log("<b>[5] Mouse Click Detected by Combat Script!</b>");
-        if (currentSelectedAbility == null) { Debug.Log("-- Aborting: No ability selected."); return; }
-        if (currentActiveHero == null) { Debug.Log("-- Aborting: No active hero."); return; }
-        if (cam == null || Mouse.current == null) { Debug.Log("-- Aborting: Missing Camera or Mouse."); return; }
+        if (currentSelectedAbility == null) { Debug.Log("Aborting: No ability selected."); return; }
+        if (currentActiveHero == null) { Debug.Log("Aborting: No active hero."); return; }
+        if (cam == null || Mouse.current == null) { Debug.Log(" Aborting: Missing Camera or Mouse."); return; }
 
         Vector2 mousePos = Mouse.current.position.ReadValue();
         Ray ray = cam.ScreenPointToRay(new Vector3(mousePos.x,mousePos.y,0f));
-
-        Debug.Log("-- Firing Raycast...");
         if (Physics.Raycast(ray, out RaycastHit hit,100f))
         {
-            Debug.Log($"-- Raycast hit object: {hit.collider.gameObject.name} on the Enemy layer.");
             HeroActor targetActor = HeroRegistry.GetHeroFromCollider(hit.collider);
 
             if (targetActor != null)
             {
-                Debug.Log($"-- SUCCESS! Found {targetActor.gameObject.name} in the Registry! Executing ability...");
                 ExecuteAbility(targetActor);
             }
-            else
-            {
-                Debug.Log($"<color=red>-- FAILED:</color> {hit.collider.gameObject.name} has a collider, but is NOT registered in the HeroRegistry!");
-            }
-            
+         
         }
-        else
-        {
-            Debug.Log("-- Raycast missed. Did you click the floor? (Ensure enemy is on the correct Layer)");
-        }
+        
     }
 
     private void UpdateCurrentFighter(HeroActor activeHero)
     {
-        Debug.Log($"<b>[2] TurnManager updated Combat Manager. Active Hero is now: {activeHero.gameObject.name}</b>");
         if (currentInputHandler != null)
         {
             currentInputHandler.ClickToMoveInstatiated -= OnCombatClick;
@@ -103,12 +87,8 @@ public class CombatHandler : MonoBehaviour
         if (currentInputHandler != null)
         {
             currentInputHandler.ClickToMoveInstatiated += OnCombatClick;
-            Debug.Log("<b>[3] Successfully wired up the mouse to the active hero!</b>");
         }
-        else
-        {
-            Debug.LogError("<color=red>FATAL ERROR:</color> Could not find the Input Handler on the active hero!");
-        }
+       
     }
 
     private void ExecuteAbility(HeroActor targetActor)
@@ -118,12 +98,10 @@ public class CombatHandler : MonoBehaviour
         TargetAligment allowedTargets = currentSelectedAbility.GetAllowedTargets();
         if(allowedTargets == TargetAligment.Enemy && isAlly)
         {
-            Debug.Log("<color=orange> Wrong Target dumb fk:</color> you cant use this attack on an ally stupid");
             return;
         }
         if(allowedTargets == TargetAligment.Ally && !isAlly)
         {
-            Debug.Log("<color=orange> Wrong Target dumb fk:</color> you cant use this action on enemy stupid");
             return;
         }
 
@@ -132,7 +110,6 @@ public class CombatHandler : MonoBehaviour
         
         if(distanceToTarget > currentSelectedAbility.GetAbilityRange())
         {
-            Debug.Log($"<color=yellow>Combat:</color> Enemy is too far you fuck Range is {currentSelectedAbility.GetAbilityRange()}, but target is {distanceToTarget} units away.");
             return;
         }
         HealthManager targetHealth = targetActor.GetMyHealth();
@@ -141,10 +118,29 @@ public class CombatHandler : MonoBehaviour
         {
             if (currentSelectedAbility.GetAbilityType() == AbilityType.Damage)
             {
-                targetHealth.TakeDamage(currentSelectedAbility.GetAbilityDamageNumber(), currentSelectedAbility.GetDamageType());
-                Debug.Log($"<color=red>You actually Hit it dmb fk. you dealt {currentSelectedAbility.GetAbilityDamageNumber()} {currentSelectedAbility.GetDamageType()}");
+                targetHealth.TakeDamage(currentSelectedAbility.GetAbilityDamageNumber(), currentSelectedAbility.GetDamageType()); 
+                int targetAC = targetActor.GetHeroData().GetArmourClass();
+                int d20Roll = Random.Range(1, 21);
+                float baseDamage = currentSelectedAbility.GetAbilityDamageNumber();
+                if (d20Roll == 20)
+                {
+                    float critDamage = baseDamage * 2; 
+                    Debug.Log($"<color=yellow>NATURAL 20! CRITICAL HIT!</color> Dealt {critDamage} damage to {targetActor.gameObject.name}!");
+
+                    targetHealth.TakeDamage(critDamage, currentSelectedAbility.GetDamageType());
+                }
+                if (d20Roll >= targetAC)
+                {
+                    Debug.Log($"<color=green>ATTACK HIT!</color> Rolled a {d20Roll} vs AC {targetAC}.");
+                    targetHealth.TakeDamage(baseDamage, currentSelectedAbility.GetDamageType());
+                }
+                else
+                {
+                    Debug.Log($"<color=red>ATTACK MISSED!</color> Rolled a {d20Roll} vs AC {targetAC}.");
+                }
             }
         }
+        currentSelectedAbility = null;
     }
 
     #endregion
