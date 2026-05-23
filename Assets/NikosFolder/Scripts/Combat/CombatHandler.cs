@@ -45,12 +45,29 @@ public class CombatHandler : MonoBehaviour
     {
         if (index >= 0 && index < activeAbilities.Count)
         {
-            currentSelectedAbility = activeAbilities[index];
-        }        
+            AbilityData clickedAbility = activeAbilities[index];
+
+            if (currentSelectedAbility == clickedAbility)
+            {
+                currentSelectedAbility = null;
+                Debug.Log("<color=red>TOGGLED OFF:</color> The ability was cleared!");
+            }
+            else
+            {
+                currentSelectedAbility = clickedAbility;
+                Debug.Log($"<color=green>TOGGLED ON:</color> {currentSelectedAbility.name} is queued! Movement should be locked.");
+            }
+        }
     }
     public bool HasQueuedAbility()
     {
         return currentSelectedAbility != null;
+    }
+
+    private void ClearAbility()
+    {
+        currentSelectedAbility = null;
+        Debug.Log("Action complete. Hands cleared, movement unlocked.");
     }
 
     private void OnCombatClick()
@@ -104,11 +121,14 @@ public class CombatHandler : MonoBehaviour
         {
             return;
         }
-
-
         float distanceToTarget = Vector3.Distance(currentActiveHero.transform.position, targetActor.transform.position);
-        
-        if(distanceToTarget > currentSelectedAbility.GetAbilityRange())
+        if (distanceToTarget > currentSelectedAbility.GetAbilityRange())
+        {
+            Debug.Log($"<color=orange>Aborting:</color> Enemy is out of range! Distance: {distanceToTarget}, Max Range: {currentSelectedAbility.GetAbilityRange()}");
+            return;
+        }
+
+        if (distanceToTarget > currentSelectedAbility.GetAbilityRange())
         {
             return;
         }
@@ -118,7 +138,6 @@ public class CombatHandler : MonoBehaviour
         {
             if (currentSelectedAbility.GetAbilityType() == AbilityType.Damage)
             {
-                targetHealth.TakeDamage(currentSelectedAbility.GetAbilityDamageNumber(), currentSelectedAbility.GetDamageType()); 
                 int targetAC = targetActor.GetHeroData().GetArmourClass();
                 int d20Roll = Random.Range(1, 21);
                 float baseDamage = currentSelectedAbility.GetAbilityDamageNumber();
@@ -129,7 +148,7 @@ public class CombatHandler : MonoBehaviour
 
                     targetHealth.TakeDamage(critDamage, currentSelectedAbility.GetDamageType());
                 }
-                if (d20Roll >= targetAC)
+                else if (d20Roll >= targetAC)
                 {
                     Debug.Log($"<color=green>ATTACK HIT!</color> Rolled a {d20Roll} vs AC {targetAC}.");
                     targetHealth.TakeDamage(baseDamage, currentSelectedAbility.GetDamageType());
@@ -140,7 +159,7 @@ public class CombatHandler : MonoBehaviour
                 }
             }
         }
-        currentSelectedAbility = null;
+        Invoke(nameof(ClearAbility), 0.1f);
     }
 
     #endregion

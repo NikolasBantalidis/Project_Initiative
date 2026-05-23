@@ -23,3 +23,4 @@ MonoBehaviour:
   heroAbilities:
   - {fileID: 11400000, guid: 2005e8dddb73a614193c946ed4fcabdc, type: 2}
   - {fileID: 11400000, guid: cd7d9702bb430c14da208d0f14a1d5b2, type: 2}
+  armourClass: 17
