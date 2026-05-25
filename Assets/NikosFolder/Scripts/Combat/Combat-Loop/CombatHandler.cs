@@ -127,11 +127,6 @@ public class CombatHandler : MonoBehaviour
             Debug.Log($"<color=orange>Aborting:</color> Enemy is out of range! Distance: {distanceToTarget}, Max Range: {currentSelectedAbility.GetAbilityRange()}");
             return;
         }
-
-        if (distanceToTarget > currentSelectedAbility.GetAbilityRange())
-        {
-            return;
-        }
         HealthManager targetHealth = targetActor.GetMyHealth();
 
         if (targetHealth != null)
@@ -140,22 +135,25 @@ public class CombatHandler : MonoBehaviour
             {
                 int targetAC = targetActor.GetHeroData().GetArmourClass();
                 int d20Roll = Random.Range(1, 21);
+                int attackerBonus = currentActiveHero.GetHeroData().GetAttackBonus();
+                int totalHitScore = d20Roll + attackerBonus;
                 float baseDamage = currentSelectedAbility.GetAbilityDamageNumber();
                 if (d20Roll == 20)
                 {
-                    float critDamage = baseDamage * 2; 
-                    Debug.Log($"<color=yellow>NATURAL 20! CRITICAL HIT!</color> Dealt {critDamage} damage to {targetActor.gameObject.name}!");
-
+                    float critDamage = baseDamage * 2;
+                    string damageString = $"was hit for <color=#FFA500>{critDamage} damage</color> by";
+                    CombatChatManagerScript.Instance.AddCombatLog(currentActiveHero.GetOwnerID(), currentActiveHero.GetHeroData().GetHeroName(),targetActor.GetOwnerID(), targetActor.GetHeroData().GetHeroName(), damageString);
                     targetHealth.TakeDamage(critDamage, currentSelectedAbility.GetDamageType());
                 }
-                else if (d20Roll >= targetAC)
+                else if (totalHitScore >= targetAC)
                 {
-                    Debug.Log($"<color=green>ATTACK HIT!</color> Rolled a {d20Roll} vs AC {targetAC}.");
                     targetHealth.TakeDamage(baseDamage, currentSelectedAbility.GetDamageType());
+                    string damageString = $"was hit for <color=#FFA500>{baseDamage} damage</color> by";
+                    CombatChatManagerScript.Instance.AddCombatLog(currentActiveHero.GetOwnerID(), currentActiveHero.GetHeroData().GetHeroName(), targetActor.GetOwnerID(), targetActor.GetHeroData().GetHeroName(), damageString);
                 }
                 else
                 {
-                    Debug.Log($"<color=red>ATTACK MISSED!</color> Rolled a {d20Roll} vs AC {targetAC}.");
+                    CombatChatManagerScript.Instance.AddCombatLog(currentActiveHero.GetOwnerID(), currentActiveHero.GetHeroData().GetHeroName(), targetActor.GetOwnerID(), targetActor.GetHeroData().GetHeroName(), "completly missed");
                 }
             }
         }

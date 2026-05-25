@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: PriestHeroData
   m_EditorClassIdentifier: Assembly-CSharp::HeroData
   heroClasses: 1
+  heroName: Diddy
   physicalResistance: 5
   magicalResistance: 5
   heroHealth: 100
@@ -24,3 +25,4 @@ MonoBehaviour:
   - {fileID: 11400000, guid: ef11dbf01cfe50c489effffceb8c292a, type: 2}
   - {fileID: 11400000, guid: 51ca7c66d3b387a4fb4aae5ccd433585, type: 2}
   armourClass: 15
+  attackBonus: 5

@@ -17,6 +17,7 @@ public class HeroData : ScriptableObject
 
    #region Private Variables
         [SerializeField]private HeroClasses heroClasses;
+        [SerializeField]private string heroName;
         [SerializeField]private float physicalResistance;
         [SerializeField]private float magicalResistance;
         [SerializeField]private float heroHealth;
@@ -26,10 +27,13 @@ public class HeroData : ScriptableObject
         [SerializeField]private float heroTotalMovementSpeed;
         [SerializeField]private List<AbilityData> heroAbilities = new List<AbilityData>();
         [SerializeField]private  int armourClass;
+        [SerializeField]private int attackBonus;
+        
    #endregion
 
     #region Public Getters
         public HeroClasses GetHeroClasses() => heroClasses;
+        public string GetHeroName() => heroName;
         public float GetPhysicalResistance() => physicalResistance;
         public float GetMagicalResistance() => magicalResistance;
         public float GetHeroHealth() => heroHealth;
@@ -39,6 +43,7 @@ public class HeroData : ScriptableObject
         public float GetHeroTotalMovementSpeed() => heroTotalMovementSpeed;
         public List<AbilityData> GetHeroAbilities() => heroAbilities;
         public int GetArmourClass() => armourClass;
+        public int GetAttackBonus() => attackBonus;
     #endregion
 
     #region Public Setters

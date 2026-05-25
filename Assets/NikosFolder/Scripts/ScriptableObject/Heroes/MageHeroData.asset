@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: MageHeroData
   m_EditorClassIdentifier: Assembly-CSharp::HeroData
   heroClasses: 2
+  heroName: Testicular Torsion
   physicalResistance: 5
   magicalResistance: 10
   heroHealth: 80
@@ -24,3 +25,4 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 4afd61f44acb49046aa727a2b1a7c699, type: 2}
   - {fileID: 11400000, guid: b3ef204864b54244e8b54e56eb817064, type: 2}
   armourClass: 14
+  attackBonus: 5
