@@ -135,7 +135,7 @@ public class CombatHandler : MonoBehaviour
             {
                 int targetAC = targetActor.GetHeroData().GetArmourClass();
                 int d20Roll = Random.Range(1, 21);
-                int attackerBonus = currentActiveHero.GetHeroData().GetAttackBonus();
+                int attackerBonus = currentActiveHero.GetHeroData().GetAttackBonus();//Here i will add for specific ability or something
                 int totalHitScore = d20Roll + attackerBonus;
                 float baseDamage = currentSelectedAbility.GetAbilityDamageNumber();
                 if (d20Roll == 20)

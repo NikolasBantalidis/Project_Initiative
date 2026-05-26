@@ -11,7 +11,14 @@ public class HealthManager : MonoBehaviour
 
     [SerializeField] private float maxHeroHealth;
     [SerializeField] private float currentHeroHealth;
-  
+    private HeroActor heroActor;
+    [SerializeField] private float healAmount;
+
+    private void Start()
+    {
+     //  healAmount = heroActor.GetHeroData().
+    }
+
     //Sets the health and adds the resistances
     public void InitializeHealth(float maxHealth,float physResistance,float magResistnace)
     {
@@ -57,15 +64,9 @@ public class HealthManager : MonoBehaviour
         OnDeath?.Invoke();
     }
 
-    ////This is possibly revartable because its just minus damage
-    //public void Heal(float healAmount)
-    //{
-    //    currentHeroHealth += healAmount;
+    public void HealPlayerAmount()
+    {
 
-    //    currentHeroHealth = MathF.Min(currentHeroHealth,maxHeroHealth);
-
-    //    OnHealthChange?.Invoke(currentHeroHealth,maxHeroHealth);
-    //    Debug.Log($"{gameObject.name} healed for {healAmount} hp : {currentHeroHealth}");
-    //}
+    }
 
 }
