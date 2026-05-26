@@ -14,11 +14,11 @@ public class HeroData : ScriptableObject
         [SerializeField]private float physicalResistance;
         [SerializeField]private float magicalResistance;
         [SerializeField]private float iniative;
+        [SerializeField]private  int armourClass;
         [SerializeField]private GameObject heroPrefab;
         [SerializeField]private PlayerIDs ownerId;
         [SerializeField]private float heroTotalMovementSpeed;
         [SerializeField]private List<AbilityData> heroAbilities = new List<AbilityData>();
-        [SerializeField]private  int armourClass;
         [SerializeField]private int attackBonus;
         
    #endregion

@@ -6,8 +6,9 @@ public class PriestData : HeroData
 {
     [Header("Priest Variables")]
     #region Private Variables
-    [SerializeField] private float healAmount;
-    [SerializeField] private float bonusHealingMultiplier;
+    [SerializeField] private int maxDevotionCounters = 10;  //Per turn for now 
+    [SerializeField] private int devotionRegeneration = 1; //regeneration per turn
+    [SerializeField] private float healingPowerMultiplier = 1.0f; //multiplying healing
 
 
 
@@ -16,7 +17,9 @@ public class PriestData : HeroData
 
     #region Public Getters
 
-    public float GetHealAmount() => healAmount;
+    public int GetMaxDevotionCounters() => maxDevotionCounters;
+    public int GetDevotionRegeneration() => devotionRegeneration;
+    public float GetHealingPowerMultiplier() => healingPowerMultiplier;
 
     #endregion
 }
