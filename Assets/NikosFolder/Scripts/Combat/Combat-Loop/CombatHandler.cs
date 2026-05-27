@@ -10,8 +10,6 @@ public class CombatHandler : MonoBehaviour
     #region Private Variables
 
     [SerializeField] private Camera cam;
-    //[SerializeField] private LayerMask enemyMask;
-
     private PlayerInputHandler currentInputHandler;
     private HeroActor currentActiveHero;
     private List<AbilityData> activeAbilities = new List<AbilityData>();
@@ -131,23 +129,34 @@ public class CombatHandler : MonoBehaviour
 
         if (targetHealth != null)
         {
-            if (currentSelectedAbility.GetAbilityType() == AbilityType.Damage)
+            if (currentSelectedAbility is DamageAbilityData damageAbility)
             {
                 int targetAC = targetActor.GetHeroData().GetArmourClass();
                 int d20Roll = Random.Range(1, 21);
                 int attackerBonus = currentActiveHero.GetHeroData().GetAttackBonus();//Here i will add for specific ability or something
                 int totalHitScore = d20Roll + attackerBonus;
-                float baseDamage = currentSelectedAbility.GetAbilityDamageNumber();
+                float baseDamage = damageAbility.GetDamageAmount();
+
+                float targetResistance = 0f;
+                if (damageAbility.GetDamageType() == AbilityDamageType.Physical)
+                {
+                    targetResistance = targetActor.GetHeroData().GetPhysicalResistance();
+                }
+                else if (damageAbility.GetDamageType() == AbilityDamageType.Magical)
+                {
+                    targetResistance = targetActor.GetHeroData().GetMagicalResistance();
+                }
+
                 if (d20Roll == 20)
                 {
                     float critDamage = baseDamage * 2;
                     string damageString = $"was hit for <color=#FFA500>{critDamage} damage</color> by";
                     CombatChatManagerScript.Instance.AddCombatLog(currentActiveHero.GetOwnerID(), currentActiveHero.GetHeroData().GetHeroName(),targetActor.GetOwnerID(), targetActor.GetHeroData().GetHeroName(), damageString);
-                    targetHealth.TakeDamage(critDamage, currentSelectedAbility.GetDamageType());
+                    targetHealth.TakeDamage(critDamage, damageAbility.GetDamageType());
                 }
                 else if (totalHitScore >= targetAC)
                 {
-                    targetHealth.TakeDamage(baseDamage, currentSelectedAbility.GetDamageType());
+                    targetHealth.TakeDamage(baseDamage, damageAbility.GetDamageType());
                     string damageString = $"was hit for <color=#FFA500>{baseDamage} damage</color> by";
                     CombatChatManagerScript.Instance.AddCombatLog(currentActiveHero.GetOwnerID(), currentActiveHero.GetHeroData().GetHeroName(), targetActor.GetOwnerID(), targetActor.GetHeroData().GetHeroName(), damageString);
                 }
@@ -156,7 +165,19 @@ public class CombatHandler : MonoBehaviour
                     CombatChatManagerScript.Instance.AddCombatLog(currentActiveHero.GetOwnerID(), currentActiveHero.GetHeroData().GetHeroName(), targetActor.GetOwnerID(), targetActor.GetHeroData().GetHeroName(), "completly missed");
                 }
             }
-        }
+            else if (currentSelectedAbility is HealingAbilityData healAbility)
+            {
+                int healRoll = Random.Range(healAbility.GetMinHeal(), healAbility.GetMaxHeal() + 1);
+                float finalHeal = healRoll;
+                if (currentActiveHero.GetHeroData() is PriestData priest)
+                {
+                    finalHeal *= priest.GetHealingPowerMultiplier();
+                }
+                        targetHealth.HealPlayerAmount(finalHeal);
+
+                string healString = $"was automatically healed for <color=#00FF00>{finalHeal} HP</color> by";CombatChatManagerScript.Instance.AddCombatLog(currentActiveHero.GetOwnerID(),currentActiveHero.GetHeroData().GetHeroName(),targetActor.GetOwnerID(),targetActor.GetHeroData().GetHeroName(), healString);
+            }
+            }
         Invoke(nameof(ClearAbility), 0.1f);
     }
 

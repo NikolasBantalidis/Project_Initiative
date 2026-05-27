@@ -7,6 +7,7 @@ public class MageData : HeroData
     #region Private Variables
     [SerializeField] private int maxManaAvaiable = 8;
     [SerializeField] private int manaRegeneration = 2;
+
    // [SerializeField] private float 
 
     #endregion

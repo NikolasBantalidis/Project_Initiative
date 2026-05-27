@@ -12,16 +12,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1f5e7d0922eb0e34ea810cac4e450bd5, type: 3}
   m_Name: Priest Data
   m_EditorClassIdentifier: Assembly-CSharp::PriestData
-  heroName: 
-  heroHealth: 0
-  physicalResistance: 0
-  magicalResistance: 0
-  iniative: 0
-  heroPrefab: {fileID: 0}
+  heroName: Priest
+  heroHealth: 100
+  physicalResistance: 5
+  magicalResistance: 5
+  iniative: 1
+  armourClass: 11
+  heroPrefab: {fileID: 239754527332066540, guid: 3b080c42ebc256d41907fc42e74e7c27, type: 3}
   ownerId: 0
-  heroTotalMovementSpeed: 0
-  heroAbilities: []
-  armourClass: 0
+  heroTotalMovementSpeed: 25
+  heroAbilities:
+  - {fileID: 11400000, guid: 220f55ec1eb8a3e4a97b499dbf65007f, type: 2}
+  - {fileID: 11400000, guid: 90aff944630003e47a044bb5670ffe46, type: 2}
   attackBonus: 0
-  healAmount: 0
-  bonusHealingMultiplier: 0
+  maxDevotionCounters: 10
+  devotionRegeneration: 1
+  healingPowerMultiplier: 1

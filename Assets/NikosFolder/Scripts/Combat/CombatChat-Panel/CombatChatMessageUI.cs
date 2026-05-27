@@ -13,7 +13,6 @@ public class CombatChatMessageUI : MonoBehaviour
     public TMP_Text GetMessageText() => messageText;
     public Color GetPlayer1MessageColor() => player1MessageColor;
     public Color GetPlayer2MessageColor() => player2MessageColor;
-   // private string bufferedMessage = "";
 
     public void BuildLogMessage(PlayerIDs attackerID , string attackerName , PlayerIDs targetID,string targetName,string actionText)
     {
@@ -21,8 +20,6 @@ public class CombatChatMessageUI : MonoBehaviour
         string targetHex = GetPlayerColorHex(targetID);
         string finalMessage = $"<color={attackerHex}>[{attackerID}] {attackerName}</color> {actionText} <color={targetHex}>{targetName} [{targetID}]</color>.";
         messageText.text = finalMessage;
-        //messageText.ForceMeshUpdate();
-        Debug.Log($"<color=cyan>CHAT DEBUG:</color> Attempting to print: {messageText.text}");
     }
 
     private string GetPlayerColorHex(PlayerIDs playerID)

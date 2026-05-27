@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3c822b8ee697b394c83eff42f6333a07, type: 3}
+  m_Name: Mage Data
+  m_EditorClassIdentifier: Assembly-CSharp::MageData
+  heroName: Salom
+  heroHealth: 80
+  physicalResistance: 2
+  magicalResistance: 2
+  iniative: 2
+  armourClass: 14
+  heroPrefab: {fileID: 239754527332066540, guid: f95b48fecd1f6d94fa350da4d55800c7, type: 3}
+  ownerId: 0
+  heroTotalMovementSpeed: 10
+  heroAbilities:
+  - {fileID: 11400000, guid: 8d9f69565cbd11f46a9d31ea3f8af17d, type: 2}
+  - {fileID: 11400000, guid: 5c4e8d02a17042649a1474d3347babc4, type: 2}
+  attackBonus: 6
+  maxManaAvaiable: 8
+  manaRegeneration: 2

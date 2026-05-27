@@ -7,17 +7,18 @@ public class HealthManager : MonoBehaviour
     public event Action<float,float> OnHealthChange;
     public event Action OnDeath;
 
+    #region Private Variables
     private Dictionary<AbilityDamageType,float> resistances = new Dictionary<AbilityDamageType,float>();
-
     [SerializeField] private float maxHeroHealth;
     [SerializeField] private float currentHeroHealth;
-    private HeroActor heroActor;
-    [SerializeField] private float healAmount;
+    #endregion
 
-    private void Start()
-    {
-     //  healAmount = heroActor.GetHeroData().
-    }
+    #region Public Getters
+
+    public float GetCurrentHealth() => currentHeroHealth;
+    public float GetMaxHealth() => maxHeroHealth;
+    #endregion
+
 
     //Sets the health and adds the resistances
     public void InitializeHealth(float maxHealth,float physResistance,float magResistnace)
@@ -32,30 +33,17 @@ public class HealthManager : MonoBehaviour
     }
 
     //Calculates the basDdamage alongside the resistances to give a final damage number if that number reaches lower or 0 it forces it to be 0 and calls the Die method
-   public void TakeDamage(float baseDamage,AbilityDamageType incomingDamageType)
+   public void TakeDamage(float amount, AbilityDamageType damageType)
     {
 
-       float baseResistanceValue = 0f;
-        
-        if(resistances.ContainsKey(incomingDamageType))
+        currentHeroHealth -= amount;
+
+        if (currentHeroHealth <= 0)
         {
-            baseResistanceValue = resistances[incomingDamageType];
-        }
-
-        float damageMultiplier = 100f/(100f + baseResistanceValue);
-
-        float finalDamage = baseDamage * damageMultiplier;
-
-        currentHeroHealth -= finalDamage;
-
-        currentHeroHealth = Mathf.Max(currentHeroHealth, 0f);
-
-        OnHealthChange?.Invoke(currentHeroHealth,maxHeroHealth);
-        Debug.Log($"{gameObject.name} took {finalDamage} {incomingDamageType} damage , current health {currentHeroHealth}");
-         if(currentHeroHealth ==  0f)
-        {
+            currentHeroHealth = 0;
             Die();
         }
+        OnHealthChange?.Invoke(currentHeroHealth, maxHeroHealth);
     }
 
     //Invokes the OnDeath event
@@ -64,9 +52,14 @@ public class HealthManager : MonoBehaviour
         OnDeath?.Invoke();
     }
 
-    public void HealPlayerAmount()
+    public void HealPlayerAmount(float amount)
     {
-
+        currentHeroHealth += amount;
+        if (currentHeroHealth > maxHeroHealth)
+        {
+            currentHeroHealth = maxHeroHealth;
+        }
+        OnHealthChange?.Invoke(currentHeroHealth, maxHeroHealth);
     }
 
 }

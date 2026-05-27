@@ -39,9 +39,9 @@ public class HeroData : ScriptableObject
 
     #region Public Setters
 
-        public void SetOwnerId(PlayerIDs myNewOwnerId)
-        {
-            ownerId = myNewOwnerId;
-        }
+    public void SetOwnerId(PlayerIDs myNewOwnerId)
+    {
+        ownerId = myNewOwnerId;
+    }
     #endregion
 }

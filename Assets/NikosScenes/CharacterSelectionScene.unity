@@ -402,7 +402,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 390078faff89736428e8a38f8d214902, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SelectHeroButton
-  heroDataOfButton: {fileID: 11400000, guid: 65848b78bc8890443956e85f1862cffb, type: 2}
+  heroDataOfButton: {fileID: 11400000, guid: e1352927678aa4247af878b0a789e1ff, type: 2}
   buttonComponent: {fileID: 374999869}
 --- !u!1 &392427474
 GameObject:
@@ -1028,7 +1028,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 390078faff89736428e8a38f8d214902, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SelectHeroButton
-  heroDataOfButton: {fileID: 11400000, guid: b72d3b1e9dd92ba4a9d3962a5735397c, type: 2}
+  heroDataOfButton: {fileID: 11400000, guid: 38497d01ec9c51a428d26d2892d5fa67, type: 2}
   buttonComponent: {fileID: 676094545}
 --- !u!1 &738950555
 GameObject:
@@ -2158,7 +2158,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 390078faff89736428e8a38f8d214902, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SelectHeroButton
-  heroDataOfButton: {fileID: 11400000, guid: fc4b562d6ad2cba4088cb3021ddf05ee, type: 2}
+  heroDataOfButton: {fileID: 11400000, guid: 445e13c1a611e56408e4ba4fc12e6a80, type: 2}
   buttonComponent: {fileID: 1985971631}
 --- !u!1 &2053220589
 GameObject:

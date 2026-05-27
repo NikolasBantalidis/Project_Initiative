@@ -17,12 +17,13 @@ MonoBehaviour:
   physicalResistance: 10
   magicalResistance: 10
   iniative: 3
+  armourClass: 17
   heroPrefab: {fileID: 239754527332066540, guid: 7339b7168c0427a4eab6a6da0f6a93e9, type: 3}
   ownerId: 0
   heroTotalMovementSpeed: 20
   heroAbilities:
-  - {fileID: 11400000, guid: 2005e8dddb73a614193c946ed4fcabdc, type: 2}
-  - {fileID: 11400000, guid: cd7d9702bb430c14da208d0f14a1d5b2, type: 2}
-  armourClass: 17
+  - {fileID: 11400000, guid: 241d0f5568dc8574daf18e6b4f342f62, type: 2}
+  - {fileID: 11400000, guid: b5403b2b46f934e4592cabdf2ef9213d, type: 2}
   attackBonus: 5
-  physicalDamageTypeAmount: 40
+  maxFury: 10
+  furyGainedOnHit: 1

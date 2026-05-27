@@ -4,13 +4,6 @@ using UnityEngine.UI;
 
 
 
-public enum TargetAligment
-{
-    Enemy,
-    Ally
-}
-
-[CreateAssetMenu(fileName = "AbilityData", menuName = "Scriptable Objects/AbilityData")]
 public class AbilityData : ScriptableObject
 {
     #region Private Variables
