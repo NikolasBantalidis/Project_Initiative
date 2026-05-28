@@ -17,9 +17,10 @@ MonoBehaviour:
   abilityIcon: {fileID: 21300000, guid: 7e029ccd4fa2a9d4c849194f47c7028f, type: 3}
   abilityRange: 5
   allowedTargets: 0
-  resourceCost: 3
+  actionPointCost: 3
   damageAmount: 110
   damageType: 0
   targetType: 0
   aoeRadius: 0
   maxTargets: 0
+  apGeneratedOnHit: 0

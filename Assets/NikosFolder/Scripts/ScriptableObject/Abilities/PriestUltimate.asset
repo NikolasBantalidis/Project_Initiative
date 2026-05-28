@@ -17,6 +17,6 @@ MonoBehaviour:
   abilityIcon: {fileID: 21300000, guid: e429059f9aef8e34cac4cc51768ddf12, type: 3}
   abilityRange: 10
   allowedTargets: 1
-  resourceCost: 3
-  minHeal: 1
-  maxHeal: 12
+  actionPointCost: 3
+  minHeal: 20
+  maxHeal: 40

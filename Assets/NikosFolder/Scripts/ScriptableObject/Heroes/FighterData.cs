@@ -8,14 +8,14 @@ public class FighterData : HeroData
     #region Private Variables
 
     [SerializeField] private int maxFury = 10;
-    [SerializeField] private int furyGainedOnHit = 1;
+    //[SerializeField] private int furyGainedOnHit = 1;
 
     #endregion
 
     #region Public Getters
 
     public int GetMaxFury()=> maxFury;
-    public int GetFuryGainedOnHit() => furyGainedOnHit;
+   // public int GetFuryGainedOnHit() => furyGainedOnHit;
 
     #endregion
 

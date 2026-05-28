@@ -85,4 +85,22 @@ public class TurnManager : MonoBehaviour
 
         return finalTurnOrder[currentIndex] == requestingActor;
     }
+
+    public void RemoveHeroFromOrder(HeroActor deadHero)
+    {
+        int indexToRemove = finalTurnOrder.IndexOf(deadHero);
+
+        if (indexToRemove != -1)
+        {
+            finalTurnOrder.RemoveAt(indexToRemove);
+            if (indexToRemove <= currentIndex)
+            {
+                currentIndex--;
+                if (currentIndex < 0)
+                {
+                    currentIndex = 0;
+                }
+            }
+        }
+    }
 }

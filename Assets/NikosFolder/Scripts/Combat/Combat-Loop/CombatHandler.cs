@@ -1,6 +1,7 @@
 using NUnit.Framework;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 
 public class CombatHandler : MonoBehaviour
@@ -72,21 +73,23 @@ public class CombatHandler : MonoBehaviour
     {
         if (currentSelectedAbility == null) { Debug.Log("Aborting: No ability selected."); return; }
         if (currentActiveHero == null) { Debug.Log("Aborting: No active hero."); return; }
-        if (cam == null || Mouse.current == null) { Debug.Log(" Aborting: Missing Camera or Mouse."); return; }
-
+        
         Vector2 mousePos = Mouse.current.position.ReadValue();
         Ray ray = cam.ScreenPointToRay(new Vector3(mousePos.x,mousePos.y,0f));
         if (Physics.Raycast(ray, out RaycastHit hit,100f))
         {
             HeroActor targetActor = HeroRegistry.GetHeroFromCollider(hit.collider);
-
             if (targetActor != null)
             {
                 ExecuteAbility(targetActor);
+                return;
             }
-         
+            else
+            {
+                ClearAbility();
+            }
+           
         }
-        
     }
 
     private void UpdateCurrentFighter(HeroActor activeHero)
@@ -103,11 +106,19 @@ public class CombatHandler : MonoBehaviour
         {
             currentInputHandler.ClickToMoveInstatiated += OnCombatClick;
         }
-       
+
     }
 
     private void ExecuteAbility(HeroActor targetActor)
     {
+        int cost = currentSelectedAbility.GetActionPointCost();
+        if (!currentActiveHero.HasEnoughAP(cost))
+        {
+            Debug.Log("Not enough AP!");
+            ClearAbility();
+            return;
+        }
+        currentActiveHero.SpendActionPoints(cost);
         if (targetActor == currentActiveHero) { Debug.Log("Target is self. Aborting."); return; }
         bool isAlly = (currentActiveHero.GetOwnerID() == targetActor.GetOwnerID());
         TargetAligment allowedTargets = currentSelectedAbility.GetAllowedTargets();
@@ -153,12 +164,24 @@ public class CombatHandler : MonoBehaviour
                     string damageString = $"was hit for <color=#FFA500>{critDamage} damage</color> by";
                     CombatChatManagerScript.Instance.AddCombatLog(currentActiveHero.GetOwnerID(), currentActiveHero.GetHeroData().GetHeroName(),targetActor.GetOwnerID(), targetActor.GetHeroData().GetHeroName(), damageString);
                     targetHealth.TakeDamage(critDamage, damageAbility.GetDamageType());
+                    int generatedAP = damageAbility.GetAPGeneratedOnHit();
+                    if (generatedAP > 0)
+                    {
+                        currentActiveHero.GainActionPoints(generatedAP);
+                        Debug.Log($"{currentActiveHero.GetHeroData().GetHeroName()} gained {generatedAP} AP from attacking!");
+                    }
                 }
                 else if (totalHitScore >= targetAC)
                 {
-                    targetHealth.TakeDamage(baseDamage, damageAbility.GetDamageType());
                     string damageString = $"was hit for <color=#FFA500>{baseDamage} damage</color> by";
                     CombatChatManagerScript.Instance.AddCombatLog(currentActiveHero.GetOwnerID(), currentActiveHero.GetHeroData().GetHeroName(), targetActor.GetOwnerID(), targetActor.GetHeroData().GetHeroName(), damageString);
+                    targetHealth.TakeDamage(baseDamage, damageAbility.GetDamageType());
+                    int generatedAP = damageAbility.GetAPGeneratedOnHit();
+                    if (generatedAP > 0)
+                    {
+                        currentActiveHero.GainActionPoints(generatedAP);
+                        Debug.Log($"{currentActiveHero.GetHeroData().GetHeroName()} gained {generatedAP} AP from attacking!");
+                    }
                 }
                 else
                 {

@@ -12,7 +12,7 @@ public class AbilityData : ScriptableObject
     [SerializeField] private Sprite abilityIcon;
     [SerializeField] private float abilityRange;
     [SerializeField] private TargetAligment allowedTargets;
-    [SerializeField] private int resourceCost;
+    [SerializeField] private int actionPointCost;
     #endregion
 
     #region Public Getters
@@ -21,6 +21,6 @@ public class AbilityData : ScriptableObject
     public float GetAbilityRange() => abilityRange;
     public TargetAligment GetAllowedTargets() => allowedTargets;
     public Sprite GetAbilityIcon() => abilityIcon;
-    public int GetResourceCost() => resourceCost;
+    public int GetActionPointCost() => actionPointCost;
     #endregion
 }
