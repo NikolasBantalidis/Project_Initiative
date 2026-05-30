@@ -15,9 +15,11 @@ public class CombatHandler : MonoBehaviour
     private HeroActor currentActiveHero;
     private List<AbilityData> activeAbilities = new List<AbilityData>();
     private AbilityData currentSelectedAbility;
+    private int consecutiveMisses = 0;
 
 
     #endregion
+
 
 
     private void Awake()
@@ -49,12 +51,11 @@ public class CombatHandler : MonoBehaviour
             if (currentSelectedAbility == clickedAbility)
             {
                 currentSelectedAbility = null;
-                Debug.Log("<color=red>TOGGLED OFF:</color> The ability was cleared!");
             }
             else
             {
                 currentSelectedAbility = clickedAbility;
-                Debug.Log($"<color=green>TOGGLED ON:</color> {currentSelectedAbility.name} is queued! Movement should be locked.");
+              
             }
         }
     }
@@ -66,13 +67,13 @@ public class CombatHandler : MonoBehaviour
     private void ClearAbility()
     {
         currentSelectedAbility = null;
-        Debug.Log("Action complete. Hands cleared, movement unlocked.");
+    
     }
 
     private void OnCombatClick()
     {
-        if (currentSelectedAbility == null) { Debug.Log("Aborting: No ability selected."); return; }
-        if (currentActiveHero == null) { Debug.Log("Aborting: No active hero."); return; }
+        if (currentSelectedAbility == null)  return; 
+        if (currentActiveHero == null) return; 
         
         Vector2 mousePos = Mouse.current.position.ReadValue();
         Ray ray = cam.ScreenPointToRay(new Vector3(mousePos.x,mousePos.y,0f));
@@ -113,13 +114,12 @@ public class CombatHandler : MonoBehaviour
     {
         int cost = currentSelectedAbility.GetActionPointCost();
         if (!currentActiveHero.HasEnoughAP(cost))
-        {
-            Debug.Log("Not enough AP!");
+        {       
             ClearAbility();
             return;
         }
         currentActiveHero.SpendActionPoints(cost);
-        if (targetActor == currentActiveHero) { Debug.Log("Target is self. Aborting."); return; }
+        if (targetActor == currentActiveHero) return;
         bool isAlly = (currentActiveHero.GetOwnerID() == targetActor.GetOwnerID());
         TargetAligment allowedTargets = currentSelectedAbility.GetAllowedTargets();
         if(allowedTargets == TargetAligment.Enemy && isAlly)
@@ -133,7 +133,6 @@ public class CombatHandler : MonoBehaviour
         float distanceToTarget = Vector3.Distance(currentActiveHero.transform.position, targetActor.transform.position);
         if (distanceToTarget > currentSelectedAbility.GetAbilityRange())
         {
-            Debug.Log($"<color=orange>Aborting:</color> Enemy is out of range! Distance: {distanceToTarget}, Max Range: {currentSelectedAbility.GetAbilityRange()}");
             return;
         }
         HealthManager targetHealth = targetActor.GetMyHealth();
@@ -144,8 +143,9 @@ public class CombatHandler : MonoBehaviour
             {
                 int targetAC = targetActor.GetHeroData().GetArmourClass();
                 int d20Roll = Random.Range(1, 21);
-                int attackerBonus = currentActiveHero.GetHeroData().GetAttackBonus();//Here i will add for specific ability or something
-                int totalHitScore = d20Roll + attackerBonus;
+                int attackerBonus = currentActiveHero.GetHeroData().GetAttackBonus();
+                int pityBonus = currentActiveHero.GetConsecutiveMisses() * 3;
+                int totalHitScore = d20Roll + attackerBonus + pityBonus;
                 float baseDamage = damageAbility.GetDamageAmount();
 
                 float targetResistance = 0f;
@@ -160,6 +160,7 @@ public class CombatHandler : MonoBehaviour
 
                 if (d20Roll == 20)
                 {
+                    currentActiveHero.ResetMisses();
                     float critDamage = baseDamage * 2;
                     string damageString = $"was hit for <color=#FFA500>{critDamage} damage</color> by";
                     CombatChatManagerScript.Instance.AddCombatLog(currentActiveHero.GetOwnerID(), currentActiveHero.GetHeroData().GetHeroName(),targetActor.GetOwnerID(), targetActor.GetHeroData().GetHeroName(), damageString);
@@ -168,23 +169,23 @@ public class CombatHandler : MonoBehaviour
                     if (generatedAP > 0)
                     {
                         currentActiveHero.GainActionPoints(generatedAP);
-                        Debug.Log($"{currentActiveHero.GetHeroData().GetHeroName()} gained {generatedAP} AP from attacking!");
                     }
                 }
                 else if (totalHitScore >= targetAC)
                 {
+                    currentActiveHero.ResetMisses();
                     string damageString = $"was hit for <color=#FFA500>{baseDamage} damage</color> by";
                     CombatChatManagerScript.Instance.AddCombatLog(currentActiveHero.GetOwnerID(), currentActiveHero.GetHeroData().GetHeroName(), targetActor.GetOwnerID(), targetActor.GetHeroData().GetHeroName(), damageString);
                     targetHealth.TakeDamage(baseDamage, damageAbility.GetDamageType());
                     int generatedAP = damageAbility.GetAPGeneratedOnHit();
                     if (generatedAP > 0)
                     {
-                        currentActiveHero.GainActionPoints(generatedAP);
-                        Debug.Log($"{currentActiveHero.GetHeroData().GetHeroName()} gained {generatedAP} AP from attacking!");
+                        currentActiveHero.GainActionPoints(generatedAP);        
                     }
                 }
                 else
                 {
+                    currentActiveHero.AddMiss();
                     CombatChatManagerScript.Instance.AddCombatLog(currentActiveHero.GetOwnerID(), currentActiveHero.GetHeroData().GetHeroName(), targetActor.GetOwnerID(), targetActor.GetHeroData().GetHeroName(), "completly missed");
                 }
             }
@@ -198,7 +199,8 @@ public class CombatHandler : MonoBehaviour
                 }
                         targetHealth.HealPlayerAmount(finalHeal);
 
-                string healString = $"was automatically healed for <color=#00FF00>{finalHeal} HP</color> by";CombatChatManagerScript.Instance.AddCombatLog(currentActiveHero.GetOwnerID(),currentActiveHero.GetHeroData().GetHeroName(),targetActor.GetOwnerID(),targetActor.GetHeroData().GetHeroName(), healString);
+                string healString = $"was automatically healed for <color=#00FF00>{finalHeal} HP</color> by";
+                CombatChatManagerScript.Instance.AddCombatLog(currentActiveHero.GetOwnerID(),currentActiveHero.GetHeroData().GetHeroName(),targetActor.GetOwnerID(),targetActor.GetHeroData().GetHeroName(), healString);
             }
             }
         Invoke(nameof(ClearAbility), 0.1f);

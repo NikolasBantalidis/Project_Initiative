@@ -101,6 +101,10 @@ public class TurnManager : MonoBehaviour
                     currentIndex = 0;
                 }
             }
+            if (EndConditionManager.Instance != null)
+            {
+                EndConditionManager.Instance.CheckWinCondition(finalTurnOrder);
+            }
         }
     }
 }

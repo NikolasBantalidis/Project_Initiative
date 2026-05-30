@@ -22,6 +22,7 @@ public class HeroActor : MonoBehaviour
     private int currentActionPoints;
     private int maxActionPointsForUI;
     [SerializeField] private PlayerMovement myMovement;
+    private int consecutiveMisses = 0;
     #endregion
 
     #region Public Getters
@@ -33,6 +34,10 @@ public class HeroActor : MonoBehaviour
     public int GetCurrentAP() => currentActionPoints;
     public bool HasEnoughAP(int cost) => currentActionPoints >= cost;
     public int GetMaxAP() => maxActionPointsForUI;
+    public int GetConsecutiveMisses()
+    {
+        return consecutiveMisses;
+    }
     #endregion
 
     #region Methods
@@ -43,6 +48,16 @@ public class HeroActor : MonoBehaviour
         {
             myHealth.InitializeHealth(heroData.GetHeroHealth(), heroData.GetPhysicalResistance(), heroData.GetMagicalResistance());
         }
+    }
+
+    public void AddMiss()
+    {
+        consecutiveMisses++;
+    }
+
+    public void ResetMisses()
+    {
+        consecutiveMisses = 0;
     }
 
     #region Turn Methods

@@ -25,6 +25,15 @@ public class PlayerRoster
         selectedHeroes.Add(heroToAdd);
     }
 
+    public void ClearSelectedHeroes()
+    {
+        foreach (HeroData hero in selectedHeroes)
+        {
+            if (hero != null) UnityEngine.Object.Destroy(hero);
+        }
+        selectedHeroes.Clear();
+    }
+
 }
 
 public class PartySaver : MonoBehaviour
@@ -33,7 +42,6 @@ public class PartySaver : MonoBehaviour
 
     private List<PlayerRoster> playerRosterList = new List<PlayerRoster>();
     public List<PlayerRoster> HeroesInList() => playerRosterList;
-    private PlayerRoster playerRoster;
     private PlayerIDs currentPlayerSelect = PlayerIDs.Player1;
 
     private void Awake()
@@ -103,5 +111,15 @@ public class PartySaver : MonoBehaviour
             }
         }
         return new List<HeroData>(); 
+    }
+
+    //resets heroes list
+    public void ResetHeroesList()
+    {
+        foreach (PlayerRoster roster in playerRosterList)
+        {
+            roster.ClearSelectedHeroes();
+        }
+        currentPlayerSelect = PlayerIDs.Player1;
     }
 }
