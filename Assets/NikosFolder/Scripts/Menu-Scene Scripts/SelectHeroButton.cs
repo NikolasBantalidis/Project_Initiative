@@ -7,7 +7,7 @@ public class SelectHeroButton : MonoBehaviour
     [SerializeField] private Button buttonComponent;
     public void OnButtonPressed()
     {
-        buttonComponent.interactable = false;
+        //buttonComponent.interactable = false;
         DraftManager.Instance.SelectHero(heroDataOfButton);
     }
     public void ResetButton()

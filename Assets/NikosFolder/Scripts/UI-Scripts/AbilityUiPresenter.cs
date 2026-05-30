@@ -36,10 +36,7 @@ public class AbilityUiPresenter : MonoBehaviour
 
     private void OnDestroy()
     {
-        if (TurnManager.Instance != null)
-        {
-            TurnManager.OnTurnChanged -= UpdateAbilityButtons;
-        }
+        TurnManager.OnTurnChanged -= UpdateAbilityButtons;
     }
 
     private void UpdateAbilityButtons(HeroActor activeHero)
@@ -65,31 +62,30 @@ public class AbilityUiPresenter : MonoBehaviour
 
     public void OnAbilityClicked(int buttonIndex)
     {
-        Debug.Log($"<color=magenta>--- UI BUTTON CLICKED: Index {buttonIndex} ---</color>");
 
-        // 2. Is the ability list empty?
+
+
         if (currentAbilities == null || currentAbilities.Count == 0)
         {
-            Debug.LogError("<color=red>UI ERROR:</color> The UI has no abilities loaded for this hero!");
+
             return;
         }
 
-        // 3. Did we click a button index that doesn't exist?
+ 
         if (buttonIndex >= currentAbilities.Count || currentAbilities[buttonIndex] == null)
         {
-            Debug.LogError($"<color=red>UI ERROR:</color> Clicked index {buttonIndex}, but it is empty or out of range!");
+
             return;
         }
 
-        // 4. Is the Combat Manager missing?
+
         if (CombatHandler.Instance == null)
         {
-            Debug.LogError("<color=red>UI ERROR:</color> HeroCombat.Instance is NULL! The UI cannot find the Combat Manager on the map!");
+        
             return;
         }
 
-        // IF IT SURVIVES ALL CHECKS, SEND IT!
-        Debug.Log("<color=green>UI SUCCESS:</color> Sending ability to Combat Manager...");
+     
         CombatHandler.Instance.SelectAbility(buttonIndex);
     }
 }
