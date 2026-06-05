@@ -4,6 +4,7 @@ using UnityEngine;
 public class EndConditionManager : MonoBehaviour
 {
     public static EndConditionManager Instance;
+    public static PlayerIDs lastWinner;
 
     private void Awake()
     {
@@ -28,12 +29,13 @@ public class EndConditionManager : MonoBehaviour
 
         if (isMatchOver)
         {
-            TriggerMatchEnd();
+            TriggerMatchEnd(firstTeamID);
         }
     }
 
-    private void TriggerMatchEnd()
+    private void TriggerMatchEnd(PlayerIDs winner)
     {
+        lastWinner = winner;
        SceneTransitionManager.instance.LoadNextScene();
         Debug.Log("<color=red>Match ended </color>");
     }

@@ -15,7 +15,7 @@ public class CameraController : MonoBehaviour
     [SerializeField] private float rotationSpeed = 20f;
     [SerializeField] private float zoomSpeed = 2f;
     [SerializeField] private float minZoom = 5f;
-    [SerializeField] private float maxZoom = 30f;
+    [SerializeField] private float maxZoom = 7f;
     #endregion
 
     #region Public Getters & Setters
