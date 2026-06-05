@@ -9,16 +9,14 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cf3d448ddf1a62742a62a3492fa61ce6, type: 3}
+  m_Script: {fileID: 11500000, guid: 348a5d70381a0bb4098dd271d3249701, type: 3}
   m_Name: PriestUltimate
-  m_EditorClassIdentifier: Assembly-CSharp::AbilityData
-  abilityName: Ultimate Ability Priest Test
-  abilityDescription: test test
-  abilityType: 1
-  targetType: 1
-  allowedTargets: 1
-  damageType: 0
-  abilityDamageNumber: 40
-  abilityRange: 60
-  aoeRadius: 0
+  m_EditorClassIdentifier: Assembly-CSharp::HealingAbilityData
+  abilityName: Avatar of Divination
+  abilityDescription: Heals a lot of targets
   abilityIcon: {fileID: 21300000, guid: e429059f9aef8e34cac4cc51768ddf12, type: 3}
+  abilityRange: 10
+  allowedTargets: 1
+  actionPointCost: 3
+  minHeal: 20
+  maxHeal: 40

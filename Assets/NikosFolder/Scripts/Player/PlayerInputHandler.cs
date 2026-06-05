@@ -51,12 +51,7 @@ public class PlayerInputHandler : MonoBehaviour
 
     private void DisableActions()
     {
-        moveAction?.action.Disable();
-        panAction?.action.Disable();
-        toggleAction?.action.Disable();
-        rotateButtonAction?.action.Disable();
-        rotateDeltaAction?.action.Disable();
-        zoomAction?.action.Disable();
+        UnsubscribeCallbacks();
     }
     #endregion
 

@@ -47,6 +47,11 @@ public class SceneTransitionManager : MonoBehaviour
         }
     }
 
+    public void LoadCharacterSelect()
+    {
+        SceneManager.LoadScene(1);
+    }
+
     //Quits the game
     public void QuitGame()
     {

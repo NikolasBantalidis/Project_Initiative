@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d6eb203d7bba14443a1141401188be7b, type: 3}
+  m_Name: Fighter Data
+  m_EditorClassIdentifier: Assembly-CSharp::FighterData
+  heroName: Alois
+  heroHealth: 140
+  physicalResistance: 10
+  magicalResistance: 10
+  iniative: 3
+  armourClass: 17
+  heroPrefab: {fileID: 239754527332066540, guid: 7339b7168c0427a4eab6a6da0f6a93e9, type: 3}
+  ownerId: 0
+  heroTotalMovementSpeed: 20
+  heroAbilities:
+  - {fileID: 11400000, guid: 241d0f5568dc8574daf18e6b4f342f62, type: 2}
+  - {fileID: 11400000, guid: b5403b2b46f934e4592cabdf2ef9213d, type: 2}
+  attackBonus: 5
+  maxFury: 10
+  furyGainedOnHit: 1

@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1f5e7d0922eb0e34ea810cac4e450bd5, type: 3}
+  m_Name: Priest Data
+  m_EditorClassIdentifier: Assembly-CSharp::PriestData
+  heroName: Priest
+  heroHealth: 100
+  physicalResistance: 5
+  magicalResistance: 5
+  iniative: 1
+  armourClass: 11
+  heroPrefab: {fileID: 239754527332066540, guid: 3b080c42ebc256d41907fc42e74e7c27, type: 3}
+  ownerId: 0
+  heroTotalMovementSpeed: 25
+  heroAbilities:
+  - {fileID: 11400000, guid: 220f55ec1eb8a3e4a97b499dbf65007f, type: 2}
+  - {fileID: 11400000, guid: 90aff944630003e47a044bb5670ffe46, type: 2}
+  attackBonus: 0
+  maxDevotionCounters: 10
+  devotionRegeneration: 1
+  healingPowerMultiplier: 1

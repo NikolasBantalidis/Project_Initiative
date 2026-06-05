@@ -402,7 +402,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 390078faff89736428e8a38f8d214902, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SelectHeroButton
-  heroDataOfButton: {fileID: 11400000, guid: 65848b78bc8890443956e85f1862cffb, type: 2}
+  heroDataOfButton: {fileID: 11400000, guid: e1352927678aa4247af878b0a789e1ff, type: 2}
   buttonComponent: {fileID: 374999869}
 --- !u!1 &392427474
 GameObject:
@@ -1028,7 +1028,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 390078faff89736428e8a38f8d214902, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SelectHeroButton
-  heroDataOfButton: {fileID: 11400000, guid: b72d3b1e9dd92ba4a9d3962a5735397c, type: 2}
+  heroDataOfButton: {fileID: 11400000, guid: 38497d01ec9c51a428d26d2892d5fa67, type: 2}
   buttonComponent: {fileID: 676094545}
 --- !u!1 &738950555
 GameObject:
@@ -1146,6 +1146,50 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!1 &877940899
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 877940901}
+  - component: {fileID: 877940900}
+  m_Layer: 0
+  m_Name: placeholder
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &877940900
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 877940899}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a7e38db32041d6c4b97a01a34b8ed939, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SceneTransitionManager
+--- !u!4 &877940901
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 877940899}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.80367, y: 0, z: 97.13187}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1065891973
 GameObject:
   m_ObjectHideFlags: 0
@@ -2158,7 +2202,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 390078faff89736428e8a38f8d214902, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SelectHeroButton
-  heroDataOfButton: {fileID: 11400000, guid: fc4b562d6ad2cba4088cb3021ddf05ee, type: 2}
+  heroDataOfButton: {fileID: 11400000, guid: 445e13c1a611e56408e4ba4fc12e6a80, type: 2}
   buttonComponent: {fileID: 1985971631}
 --- !u!1 &2053220589
 GameObject:
@@ -2291,3 +2335,4 @@ SceneRoots:
   - {fileID: 431969148}
   - {fileID: 508509623}
   - {fileID: 1258164875}
+  - {fileID: 877940901}
