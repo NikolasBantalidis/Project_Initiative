@@ -51,11 +51,18 @@ public class CombatHandler : MonoBehaviour
             if (currentSelectedAbility == clickedAbility)
             {
                 currentSelectedAbility = null;
+                if (currentActiveHero != null && currentActiveHero.GetHeroAnimatorManager() != null)
+                {
+                    currentActiveHero.GetHeroAnimatorManager().SetLoading(false);
+                }
             }
             else
             {
                 currentSelectedAbility = clickedAbility;
-              
+                if (currentActiveHero != null && currentActiveHero.GetHeroAnimatorManager() != null)
+                {
+                    currentActiveHero.GetHeroAnimatorManager().SetLoading(true, index);
+                }
             }
         }
     }
@@ -67,7 +74,11 @@ public class CombatHandler : MonoBehaviour
     private void ClearAbility()
     {
         currentSelectedAbility = null;
-    
+
+        if (currentActiveHero != null && currentActiveHero.GetHeroAnimatorManager() != null)
+        {
+            currentActiveHero.GetHeroAnimatorManager().SetLoading(false);
+        }
     }
 
     private void OnCombatClick()
@@ -131,9 +142,12 @@ public class CombatHandler : MonoBehaviour
             return;
         }
         float distanceToTarget = Vector3.Distance(currentActiveHero.transform.position, targetActor.transform.position);
-        if (distanceToTarget > currentSelectedAbility.GetAbilityRange())
+        if (distanceToTarget > currentSelectedAbility.GetAbilityRange()) return;
+        int abilityIndex = activeAbilities.IndexOf(currentSelectedAbility);
+        if (currentActiveHero.GetHeroAnimatorManager() != null)
         {
-            return;
+            currentActiveHero.GetHeroAnimatorManager().SetLoading(false);
+            currentActiveHero.GetHeroAnimatorManager().PlayAttack(abilityIndex);
         }
         HealthManager targetHealth = targetActor.GetMyHealth();
 
@@ -176,7 +190,11 @@ public class CombatHandler : MonoBehaviour
                     currentActiveHero.ResetMisses();
                     string damageString = $"was hit for <color=#FFA500>{baseDamage} damage</color> by";
                     CombatChatManagerScript.Instance.AddCombatLog(currentActiveHero.GetOwnerID(), currentActiveHero.GetHeroData().GetHeroName(), targetActor.GetOwnerID(), targetActor.GetHeroData().GetHeroName(), damageString);
+
+                    if (targetActor.GetHeroAnimatorManager() != null) targetActor.GetHeroAnimatorManager().PlayTakeDamage();
                     targetHealth.TakeDamage(baseDamage, damageAbility.GetDamageType());
+
+                    if (targetActor.GetHeroAnimatorManager() != null) targetActor.GetHeroAnimatorManager().PlayTakeDamage();
                     int generatedAP = damageAbility.GetAPGeneratedOnHit();
                     if (generatedAP > 0)
                     {
@@ -187,6 +205,7 @@ public class CombatHandler : MonoBehaviour
                 {
                     currentActiveHero.AddMiss();
                     CombatChatManagerScript.Instance.AddCombatLog(currentActiveHero.GetOwnerID(), currentActiveHero.GetHeroData().GetHeroName(), targetActor.GetOwnerID(), targetActor.GetHeroData().GetHeroName(), "completly missed");
+                    if (targetActor.GetHeroAnimatorManager() != null) targetActor.GetHeroAnimatorManager().PlayDodge();
                 }
             }
             else if (currentSelectedAbility is HealingAbilityData healAbility)

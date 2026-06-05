@@ -23,6 +23,7 @@ public class HeroActor : MonoBehaviour
     private int maxActionPointsForUI;
     [SerializeField] private PlayerMovement myMovement;
     private int consecutiveMisses = 0;
+    [SerializeField] private HeroAnimatorManager myHeroAnimatorManager;
     #endregion
 
     #region Public Getters
@@ -34,6 +35,7 @@ public class HeroActor : MonoBehaviour
     public int GetCurrentAP() => currentActionPoints;
     public bool HasEnoughAP(int cost) => currentActionPoints >= cost;
     public int GetMaxAP() => maxActionPointsForUI;
+    public HeroAnimatorManager GetHeroAnimatorManager() => myHeroAnimatorManager;
     public int GetConsecutiveMisses()
     {
         return consecutiveMisses;

@@ -17,7 +17,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float rayDistance = 200f;
 
     private float currentMovement;
-    private float maximumMovement;
+   [SerializeField] private float maximumMovement;
     private NavMeshPath navMeshPath;
     private bool amICurrentlyMoving;
     
@@ -65,6 +65,7 @@ public class PlayerMovement : MonoBehaviour
         if(amICurrentlyMoving) return;
         if (!TurnManager.Instance.IsItMyTurn(myHeroActor)) return;
         if (cam == null || agent == null || Mouse.current == null) return;
+        if (currentMovement <= 0.05f) return;
         if (CombatHandler.Instance != null && CombatHandler.Instance.HasQueuedAbility())
         {
             Debug.Log("Movement blocked! You are currently aiming an ability.");
@@ -134,10 +135,12 @@ public class PlayerMovement : MonoBehaviour
             }
         }
         float movementUsed = currentMovement - remainingMovement;
-        currentMovement -= movementUsed;
+        if (movementUsed <= 0.05f) return;
+            currentMovement -= movementUsed;
         Debug.Log($"My movent speed is : {currentMovement}");
         agent.SetDestination(finalDestination);
         amICurrentlyMoving = true;
+        myHeroActor.GetHeroAnimatorManager().SetRunning(true);
         StartCoroutine(WaitForArrival());
     }
 
@@ -184,8 +187,9 @@ public class PlayerMovement : MonoBehaviour
             yield return null;
     }
             yield return new WaitUntil(() => agent.remainingDistance <= agent.stoppingDistance);
+        agent.velocity = Vector3.zero;
         amICurrentlyMoving = false;
-
+        myHeroActor.GetHeroAnimatorManager().SetRunning(false);
         float trueDistanceUsed = maximumMovement - currentMovement;
         totalDistanceWalkedThisTurn = trueDistanceUsed;
         OnMovementChange?.Invoke(totalDistanceWalkedThisTurn,maximumMovement);
@@ -197,8 +201,13 @@ public class PlayerMovement : MonoBehaviour
       
         StopAllCoroutines();
         amICurrentlyMoving = false;
+        if(myHeroActor != null && myHeroActor.GetHeroAnimatorManager() != null)
+        {
+            myHeroActor.GetHeroAnimatorManager().SetRunning(false);
+        }
         if (agent != null && agent.isActiveAndEnabled && agent.isOnNavMesh)
         {
+            agent.velocity = Vector3.zero;
             agent.ResetPath();
         }
     }
