@@ -15,20 +15,19 @@ public class DebugLogConsole : MonoBehaviour
     private Queue<string> logMessages = new Queue<string>();
     private bool hasNewMessage = false;
 
+    private bool needsScrollUpdate = false;
+
     private void Awake()
     {
+        Application.logMessageReceivedThreaded += HandleLog;
         if (consolePanel != null)
         {
             consolePanel.SetActive(false);
         }
     }
 
-    private void OnEnable()
-    {
-        Application.logMessageReceivedThreaded += HandleLog;
-    }
-
-    private void OnDisable()
+    
+    private void OnDestroy()
     {
         Application.logMessageReceivedThreaded -= HandleLog;
     }
@@ -37,21 +36,43 @@ public class DebugLogConsole : MonoBehaviour
     {
         if (Keyboard.current != null && Keyboard.current.backquoteKey.wasPressedThisFrame)
         {
-            Debug.Log("I AM A WHITE MESSAGE AND I WAS JUST CALLED!");
             if (consolePanel != null)
             {
                 consolePanel.SetActive(!consolePanel.activeSelf);
                 if (consolePanel.activeSelf)
                 {
-                    StartCoroutine(ForceScrollDown());
+                    UpdateConsoleView();
+                    consolePanel.SetActive(true);
+                    needsScrollUpdate = true;
                 }
             }
         }
 
-        if (hasNewMessage && consolePanel != null && consolePanel.activeInHierarchy)
+        if (hasNewMessage)
         {
+            if(consolePanel != null && consolePanel.activeInHierarchy)
+            {
             UpdateConsoleView();
+
+            }
             hasNewMessage = false;
+        }
+
+       
+    }
+
+    private void LateUpdate()
+    {
+        if (needsScrollUpdate && consolePanel != null && consolePanel.activeInHierarchy)
+        {
+            Canvas.ForceUpdateCanvases();
+
+            if (scrollRect != null)
+            {
+                scrollRect.verticalNormalizedPosition = 0f;
+            }
+
+            needsScrollUpdate = false;
         }
     }
 
@@ -91,17 +112,7 @@ public class DebugLogConsole : MonoBehaviour
             }
         }
 
-        StartCoroutine(ForceScrollDown());
+        needsScrollUpdate = true;
     }
-
-    private IEnumerator ForceScrollDown()
-    {
-        yield return null;
-        Canvas.ForceUpdateCanvases();
-
-        if (scrollRect != null)
-        {
-            scrollRect.verticalNormalizedPosition = 0f;
-        }
-    }
+ 
 }

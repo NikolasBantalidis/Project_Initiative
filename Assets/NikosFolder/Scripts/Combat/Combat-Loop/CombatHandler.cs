@@ -130,6 +130,13 @@ public class CombatHandler : MonoBehaviour
             return;
         }
         currentActiveHero.SpendActionPoints(cost);
+        int abilityIndex = activeAbilities.IndexOf(currentSelectedAbility);
+
+        if (currentActiveHero.GetHeroAnimatorManager() != null)
+        {
+            currentActiveHero.GetHeroAnimatorManager().SetLoading(false);
+            currentActiveHero.GetHeroAnimatorManager().PlayAttack(abilityIndex);
+        }
         if (targetActor == currentActiveHero) return;
         bool isAlly = (currentActiveHero.GetOwnerID() == targetActor.GetOwnerID());
         TargetAligment allowedTargets = currentSelectedAbility.GetAllowedTargets();
@@ -143,12 +150,7 @@ public class CombatHandler : MonoBehaviour
         }
         float distanceToTarget = Vector3.Distance(currentActiveHero.transform.position, targetActor.transform.position);
         if (distanceToTarget > currentSelectedAbility.GetAbilityRange()) return;
-        int abilityIndex = activeAbilities.IndexOf(currentSelectedAbility);
-        if (currentActiveHero.GetHeroAnimatorManager() != null)
-        {
-            currentActiveHero.GetHeroAnimatorManager().SetLoading(false);
-            currentActiveHero.GetHeroAnimatorManager().PlayAttack(abilityIndex);
-        }
+        
         HealthManager targetHealth = targetActor.GetMyHealth();
 
         if (targetHealth != null)
