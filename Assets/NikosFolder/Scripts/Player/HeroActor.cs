@@ -131,12 +131,28 @@ public class HeroActor : MonoBehaviour
         if (TurnManager.Instance != null)
         {
             TurnManager.Instance.RemoveHeroFromOrder(this);
-        }
+        } 
         if (playerCollider != null)
         {
             playerCollider.enabled = false;
         }
-        Destroy(gameObject,0.15f);
+        if (myHeroAnimatorManager != null)
+        {
+            myHeroAnimatorManager.PlayDeath();
+        }
+        if (movementScript != null)
+        {
+            movementScript.ForceStopMovement();
+            movementScript.enabled = false;
+        }
+        if (myInputHandler != null)
+        {
+            myInputHandler.enabled = false;
+        }
+        if (childRenderer != null)
+        {
+            childRenderer.material = defaultWhiteMaterial;
+        }
     }
 
     #endregion

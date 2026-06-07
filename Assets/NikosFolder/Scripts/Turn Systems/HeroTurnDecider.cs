@@ -33,7 +33,7 @@ public class HeroTurnDecider : MonoBehaviour
         for (int i = 0; i < turnOrderList.Count; i++)
         {
             TurnPortraitUi newPortrait = Instantiate(heroIndicatorPrefab, contentContainer);
-            newPortrait.SetUpPortrait(turnOrderList[i].GetHeroData(), i + 1);
+            newPortrait.SetUpPortrait(turnOrderList[i], i + 1);
         }
     }
 }

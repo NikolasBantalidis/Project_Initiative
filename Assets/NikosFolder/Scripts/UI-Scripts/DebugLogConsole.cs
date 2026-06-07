@@ -38,16 +38,19 @@ public class DebugLogConsole : MonoBehaviour
         {
             if (consolePanel != null)
             {
-                consolePanel.SetActive(!consolePanel.activeSelf);
-                if (consolePanel.activeSelf)
+                if (!consolePanel.activeSelf)
                 {
                     UpdateConsoleView();
                     consolePanel.SetActive(true);
                     needsScrollUpdate = true;
                 }
+                else
+                {
+                    consolePanel.SetActive(false);
+                }
+               
             }
         }
-
         if (hasNewMessage)
         {
             if(consolePanel != null && consolePanel.activeInHierarchy)

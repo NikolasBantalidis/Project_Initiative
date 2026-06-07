@@ -154,6 +154,15 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": true
+                },
+                {
+                    ""name"": ""ExitPanel"",
+                    ""type"": ""Button"",
+                    ""id"": ""22338d21-ecf2-41eb-ad5b-7f2719249238"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": true
                 }
             ],
             ""bindings"": [
@@ -288,6 +297,17 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
                     ""action"": ""LogConsole"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""e657b651-8c24-4b0f-b1c9-0e6f382fda50"",
+                    ""path"": ""<Keyboard>/escape"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""ExitPanel"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         }
@@ -315,6 +335,7 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
         m_Player_RotateDelta = m_Player.FindAction("RotateDelta", throwIfNotFound: true);
         m_Player_Zoom = m_Player.FindAction("Zoom", throwIfNotFound: true);
         m_Player_LogConsole = m_Player.FindAction("LogConsole", throwIfNotFound: true);
+        m_Player_ExitPanel = m_Player.FindAction("ExitPanel", throwIfNotFound: true);
     }
 
     ~@PlayerInput()
@@ -402,6 +423,7 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
     private readonly InputAction m_Player_RotateDelta;
     private readonly InputAction m_Player_Zoom;
     private readonly InputAction m_Player_LogConsole;
+    private readonly InputAction m_Player_ExitPanel;
     /// <summary>
     /// Provides access to input actions defined in input action map "Player".
     /// </summary>
@@ -441,6 +463,10 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "Player/LogConsole".
         /// </summary>
         public InputAction @LogConsole => m_Wrapper.m_Player_LogConsole;
+        /// <summary>
+        /// Provides access to the underlying input action "Player/ExitPanel".
+        /// </summary>
+        public InputAction @ExitPanel => m_Wrapper.m_Player_ExitPanel;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -488,6 +514,9 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
             @LogConsole.started += instance.OnLogConsole;
             @LogConsole.performed += instance.OnLogConsole;
             @LogConsole.canceled += instance.OnLogConsole;
+            @ExitPanel.started += instance.OnExitPanel;
+            @ExitPanel.performed += instance.OnExitPanel;
+            @ExitPanel.canceled += instance.OnExitPanel;
         }
 
         /// <summary>
@@ -520,6 +549,9 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
             @LogConsole.started -= instance.OnLogConsole;
             @LogConsole.performed -= instance.OnLogConsole;
             @LogConsole.canceled -= instance.OnLogConsole;
+            @ExitPanel.started -= instance.OnExitPanel;
+            @ExitPanel.performed -= instance.OnExitPanel;
+            @ExitPanel.canceled -= instance.OnExitPanel;
         }
 
         /// <summary>
@@ -622,5 +654,12 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnLogConsole(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "ExitPanel" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnExitPanel(InputAction.CallbackContext context);
     }
 }

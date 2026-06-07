@@ -16,9 +16,9 @@ public class PlayerInputHandler : MonoBehaviour
 
     public event Action ClickToMoveInstatiated;
     public event Action CameraToggleInstantiated;
+    public event System.Action PauseMenuInstantiated;
 
     private bool toggleRequest;
-
     public Vector2 PanInput() => panAction.action.ReadValue<Vector2>();
     public bool IsRotatePressed() => rotateButtonAction != null && rotateButtonAction.action.IsPressed();
     public float RotationInput() => rotateDeltaAction != null ? rotateDeltaAction.action.ReadValue<Vector2>().x : 0f; 
@@ -78,5 +78,12 @@ public class PlayerInputHandler : MonoBehaviour
     public void OnCameraToggle(InputAction.CallbackContext context)
     {
         if (context.ReadValueAsButton()) CameraToggleInstantiated?.Invoke();
+    }
+    public void OnPauseInput(InputAction.CallbackContext context)
+    {
+        if (context.started)
+        {
+            PauseMenuInstantiated?.Invoke();
+        }
     }
 }

@@ -9,7 +9,7 @@ public class HeroAnimatorManager : MonoBehaviour
     private readonly int attackHash = Animator.StringToHash("Attack");
     private readonly int damageHash = Animator.StringToHash("TakeDamage");
     private readonly int dodgeHash = Animator.StringToHash("Dodge");
-    private readonly int dieHash = Animator.StringToHash("Die");
+    private readonly int dieHash = Animator.StringToHash("Death");
     private readonly int abilityIndexHash = Animator.StringToHash("AbilityIndex");
 
     public void SetRunning(bool isRunning)
