@@ -8,19 +8,19 @@ public class ToolTipManager : MonoBehaviour
     [SerializeField] private TextMeshProUGUI toolTipText;
     [SerializeField] private RectTransform canvasRectTransform;
 
-  [SerializeField] private RectTransform toolTipRect;
-    private Vector2 toolTipOffset = new Vector2(15f,-15f);
+    [SerializeField] private RectTransform toolTipRect;
+    private Vector2 toolTipOffset = new Vector2(25f,25f);
+
 
     private void Awake()
     {
-        if(Instance = null)
+        Instance = this;
+        DontDestroyOnLoad(transform.root.gameObject);
+
+        if (toolTipBox != null)
         {
-            Instance = this;
-            DontDestroyOnLoad(transform.root.gameObject);
-        }
-        else
-        {
-            Destroy(gameObject);
+            toolTipRect.pivot = new Vector2(0f, 0f);
+            HideToolTip();
         }
     }
 
@@ -41,21 +41,20 @@ public class ToolTipManager : MonoBehaviour
     //updates the tool tips Position so it doesnt "overflow" outside of bounds
     public void UpdateToolTipPosition(Vector2 screenPosition)
     {
-        if(toolTipBox.activeSelf) return;
-        
+        if(!toolTipBox.activeSelf) return;  
         RectTransformUtility.ScreenPointToLocalPointInRectangle(canvasRectTransform,screenPosition,null,out Vector2 localPoint);
         localPoint = localPoint + toolTipOffset;
 
         float rightEdge = localPoint.x + toolTipRect.rect.width;
-        float bottomEdge = localPoint.y - toolTipRect.rect.height;
+        float topEdge = localPoint.y + toolTipRect.rect.height;
 
         if(rightEdge > canvasRectTransform.rect.xMax)
         {
             localPoint.x = canvasRectTransform.rect.xMax - toolTipRect.rect.width;
-        }
-        if (bottomEdge < canvasRectTransform.rect.yMin)
+        } 
+        if (topEdge > canvasRectTransform.rect.yMax)
         {
-            localPoint.y = canvasRectTransform.rect.yMin + toolTipRect.rect.height;
+            localPoint.y = canvasRectTransform.rect.yMax - toolTipRect.rect.height;
         }
 
         toolTipRect.anchoredPosition = localPoint;

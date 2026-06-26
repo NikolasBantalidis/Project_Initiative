@@ -137,7 +137,7 @@ public class CombatHandler : MonoBehaviour
             currentActiveHero.GetHeroAnimatorManager().SetLoading(false);
             currentActiveHero.GetHeroAnimatorManager().PlayAttack(abilityIndex);
         }
-        if (targetActor == currentActiveHero) return;
+        if (targetActor == currentActiveHero && !(currentSelectedAbility is HealingAbilityData)) return;
         bool isAlly = (currentActiveHero.GetOwnerID() == targetActor.GetOwnerID());
         TargetAligment allowedTargets = currentSelectedAbility.GetAllowedTargets();
         if(allowedTargets == TargetAligment.Enemy && isAlly)

@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 6907333963374339508}
   - component: {fileID: 6418189978274516042}
   - component: {fileID: 4422915857729003028}
+  - component: {fileID: 7505506346831899398}
   m_Layer: 5
   m_Name: Ability One
   m_TagString: Untagged
@@ -121,6 +122,19 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &7505506346831899398
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 771067216152988146}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a1ce4df6a2afb044b9d7eef4d57a1fda, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ToolTipTrigger
+  tooltipContent: 
 --- !u!1 &840663040078070270
 GameObject:
   m_ObjectHideFlags: 0
@@ -983,6 +997,7 @@ GameObject:
   - component: {fileID: 6510112500486505868}
   - component: {fileID: 3431632125968288454}
   - component: {fileID: 3668262816588972588}
+  - component: {fileID: 9195714126723070808}
   m_Layer: 5
   m_Name: Ability Two
   m_TagString: Untagged
@@ -1092,6 +1107,19 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &9195714126723070808
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4488279955072253939}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a1ce4df6a2afb044b9d7eef4d57a1fda, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ToolTipTrigger
+  tooltipContent: 
 --- !u!1 &4951578619086734697
 GameObject:
   m_ObjectHideFlags: 0
@@ -1486,8 +1514,10 @@ MonoBehaviour:
   uiSlots:
   - abilityButton: {fileID: 2784244042045601385}
     abilityIcon: {fileID: 3188713131420226139}
+    abilityTooltip: {fileID: 0}
   - abilityButton: {fileID: 5130826139750185319}
     abilityIcon: {fileID: 916663712163892826}
+    abilityTooltip: {fileID: 0}
 --- !u!1 &6373726985124092912
 GameObject:
   m_ObjectHideFlags: 0
@@ -1820,8 +1850,10 @@ MonoBehaviour:
   uiSlots:
   - abilityButton: {fileID: 4422915857729003028}
     abilityIcon: {fileID: 2991089705454637473}
+    abilityTooltip: {fileID: 7505506346831899398}
   - abilityButton: {fileID: 3668262816588972588}
     abilityIcon: {fileID: 5587636399752937692}
+    abilityTooltip: {fileID: 9195714126723070808}
 --- !u!1 &7062427678165923876
 GameObject:
   m_ObjectHideFlags: 0
