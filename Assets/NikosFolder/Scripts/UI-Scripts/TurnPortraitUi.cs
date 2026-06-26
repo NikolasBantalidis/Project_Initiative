@@ -4,6 +4,7 @@ using UnityEngine;
 public class TurnPortraitUi:MonoBehaviour
 {
     [SerializeField] private TextMeshProUGUI thisText;
+    [SerializeField] private GameObject activeHighlightBox;
     private HeroActor trackedActor;
     private int myTurnNumber;
 
@@ -18,10 +19,19 @@ public class TurnPortraitUi:MonoBehaviour
         {
             trackedActor.GetMyHealth().OnHealthChange += UpdateUI;
         }
-
+        TurnManager.OnTurnChanged += HandleTurnChange;
         FroceUiDraw();
+        if (activeHighlightBox != null) activeHighlightBox.SetActive(false);
     }
 
+    private void HandleTurnChange(HeroActor currentActiveHero)
+    {
+        if (activeHighlightBox != null)
+        {
+            bool isMyTurn = (currentActiveHero == trackedActor);
+            activeHighlightBox.SetActive(isMyTurn);
+        }
+    }
     private void UpdateUI(float currentHP, float maxHP)
     {
         if (trackedActor == null) return;
@@ -41,6 +51,7 @@ public class TurnPortraitUi:MonoBehaviour
         {
             trackedActor.GetMyHealth().OnHealthChange -= UpdateUI;
         }
+        TurnManager.OnTurnChanged -= HandleTurnChange;
     }
 
     private void FroceUiDraw()

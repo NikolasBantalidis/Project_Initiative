@@ -11,12 +11,12 @@ public class AbilityUiPresenter : MonoBehaviour
     {
         public Button abilityButton;
         public Image abilityIcon;
+        public ToolTipTrigger abilityTooltip;
     }
 
     #region Private Variables
 
     [SerializeField] private AbilityUISlot[] uiSlots;
-    //Here i will add private variable of hero combat instead of the dummy version i do now
     private List<AbilityData> currentAbilities = new List<AbilityData>();
 
     #endregion
@@ -50,12 +50,23 @@ public class AbilityUiPresenter : MonoBehaviour
                 uiSlots[i].abilityButton.interactable = true;
                 uiSlots[i].abilityIcon.sprite = currentAbilities[i].GetAbilityIcon();
                 uiSlots[i].abilityIcon.enabled = true;
+                if(uiSlots[i].abilityTooltip != null)
+                {
+                    string nameText = currentAbilities[i].GetAbilityName(); 
+                    string descriptionText = currentAbilities[i].GetAbilityDescription();
+                    uiSlots[i].abilityTooltip.SetupAbilityTooltip(nameText, descriptionText);
+                    uiSlots[i].abilityTooltip.enabled = true;
+                }
             }
             else
             {
                 uiSlots[i].abilityButton.interactable = false;
                 uiSlots[i].abilityIcon.sprite = null;
                 uiSlots[i].abilityIcon.enabled = false;
+                if (uiSlots[i].abilityTooltip != null)
+                {
+                    uiSlots[i].abilityTooltip.enabled = false;
+                }
             }
          }
     }

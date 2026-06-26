@@ -19,7 +19,7 @@ public class MovementBarPresenter : MonoBehaviour
         if (currentHeroMovement != null)
         {
             currentHeroMovement.OnMovementChange += UpdateSlider;
-            movementSliderImage.fillAmount = 0f;
+            movementSliderImage.fillAmount = 1f;
         }
     }
 
@@ -32,7 +32,9 @@ public class MovementBarPresenter : MonoBehaviour
         }
         else
         {
-            movementSliderImage.fillAmount = amountWalked / maximumDistance;
+            float ratioWalked = amountWalked / maximumDistance;
+            float ratioRemaining = 1f - ratioWalked;
+            movementSliderImage.fillAmount = Mathf.Clamp01(ratioRemaining);
         }
     }
 
