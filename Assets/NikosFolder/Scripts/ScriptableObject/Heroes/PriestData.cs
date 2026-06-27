@@ -14,7 +14,6 @@ public class PriestData : HeroData
 
     #endregion
 
-
     #region Public Getters
 
     public int GetMaxDevotionCounters() => maxDevotionCounters;

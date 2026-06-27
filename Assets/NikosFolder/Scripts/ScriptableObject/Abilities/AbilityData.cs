@@ -1,10 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-
-
-
-public class AbilityData : ScriptableObject
+public abstract class AbilityData : ScriptableObject
 {
     #region Private Variables
     [SerializeField] private string abilityName;
@@ -23,4 +20,6 @@ public class AbilityData : ScriptableObject
     public Sprite GetAbilityIcon() => abilityIcon;
     public int GetActionPointCost() => actionPointCost;
     #endregion
+
+    public abstract void ExecuteAbilityEffect(HeroActor caster, HeroActor target);
 }

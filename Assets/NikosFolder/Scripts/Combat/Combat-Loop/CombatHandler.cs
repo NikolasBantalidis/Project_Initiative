@@ -15,7 +15,7 @@ public class CombatHandler : MonoBehaviour
     private HeroActor currentActiveHero;
     private List<AbilityData> activeAbilities = new List<AbilityData>();
     private AbilityData currentSelectedAbility;
-    private int consecutiveMisses = 0;
+   // private int consecutiveMisses = 0;
 
 
     #endregion
@@ -124,11 +124,13 @@ public class CombatHandler : MonoBehaviour
     private void ExecuteAbility(HeroActor targetActor)
     {
         int cost = currentSelectedAbility.GetActionPointCost();
+
         if (!currentActiveHero.HasEnoughAP(cost))
-        {       
+        {
             ClearAbility();
             return;
         }
+
         currentActiveHero.SpendActionPoints(cost);
         int abilityIndex = activeAbilities.IndexOf(currentSelectedAbility);
 
@@ -137,93 +139,31 @@ public class CombatHandler : MonoBehaviour
             currentActiveHero.GetHeroAnimatorManager().SetLoading(false);
             currentActiveHero.GetHeroAnimatorManager().PlayAttack(abilityIndex);
         }
-        if (targetActor == currentActiveHero && !(currentSelectedAbility is HealingAbilityData)) return;
+
         bool isAlly = (currentActiveHero.GetOwnerID() == targetActor.GetOwnerID());
         TargetAligment allowedTargets = currentSelectedAbility.GetAllowedTargets();
-        if(allowedTargets == TargetAligment.Enemy && isAlly)
+
+        if (allowedTargets == TargetAligment.Enemy && isAlly)
         {
             return;
         }
-        if(allowedTargets == TargetAligment.Ally && !isAlly)
+
+        if (allowedTargets == TargetAligment.Ally && !isAlly)
         {
             return;
         }
+
+        if (targetActor == currentActiveHero && allowedTargets == TargetAligment.Enemy)
+        {
+            return;
+        }
+
         float distanceToTarget = Vector3.Distance(currentActiveHero.transform.position, targetActor.transform.position);
+
         if (distanceToTarget > currentSelectedAbility.GetAbilityRange()) return;
-        
-        HealthManager targetHealth = targetActor.GetMyHealth();
 
-        if (targetHealth != null)
-        {
-            if (currentSelectedAbility is DamageAbilityData damageAbility)
-            {
-                int targetAC = targetActor.GetHeroData().GetArmourClass();
-                int d20Roll = Random.Range(1, 21);
-                int attackerBonus = currentActiveHero.GetHeroData().GetAttackBonus();
-                int pityBonus = currentActiveHero.GetConsecutiveMisses() * 3;
-                int totalHitScore = d20Roll + attackerBonus + pityBonus;
-                float baseDamage = damageAbility.GetDamageAmount();
+        currentSelectedAbility.ExecuteAbilityEffect(currentActiveHero, targetActor);
 
-                float targetResistance = 0f;
-                if (damageAbility.GetDamageType() == AbilityDamageType.Physical)
-                {
-                    targetResistance = targetActor.GetHeroData().GetPhysicalResistance();
-                }
-                else if (damageAbility.GetDamageType() == AbilityDamageType.Magical)
-                {
-                    targetResistance = targetActor.GetHeroData().GetMagicalResistance();
-                }
-
-                if (d20Roll == 20)
-                {
-                    currentActiveHero.ResetMisses();
-                    float critDamage = baseDamage * 2;
-                    string damageString = $"was hit for <color=#FFA500>{critDamage} damage</color> by";
-                    CombatChatManagerScript.Instance.AddCombatLog(currentActiveHero.GetOwnerID(), currentActiveHero.GetHeroData().GetHeroName(),targetActor.GetOwnerID(), targetActor.GetHeroData().GetHeroName(), damageString);
-                    targetHealth.TakeDamage(critDamage, damageAbility.GetDamageType());
-                    int generatedAP = damageAbility.GetAPGeneratedOnHit();
-                    if (generatedAP > 0)
-                    {
-                        currentActiveHero.GainActionPoints(generatedAP);
-                    }
-                }
-                else if (totalHitScore >= targetAC)
-                {
-                    currentActiveHero.ResetMisses();
-                    string damageString = $"was hit for <color=#FFA500>{baseDamage} damage</color> by";
-                    CombatChatManagerScript.Instance.AddCombatLog(currentActiveHero.GetOwnerID(), currentActiveHero.GetHeroData().GetHeroName(), targetActor.GetOwnerID(), targetActor.GetHeroData().GetHeroName(), damageString);
-
-                    if (targetActor.GetHeroAnimatorManager() != null) targetActor.GetHeroAnimatorManager().PlayTakeDamage();
-                    targetHealth.TakeDamage(baseDamage, damageAbility.GetDamageType());
-
-                    if (targetActor.GetHeroAnimatorManager() != null) targetActor.GetHeroAnimatorManager().PlayTakeDamage();
-                    int generatedAP = damageAbility.GetAPGeneratedOnHit();
-                    if (generatedAP > 0)
-                    {
-                        currentActiveHero.GainActionPoints(generatedAP);        
-                    }
-                }
-                else
-                {
-                    currentActiveHero.AddMiss();
-                    CombatChatManagerScript.Instance.AddCombatLog(currentActiveHero.GetOwnerID(), currentActiveHero.GetHeroData().GetHeroName(), targetActor.GetOwnerID(), targetActor.GetHeroData().GetHeroName(), "completly missed");
-                    if (targetActor.GetHeroAnimatorManager() != null) targetActor.GetHeroAnimatorManager().PlayDodge();
-                }
-            }
-            else if (currentSelectedAbility is HealingAbilityData healAbility)
-            {
-                int healRoll = Random.Range(healAbility.GetMinHeal(), healAbility.GetMaxHeal() + 1);
-                float finalHeal = healRoll;
-                if (currentActiveHero.GetHeroData() is PriestData priest)
-                {
-                    finalHeal *= priest.GetHealingPowerMultiplier();
-                }
-                        targetHealth.HealPlayerAmount(finalHeal);
-
-                string healString = $"was automatically healed for <color=#00FF00>{finalHeal} HP</color> by";
-                CombatChatManagerScript.Instance.AddCombatLog(currentActiveHero.GetOwnerID(),currentActiveHero.GetHeroData().GetHeroName(),targetActor.GetOwnerID(),targetActor.GetHeroData().GetHeroName(), healString);
-            }
-            }
         Invoke(nameof(ClearAbility), 0.1f);
     }
 
