@@ -18,7 +18,6 @@ public class HealingAbilityData : AbilityData
             int healRoll = Random.Range(minHeal, maxHeal + 1);
             float finalHeal = healRoll;
 
-            // Check if the caster is a Priest to apply their specific bonus!
             if (caster.GetHeroData() is PriestData priest)
             {
                 finalHeal = finalHeal * priest.GetHealingPowerMultiplier();
