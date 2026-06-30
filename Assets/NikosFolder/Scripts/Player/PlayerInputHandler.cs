@@ -57,39 +57,39 @@ public class PlayerInputHandler : MonoBehaviour
     #region Subscribe & Unsubscribe Callbacks
     private void SubscribeCallbacks()
     {
-       // moveAction.action.performed += OnMove;
+        moveAction.action.performed += OnMove;
         toggleAction.action.performed += OnCameraToggle;
         
     }
 
     private void UnsubscribeCallbacks()
     {
-       // moveAction.action.performed -= OnMove;
+        moveAction.action.performed -= OnMove;
         toggleAction.action.performed -= OnCameraToggle;
     }
     #endregion
 
-    private void Update()
-    {
-        if (moveAction != null && moveAction.action.WasPerformedThisFrame())
-        {
-            bool isPointerOverUI = false;
-
-            if (EventSystem.current != null)
-            {
-                isPointerOverUI = EventSystem.current.IsPointerOverGameObject();
-            }
-            if (!isPointerOverUI)
-            {
-                ClickToMoveInstatiated?.Invoke();
-            }
-        }
-    }
-
-    //private void OnMove(InputAction.CallbackContext context)
+    //private void Update()
     //{
-    //    if (context.ReadValueAsButton()) ClickToMoveInstatiated?.Invoke();
+    //    if (moveAction != null && moveAction.action.WasPerformedThisFrame())
+    //    {
+    //        bool isPointerOverUI = false;
+
+    //        if (EventSystem.current != null)
+    //        {
+    //            isPointerOverUI = EventSystem.current.IsPointerOverGameObject();
+    //        }
+    //        if (!isPointerOverUI)
+    //        {
+    //            ClickToMoveInstatiated?.Invoke();
+    //        }
+    //    }
     //}
+
+    private void OnMove(InputAction.CallbackContext context)
+    {
+        if (context.ReadValueAsButton()) ClickToMoveInstatiated?.Invoke();
+    }
 
     public void OnCameraToggle(InputAction.CallbackContext context)
     {
