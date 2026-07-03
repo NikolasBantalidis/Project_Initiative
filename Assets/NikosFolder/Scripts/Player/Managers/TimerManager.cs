@@ -61,8 +61,8 @@ public class TimerManager:MonoBehaviour
         while(currentTimer > 0)   
         { 
             //Debug.Log($"Time Remaining For Turn : {currentTimer}");
-            yield return new WaitForSeconds(1f);
-            currentTimer -= 1f;
+            yield return new WaitForSeconds(1);
+            currentTimer -= 1;
             OnTimerTicked?.Invoke(currentTimer);
         }
         Debug.Log($"Time is up for the turn to advance");

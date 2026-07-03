@@ -22,6 +22,10 @@ public class DraftManager : MonoBehaviour
     //Takes the instance from PartySaver to call the addHeroToPlayer method and check if the register heroes are 3 then call the advance method also calls the update text
     public void SelectHero(HeroData chosenHero)
     {
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.PlayUIClick();
+        }
         PartySaver.Instance.AddHeroToPlayer(currentPlayerSelect, chosenHero);
         UpdateText();
         int currentCount = PartySaver.Instance.GetPlayerHeroCount(currentPlayerSelect);

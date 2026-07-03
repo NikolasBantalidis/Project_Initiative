@@ -18,9 +18,6 @@ MonoBehaviour:
   abilityRange: 5
   allowedTargets: 0
   actionPointCost: 3
-  damageAmount: 110
-  damageType: 0
-  targetType: 0
-  aoeRadius: 0
-  maxTargets: 0
+  baseDamage: 60
+  damageType: 1
   apGeneratedOnHit: 0

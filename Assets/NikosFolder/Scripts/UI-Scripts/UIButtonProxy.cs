@@ -4,6 +4,10 @@ public class UIButtonProxy : MonoBehaviour
 {
     public void RequestMainMenu()
     {
+        if(AudioManager.Instance != null)
+        {
+            AudioManager.Instance.PlayUIClick();
+        }
         if (PartySaver.Instance != null)
         {
             PartySaver.Instance.ResetHeroesList();
@@ -17,6 +21,10 @@ public class UIButtonProxy : MonoBehaviour
 
     public void RequestCharacterSelect()
     {
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.PlayUIClick();
+        }
         if (PartySaver.Instance != null)
         {
             PartySaver.Instance.ResetHeroesList();
@@ -29,6 +37,10 @@ public class UIButtonProxy : MonoBehaviour
     }
     public void RequestQuit()
     {
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.PlayUIClick();
+        }
         if (SceneTransitionManager.instance != null)
         {
             SceneTransitionManager.instance.QuitGame();

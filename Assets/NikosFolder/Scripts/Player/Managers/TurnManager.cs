@@ -36,7 +36,7 @@ public class TurnManager : MonoBehaviour
             if (movementScript != null) movementBarPresenter.SetActiveHero(movementScript);
             startingHero.BeginTurn();
             OnTurnChanged?.Invoke(startingHero);
-            TimerManager.Instance.StartTimer(30f);
+            TimerManager.Instance.StartTimer(OptionsManager.GetHeroTurnTime());
             mainCameraManager.StartTurn(startingHero);
             
         }
@@ -71,7 +71,7 @@ public class TurnManager : MonoBehaviour
         nextHero.BeginTurn();
         OnTurnChanged?.Invoke(nextHero);
 
-        TimerManager.Instance.StartTimer(30f);
+        TimerManager.Instance.StartTimer(OptionsManager.GetHeroTurnTime());
 
         mainCameraManager.StartTurn(nextHero);
 
