@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Priest Data
   m_EditorClassIdentifier: Assembly-CSharp::PriestData
   heroName: Priest
-  heroHealth: 100
+  heroHealth: 10
   physicalResistance: 5
   magicalResistance: 5
   iniative: 1

@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 834025965660512996}
   - component: {fileID: 7508296885283031775}
   - component: {fileID: 4969532066911559664}
+  - component: {fileID: 5705854308476370765}
   m_Layer: 8
   m_Name: Player
   m_TagString: Untagged
@@ -170,6 +171,21 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HeroAnimatorManager
   animator: {fileID: 210883409997613433}
+--- !u!114 &5705854308476370765
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 53620788477277997}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 195693cd811e9424f826ee2cca0ae4a2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PathVisualizer
+  pathNodePrefab: {fileID: 4561000258275532355, guid: 933f052acc81d5f4d973ccb8f6d199bd, type: 3}
+  spacing: 0.5
+  agent: {fileID: 2448165657223410263}
 --- !u!1 &210883409990335143
 GameObject:
   m_ObjectHideFlags: 0
@@ -2289,6 +2305,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 32
   rayDistance: 200
+  pathVisualizer: {fileID: 5705854308476370765}
   maximumMovement: 0
   destinationYOffset: 0
 --- !u!195 &2448165657223410263

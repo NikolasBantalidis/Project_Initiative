@@ -15,6 +15,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private LayerMask tileMask;
     [SerializeField] private LayerMask uiMask;
     [SerializeField] private float rayDistance = 200f;
+    [SerializeField] private PathVisualizer pathVisualizer;
 
     private float currentMovement;
    [SerializeField] private float maximumMovement;
@@ -83,64 +84,55 @@ public class PlayerMovement : MonoBehaviour
         bool didHit = Physics.Raycast(ray, out hit, rayDistance, tileMask);
         if (!didHit) return;
         Vector3 destination = hit.point + Vector3.up * destinationYOffset;
-        CalculatePathLength(destination);
-        MoveAsFarAsPossible();
+        MoveAsFarAsPossible(destination);
     }
 
-
+    
     //Straigh line "strings" calculations (Euclidean Distance) that from one start position to another end position
     //It calculates distance in case of objects that are placed inside the area.
-    private float CalculatePathLength(Vector3 targetPosition)
-    {
-        if (agent.CalculatePath(targetPosition, navMeshPath))
-        {
-            float totalDistance = 0f;
-
-            for(int i =0; i<navMeshPath.corners.Length - 1; i++)
-            {
-                totalDistance += Vector3.Distance(navMeshPath.corners[i], navMeshPath.corners[i+1]);  //I think of it like a brick is placed in the middle of a string line and it measures (the brick) the extra pivot points he has to take to reach the end destination
-            }
-          return totalDistance;
-        }
-
-        return Mathf.Infinity;
-    }
-
     //Walks along the calculated path and forces the hero to stop exactly when their movement speed hits zero.
-    private void MoveAsFarAsPossible()
+    private void MoveAsFarAsPossible(Vector3 clickDestination)
     {
-        float remainingMovement = currentMovement;
-        Vector3 finalDestination = transform.position;
-        Debug.Log($"I start with {remainingMovement}");
-
-
-        for(int i = 0; i < navMeshPath.corners.Length - 1; i++)
+        if (!agent.CalculatePath(clickDestination, navMeshPath)) return;
+        float pathDistance = 0f;
+        for (int i = 0; i < navMeshPath.corners.Length - 1; i++)
         {
-            Vector3 currentCorner = navMeshPath.corners[i];
-            Vector3 nextCorner = navMeshPath.corners[i+1];  
+            pathDistance += Vector3.Distance(navMeshPath.corners[i], navMeshPath.corners[i + 1]);
+        }
 
-            float distanceNextToCorner = Vector3.Distance(currentCorner, nextCorner);
+        Vector3 finalDestination = clickDestination;
+        float actualMovementCost = pathDistance;
+        if (pathDistance > currentMovement)
+        {
+            float distanceChecked = 0f;
+            for (int i = 0; i < navMeshPath.corners.Length - 1; i++)
+            {
+                Vector3 start = navMeshPath.corners[i];
+                Vector3 end = navMeshPath.corners[i + 1];
+                float segmentDist = Vector3.Distance(start, end);
 
-            if(remainingMovement >= distanceNextToCorner)
-            {
-                remainingMovement -= distanceNextToCorner;
-                finalDestination = nextCorner;
-            }
-            else
-            {
-                Vector3 direction = (nextCorner-currentCorner).normalized;
-                finalDestination = currentCorner + (direction*remainingMovement);
-                remainingMovement = 0;
-                break;
+                if (distanceChecked + segmentDist >= currentMovement)
+                {
+                    float leftover = currentMovement - distanceChecked;
+                    Vector3 direction = (end - start).normalized;
+                    finalDestination = start + (direction * leftover);
+                    actualMovementCost = currentMovement;
+                    break;
+                }
+                distanceChecked += segmentDist;
             }
         }
-        float movementUsed = currentMovement - remainingMovement;
-        if (movementUsed <= 0.05f) return;
-            currentMovement -= movementUsed;
-        Debug.Log($"My movent speed is : {currentMovement}");
+        currentMovement -= actualMovementCost;
         agent.SetDestination(finalDestination);
         amICurrentlyMoving = true;
-        myHeroActor.GetHeroAnimatorManager().SetRunning(true);
+
+        if (myHeroActor != null && myHeroActor.GetHeroAnimatorManager() != null)
+        {
+            myHeroActor.GetHeroAnimatorManager().SetRunning(true);
+        }
+
+        if (pathVisualizer != null) pathVisualizer.StartDrawingPath();
+
         StartCoroutine(WaitForArrival());
     }
 
@@ -193,7 +185,7 @@ public class PlayerMovement : MonoBehaviour
         float trueDistanceUsed = maximumMovement - currentMovement;
         totalDistanceWalkedThisTurn = trueDistanceUsed;
         OnMovementChange?.Invoke(totalDistanceWalkedThisTurn,maximumMovement);
-        
+        if (pathVisualizer != null) pathVisualizer.StopDrawingPath();
     }
    // Instantly stops the character from moving and cancels any active pathfinding.
     public void ForceStopMovement()
@@ -201,7 +193,8 @@ public class PlayerMovement : MonoBehaviour
       
         StopAllCoroutines();
         amICurrentlyMoving = false;
-        if(myHeroActor != null && myHeroActor.GetHeroAnimatorManager() != null)
+        if (pathVisualizer != null) pathVisualizer.StopDrawingPath();
+        if (myHeroActor != null && myHeroActor.GetHeroAnimatorManager() != null)
         {
             myHeroActor.GetHeroAnimatorManager().SetRunning(false);
         }

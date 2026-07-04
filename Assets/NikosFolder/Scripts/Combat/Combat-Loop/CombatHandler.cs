@@ -15,7 +15,8 @@ public class CombatHandler : MonoBehaviour
     private HeroActor currentActiveHero;
     private List<AbilityData> activeAbilities = new List<AbilityData>();
     private AbilityData currentSelectedAbility;
-   // private int consecutiveMisses = 0;
+    // private int consecutiveMisses = 0;
+    private bool hasAttackedThisTurn = false;
 
 
     #endregion
@@ -42,8 +43,14 @@ public class CombatHandler : MonoBehaviour
 
     #region Methods
 
+    // This method is called when an ability is selected from the UI. It checks if the hero has already attacked this turn and toggles the selection of the ability.
     public void SelectAbility(int index)
     {
+        if (hasAttackedThisTurn)
+        {
+            Debug.Log("Hero already attacked!");
+            return;
+        }
         if (index >= 0 && index < activeAbilities.Count)
         {
             AbilityData clickedAbility = activeAbilities[index];
@@ -55,6 +62,7 @@ public class CombatHandler : MonoBehaviour
                 {
                     currentActiveHero.GetHeroAnimatorManager().SetLoading(false);
                 }
+                if (RangeVisualizer.Instance != null) RangeVisualizer.Instance.HideRange();
             }
             else
             {
@@ -62,6 +70,10 @@ public class CombatHandler : MonoBehaviour
                 if (currentActiveHero != null && currentActiveHero.GetHeroAnimatorManager() != null)
                 {
                     currentActiveHero.GetHeroAnimatorManager().SetLoading(true, index);
+                }
+                if (RangeVisualizer.Instance != null && currentActiveHero != null)
+                {
+                   RangeVisualizer.Instance.ShowRange( currentActiveHero.transform.position,currentSelectedAbility.GetAbilityRange(),currentSelectedAbility.GetCustomRangeSprite());
                 }
             }
         }
@@ -71,6 +83,7 @@ public class CombatHandler : MonoBehaviour
         return currentSelectedAbility != null;
     }
 
+    // This method clears the currently selected ability and resets the loading state of the hero's animator.
     private void ClearAbility()
     {
         currentSelectedAbility = null;
@@ -79,8 +92,14 @@ public class CombatHandler : MonoBehaviour
         {
             currentActiveHero.GetHeroAnimatorManager().SetLoading(false);
         }
+        if (RangeVisualizer.Instance != null)
+        {
+            RangeVisualizer.Instance.HideRange();
+        }
     }
 
+
+    // This method handles the combat click event, checking if an ability is selected and if the click hits a valid target.
     private void OnCombatClick()
     {
         if (currentSelectedAbility == null)  return; 
@@ -104,23 +123,25 @@ public class CombatHandler : MonoBehaviour
         }
     }
 
+    // This method updates the current active hero and their abilities when the turn changes.
     private void UpdateCurrentFighter(HeroActor activeHero)
     {
         if (currentInputHandler != null)
         {
             currentInputHandler.ClickToMoveInstatiated -= OnCombatClick;
         }
-        currentActiveHero = activeHero;
-        activeAbilities = currentActiveHero.GetHeroData().GetHeroAbilities();
-        currentSelectedAbility = null;
-        currentInputHandler = currentActiveHero.GetPlayerInputHandler();
+            currentActiveHero = activeHero;
+            activeAbilities = currentActiveHero.GetHeroData().GetHeroAbilities();
+            currentSelectedAbility = null;
+            currentInputHandler = currentActiveHero.GetPlayerInputHandler();
         if (currentInputHandler != null)
         {
             currentInputHandler.ClickToMoveInstatiated += OnCombatClick;
         }
-
+        hasAttackedThisTurn = false;
     }
 
+    // This method executes the currently selected ability on the specified target actor.
     private void ExecuteAbility(HeroActor targetActor)
     {
         int cost = currentSelectedAbility.GetActionPointCost();
@@ -131,40 +152,34 @@ public class CombatHandler : MonoBehaviour
             return;
         }
 
-        currentActiveHero.SpendActionPoints(cost);
-        int abilityIndex = activeAbilities.IndexOf(currentSelectedAbility);
+        AbilityData abilityToExecute = currentSelectedAbility;
+        ClearAbility();
 
+        bool isAlly = (currentActiveHero.GetOwnerID() == targetActor.GetOwnerID());
+        TargetAligment allowedTargets = abilityToExecute.GetAllowedTargets();
+
+        if (allowedTargets == TargetAligment.Enemy && isAlly) return;
+        if (allowedTargets == TargetAligment.Ally && !isAlly) return;
+        if (targetActor == currentActiveHero && allowedTargets == TargetAligment.Enemy) return;
+
+        float distanceToTarget = Vector3.Distance(currentActiveHero.transform.position, targetActor.transform.position);
+        if (distanceToTarget > abilityToExecute.GetAbilityRange())
+        {
+            Debug.Log("Target is out of range!");
+            return;
+        }
+
+        currentActiveHero.SpendActionPoints(cost);
+        hasAttackedThisTurn = true;
+
+        int abilityIndex = activeAbilities.IndexOf(abilityToExecute);
         if (currentActiveHero.GetHeroAnimatorManager() != null)
         {
             currentActiveHero.GetHeroAnimatorManager().SetLoading(false);
             currentActiveHero.GetHeroAnimatorManager().PlayAttack(abilityIndex);
         }
 
-        bool isAlly = (currentActiveHero.GetOwnerID() == targetActor.GetOwnerID());
-        TargetAligment allowedTargets = currentSelectedAbility.GetAllowedTargets();
-
-        if (allowedTargets == TargetAligment.Enemy && isAlly)
-        {
-            return;
-        }
-
-        if (allowedTargets == TargetAligment.Ally && !isAlly)
-        {
-            return;
-        }
-
-        if (targetActor == currentActiveHero && allowedTargets == TargetAligment.Enemy)
-        {
-            return;
-        }
-
-        float distanceToTarget = Vector3.Distance(currentActiveHero.transform.position, targetActor.transform.position);
-
-        if (distanceToTarget > currentSelectedAbility.GetAbilityRange()) return;
-
-        currentSelectedAbility.ExecuteAbilityEffect(currentActiveHero, targetActor);
-
-        Invoke(nameof(ClearAbility), 0.1f);
+        abilityToExecute.ExecuteAbilityEffect(currentActiveHero, targetActor);
     }
 
     #endregion

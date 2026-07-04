@@ -10,6 +10,8 @@ public abstract class AbilityData : ScriptableObject
     [SerializeField] private float abilityRange;
     [SerializeField] private TargetAligment allowedTargets;
     [SerializeField] private int actionPointCost;
+    [SerializeField] private bool isRangedAbility;
+    [SerializeField] private Sprite customRangeSprite;
     #endregion
 
     #region Public Getters
@@ -19,6 +21,8 @@ public abstract class AbilityData : ScriptableObject
     public TargetAligment GetAllowedTargets() => allowedTargets;
     public Sprite GetAbilityIcon() => abilityIcon;
     public int GetActionPointCost() => actionPointCost;
+    public bool GetIsRangedAbility() => isRangedAbility;
+    public Sprite GetCustomRangeSprite() => customRangeSprite;
     #endregion
 
     public abstract void ExecuteAbilityEffect(HeroActor caster, HeroActor target);

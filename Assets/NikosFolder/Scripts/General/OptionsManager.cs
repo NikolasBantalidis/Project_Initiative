@@ -28,7 +28,7 @@ public class OptionsManager : MonoBehaviour
         musicSlider.value = PlayerPrefs.GetFloat("MusicVolume", 0.75f);
         sfxSlider.value = PlayerPrefs.GetFloat("SFXVolume", 0.75f);
 
-        turnTimeSlider.value = PlayerPrefs.GetInt("HeroTurnTime", 30);
+        turnTimeSlider.value = PlayerPrefs.GetFloat("HeroTurnTime", 30);
 
         SetMusicVolume(musicSlider.value);
         SetSFXVolume(sfxSlider.value);
@@ -61,11 +61,12 @@ public class OptionsManager : MonoBehaviour
 
     private void SetTurnTime(float time)
     {
+        int cleanTime = Mathf.RoundToInt(time);
         if (turnTimeText != null)
         {
-            turnTimeText.text = time.ToString("0") + "s";
+            turnTimeText.text = cleanTime.ToString() + "s";
         }
-        PlayerPrefs.SetFloat("HeroTurnTime", time);
+        PlayerPrefs.SetFloat("HeroTurnTime", cleanTime);
     }
 
     public static float GetHeroTurnTime()

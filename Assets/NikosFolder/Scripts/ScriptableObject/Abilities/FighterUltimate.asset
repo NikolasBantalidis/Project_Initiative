@@ -15,9 +15,12 @@ MonoBehaviour:
   abilityName: Figher Ultimate
   abilityDescription: This is ability Description
   abilityIcon: {fileID: 21300000, guid: 7e029ccd4fa2a9d4c849194f47c7028f, type: 3}
-  abilityRange: 5
+  abilityRange: 2
   allowedTargets: 0
   actionPointCost: 3
+  isRangedAbility: 0
+  customRangePrefab: {fileID: 0}
+  visualScaleMultiplier: 1
   baseDamage: 60
   damageType: 1
   apGeneratedOnHit: 0
