@@ -13,14 +13,13 @@ MonoBehaviour:
   m_Name: FighterAutoAttack
   m_EditorClassIdentifier: Assembly-CSharp::DamageAbilityData
   abilityName: Melee Attack
-  abilityDescription: Normal melee attack that loads
+  abilityDescription: Normal melee attack restores 1 fury point on hit
   abilityIcon: {fileID: 21300000, guid: 0e1ab67eb67874542b1606233616c377, type: 3}
   abilityRange: 2
   allowedTargets: 0
   actionPointCost: 0
   isRangedAbility: 0
-  customRangePrefab: {fileID: 0}
-  visualScaleMultiplier: 1
+  customRangeSprite: {fileID: 0}
   baseDamage: 10
   damageType: 1
   apGeneratedOnHit: 1

@@ -234,6 +234,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 242359f8a7b63c9469e32fcd2585087d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HeroActor
+  heroData: {fileID: 0}
   childRenderer: {fileID: 1221663350246080207}
   defaultWhiteMaterial: {fileID: 2100000, guid: ad41087758192d742b8db1a80a8b7926, type: 2}
   activeGreenMaterial: {fileID: 2100000, guid: 07ef9b57b9fa6ff4aa3970895d5c502d, type: 2}
@@ -244,6 +245,7 @@ MonoBehaviour:
   myHealth: {fileID: 5007031964945333645}
   myMovement: {fileID: 6822620924726664299}
   myHeroAnimatorManager: {fileID: 6842325511702100714}
+  myColorizer: {fileID: 3051443156819630243}
 --- !u!114 &6822620924726664299
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -318,6 +320,7 @@ GameObject:
   m_Component:
   - component: {fileID: 432906120769852544}
   - component: {fileID: 432906120764540344}
+  - component: {fileID: 3051443156819630243}
   m_Layer: 0
   m_Name: Character_Female_Queen
   m_TagString: Untagged
@@ -365,7 +368,7 @@ SkinnedMeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a9a5d9bee1e50b64c805a29f9d393e3e, type: 2}
+  - {fileID: 2100000, guid: 2516edcba6fec964787b5492b55edbd1, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -449,6 +452,20 @@ SkinnedMeshRenderer:
     m_Center: {x: -0.000049591064, y: 85.60413, z: -7.740267}
     m_Extent: {x: 102.12036, y: 98.13279, z: 29.262}
   m_DirtyAABB: 0
+--- !u!114 &3051443156819630243
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 432906120769816736}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f6f20bda953670f42bc9e1b16d8600c5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HeroColorizer
+  heroRenderer: {fileID: 432906120764540344}
+  materialIndexToChange: 0
 --- !u!1 &432906120769816752
 GameObject:
   m_ObjectHideFlags: 0

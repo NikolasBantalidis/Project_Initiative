@@ -273,6 +273,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 242359f8a7b63c9469e32fcd2585087d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HeroActor
+  heroData: {fileID: 0}
   childRenderer: {fileID: 7580910778694741737}
   defaultWhiteMaterial: {fileID: 2100000, guid: ad41087758192d742b8db1a80a8b7926, type: 2}
   activeGreenMaterial: {fileID: 2100000, guid: 07ef9b57b9fa6ff4aa3970895d5c502d, type: 2}
@@ -283,6 +284,7 @@ MonoBehaviour:
   myHealth: {fileID: 8979917455969773609}
   myMovement: {fileID: 4711519279599003757}
   myHeroAnimatorManager: {fileID: 1210582960505757007}
+  myColorizer: {fileID: 3213163478301739701}
 --- !u!114 &4711519279599003757
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1053,6 +1055,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2366209818667141379}
   - component: {fileID: 2366209818662098987}
+  - component: {fileID: 3213163478301739701}
   m_Layer: 0
   m_Name: Character_Hero_Knight_Male
   m_TagString: Untagged
@@ -1184,6 +1187,20 @@ SkinnedMeshRenderer:
     m_Center: {x: 0.0064849854, y: 88.05053, z: -11.7474575}
     m_Extent: {x: 102.71181, y: 99.38987, z: 33.084465}
   m_DirtyAABB: 0
+--- !u!114 &3213163478301739701
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2366209818667373859}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f6f20bda953670f42bc9e1b16d8600c5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HeroColorizer
+  heroRenderer: {fileID: 2366209818662098987}
+  materialIndexToChange: 0
 --- !u!1 &2366209818667373881
 GameObject:
   m_ObjectHideFlags: 0

@@ -196,6 +196,7 @@ GameObject:
   m_Component:
   - component: {fileID: 210883409989904007}
   - component: {fileID: 210883409993512879}
+  - component: {fileID: 8550275912417650403}
   m_Layer: 0
   m_Name: Character_Male_Wizard
   m_TagString: Untagged
@@ -243,7 +244,7 @@ SkinnedMeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 4925a1a1bf1eff44696ea3c820cb5cf7, type: 2}
+  - {fileID: 2100000, guid: 2516edcba6fec964787b5492b55edbd1, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -327,6 +328,20 @@ SkinnedMeshRenderer:
     m_Center: {x: 0.000019073486, y: 96.16846, z: -4.6655455}
     m_Extent: {x: 102.541504, y: 108.760284, z: 31.651173}
   m_DirtyAABB: 0
+--- !u!114 &8550275912417650403
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 210883409990335143}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f6f20bda953670f42bc9e1b16d8600c5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HeroColorizer
+  heroRenderer: {fileID: 210883409993512879}
+  materialIndexToChange: 0
 --- !u!1 &210883409990335161
 GameObject:
   m_ObjectHideFlags: 0
@@ -2272,6 +2287,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 242359f8a7b63c9469e32fcd2585087d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HeroActor
+  heroData: {fileID: 0}
   childRenderer: {fileID: 5136623146791779260}
   defaultWhiteMaterial: {fileID: 2100000, guid: ad41087758192d742b8db1a80a8b7926, type: 2}
   activeGreenMaterial: {fileID: 2100000, guid: 07ef9b57b9fa6ff4aa3970895d5c502d, type: 2}
@@ -2282,6 +2298,7 @@ MonoBehaviour:
   myHealth: {fileID: 7508296885283031775}
   myMovement: {fileID: 8996160903938337996}
   myHeroAnimatorManager: {fileID: 4969532066911559664}
+  myColorizer: {fileID: 8550275912417650403}
 --- !u!114 &8996160903938337996
 MonoBehaviour:
   m_ObjectHideFlags: 0

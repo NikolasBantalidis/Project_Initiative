@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d6eb203d7bba14443a1141401188be7b, type: 3}
   m_Name: Fighter Data
   m_EditorClassIdentifier: Assembly-CSharp::FighterData
-  heroName: Alois
+  heroName: Ragmar
   heroHealth: 140
   physicalResistance: 10
   magicalResistance: 10
@@ -26,4 +26,3 @@ MonoBehaviour:
   - {fileID: 11400000, guid: b5403b2b46f934e4592cabdf2ef9213d, type: 2}
   attackBonus: 5
   maxFury: 10
-  furyGainedOnHit: 1

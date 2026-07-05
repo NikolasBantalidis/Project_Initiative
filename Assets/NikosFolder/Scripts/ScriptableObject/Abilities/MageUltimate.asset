@@ -13,14 +13,14 @@ MonoBehaviour:
   m_Name: MageUltimate
   m_EditorClassIdentifier: Assembly-CSharp::DamageAbilityData
   abilityName: Fire Rupture
-  abilityDescription: Fire Rupture
+  abilityDescription: 'Ultimate range attack that deals massive damage requires 3
+    action points '
   abilityIcon: {fileID: 21300000, guid: 086f37d5144e31749b37fbdf61bdc9c6, type: 3}
-  abilityRange: 10
+  abilityRange: 15
   allowedTargets: 0
   actionPointCost: 3
   isRangedAbility: 1
-  customRangePrefab: {fileID: 0}
-  visualScaleMultiplier: 1
-  baseDamage: 10
+  customRangeSprite: {fileID: 0}
+  baseDamage: 100
   damageType: 0
   apGeneratedOnHit: 0

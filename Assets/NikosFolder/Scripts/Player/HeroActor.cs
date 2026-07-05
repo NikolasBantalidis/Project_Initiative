@@ -7,27 +7,29 @@ public class HeroActor : MonoBehaviour
     public event Action<int, int> OnActionPointsChanged;
 
     #region Private Variables
-    private HeroData heroData;
-    private bool isMyTurn = false;
+    [SerializeField] private HeroData heroData;
     [SerializeField] private MeshRenderer childRenderer;
-
     [SerializeField] private Material defaultWhiteMaterial;
     [SerializeField] private Material activeGreenMaterial;
     [SerializeField] private PlayerMovement movementScript;
     [SerializeField] private NavMeshSwitcher navMeshSwitcher;
     [SerializeField] private Collider playerCollider;
-
     [SerializeField] private PlayerInputHandler myInputHandler;
     [SerializeField] private HealthManager myHealth;
+    [SerializeField] private PlayerMovement myMovement;
+    [SerializeField] private HeroAnimatorManager myHeroAnimatorManager;
+    [SerializeField] private HeroColorizer myColorizer;
+
+    private bool isMyTurn = false;
     private int currentActionPoints;
     private int maxActionPointsForUI;
-    [SerializeField] private PlayerMovement myMovement;
     private int consecutiveMisses = 0;
-    [SerializeField] private HeroAnimatorManager myHeroAnimatorManager;
+    private PlayerIDs ownerID;
+    private Material myTeamMaterial;
     #endregion
 
     #region Public Getters
-    public HeroData GetHeroData() => heroData; 
+    public HeroData GetHeroData() => heroData;
     public PlayerInputHandler GetPlayerInputHandler() => myInputHandler;
     public PlayerIDs GetOwnerID() => heroData.GetOwnerId();
     public HealthManager GetMyHealth() => myHealth;
@@ -36,19 +38,41 @@ public class HeroActor : MonoBehaviour
     public bool HasEnoughAP(int cost) => currentActionPoints >= cost;
     public int GetMaxAP() => maxActionPointsForUI;
     public HeroAnimatorManager GetHeroAnimatorManager() => myHeroAnimatorManager;
-    public int GetConsecutiveMisses()
-    {
-        return consecutiveMisses;
-    }
+    public int GetConsecutiveMisses() => consecutiveMisses;
     #endregion
 
     #region Methods
+
+
+    public void InitializeHero(PlayerIDs playerID)
+    {
+        ownerID = playerID;
+
+        if (myColorizer != null)
+        {
+            myColorizer.ApplyTeamColor(ownerID);
+        }
+        if (childRenderer != null)
+        {
+            myTeamMaterial = childRenderer.material;
+        }
+    }
+
+  
     public void SetHeroData(HeroData myData)
     {
         heroData = myData;
         if (myHealth != null)
         {
             myHealth.InitializeHealth(heroData.GetHeroHealth(), heroData.GetPhysicalResistance(), heroData.GetMagicalResistance());
+        }
+        if (myColorizer != null)
+        {
+            myColorizer.ApplyTeamColor(heroData.GetOwnerId());
+            if (childRenderer != null)
+            {
+                myTeamMaterial = childRenderer.material;
+            }
         }
     }
 
@@ -111,9 +135,22 @@ public class HeroActor : MonoBehaviour
 
 
     #region Action Point Methods
+
+    public void ResetAPForNewTurn()
+    {
+        currentActionPoints = maxActionPointsForUI;
+        OnActionPointsChanged?.Invoke(currentActionPoints, maxActionPointsForUI);
+    }
+
     public void SpendActionPoints(int amount)
     {
         currentActionPoints -= amount;
+
+        if (currentActionPoints < 0)
+        {
+            currentActionPoints = 0;
+        }
+
         OnActionPointsChanged?.Invoke(currentActionPoints, maxActionPointsForUI);
     }
 
@@ -170,6 +207,7 @@ public class HeroActor : MonoBehaviour
                 currentActionPoints = 0;
                 maxActionPointsForUI = fighter.GetMaxFury();
                 break;
+
             case MageData mage:
                 currentActionPoints = mage.GetMaxManaAvaiable();
                 maxActionPointsForUI = mage.GetMaxManaAvaiable();

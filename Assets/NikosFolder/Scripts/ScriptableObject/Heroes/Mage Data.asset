@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3c822b8ee697b394c83eff42f6333a07, type: 3}
   m_Name: Mage Data
   m_EditorClassIdentifier: Assembly-CSharp::MageData
-  heroName: Salom
+  heroName: Immith, The goat slayer
   heroHealth: 80
   physicalResistance: 2
   magicalResistance: 2

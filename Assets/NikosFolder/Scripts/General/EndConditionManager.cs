@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -38,5 +39,13 @@ public class EndConditionManager : MonoBehaviour
         lastWinner = winner;
        SceneTransitionManager.instance.LoadNextScene();
         Debug.Log("<color=red>Match ended </color>");
+
+        StartCoroutine(WaitAndLoadScene());
+    }
+
+    private IEnumerator WaitAndLoadScene()
+    {
+        yield return new WaitForSeconds(2f);
+        SceneTransitionManager.instance.LoadNextScene();
     }
 }

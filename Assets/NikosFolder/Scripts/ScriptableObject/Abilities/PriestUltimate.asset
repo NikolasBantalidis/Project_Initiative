@@ -13,13 +13,12 @@ MonoBehaviour:
   m_Name: PriestUltimate
   m_EditorClassIdentifier: Assembly-CSharp::HealingAbilityData
   abilityName: Avatar of Divination
-  abilityDescription: Heals a lot of targets
+  abilityDescription: Heals a target for a huge amount requires 3 action points
   abilityIcon: {fileID: 21300000, guid: e429059f9aef8e34cac4cc51768ddf12, type: 3}
-  abilityRange: 4
+  abilityRange: 6
   allowedTargets: 1
   actionPointCost: 3
   isRangedAbility: 1
-  customRangePrefab: {fileID: 0}
-  visualScaleMultiplier: 1
+  customRangeSprite: {fileID: 0}
   minHeal: 20
   maxHeal: 40
