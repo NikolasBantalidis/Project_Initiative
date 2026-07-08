@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cf3d448ddf1a62742a62a3492fa61ce6, type: 3}
+  m_Name: MageBasicAbility 1
+  m_EditorClassIdentifier: Assembly-CSharp::AbilityData
+  abilityName: Fire Storm
+  abilityDescription: Range ability targets an area and deals 20-40 damage to all
+    enemys in the area
+  abilityIcon: {fileID: 21300000, guid: 9586e44ba92e1144bb60af74d0ff717c, type: 3}
+  abilityRange: 8
+  allowedTargets: 0
+  actionPointCost: 3
+  isRangedAbility: 1
+  customRangeSprite: {fileID: 0}
+  abilityEffects:
+  - {fileID: 11400000, guid: c2b672bf305d17041b9b851c2c295f7b, type: 2}

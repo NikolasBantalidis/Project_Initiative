@@ -22,8 +22,8 @@ MonoBehaviour:
   ownerId: 0
   heroTotalMovementSpeed: 10
   heroAbilities:
-  - {fileID: 11400000, guid: 8d9f69565cbd11f46a9d31ea3f8af17d, type: 2}
-  - {fileID: 11400000, guid: 5c4e8d02a17042649a1474d3347babc4, type: 2}
+  - {fileID: 11400000, guid: d24c3170916845346bf0d713c14ca05f, type: 2}
+  - {fileID: 11400000, guid: ac0a4af64aaef0a4d8cddcb85f4291c2, type: 2}
   attackBonus: 6
   maxManaAvaiable: 8
   manaRegeneration: 2

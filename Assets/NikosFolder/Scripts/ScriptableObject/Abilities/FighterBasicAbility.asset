@@ -9,17 +9,17 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e945abd831ea4284584f6efbdb336a86, type: 3}
-  m_Name: FighterAutoAttack
-  m_EditorClassIdentifier: Assembly-CSharp::DamageAbilityData
-  abilityName: Melee Attack
-  abilityDescription: Normal melee attack restores 1 fury point on hit
+  m_Script: {fileID: 11500000, guid: cf3d448ddf1a62742a62a3492fa61ce6, type: 3}
+  m_Name: FighterBasicAbility
+  m_EditorClassIdentifier: Assembly-CSharp::AbilityData
+  abilityName: Basic Attack
+  abilityDescription: A melee attack that on hit regenerates 1 action point and deals
+    1-10 damage.
   abilityIcon: {fileID: 21300000, guid: 0e1ab67eb67874542b1606233616c377, type: 3}
   abilityRange: 2
   allowedTargets: 0
   actionPointCost: 0
   isRangedAbility: 0
   customRangeSprite: {fileID: 0}
-  baseDamage: 10
-  damageType: 1
-  apGeneratedOnHit: 1
+  abilityEffects:
+  - {fileID: 11400000, guid: 5c1056dfc940004499ac7407b6403fd6, type: 2}

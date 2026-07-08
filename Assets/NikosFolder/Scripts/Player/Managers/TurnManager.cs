@@ -107,4 +107,13 @@ public class TurnManager : MonoBehaviour
             }
         }
     }
+
+    public void AddHeroToOrder(HeroActor revivedHero)
+    {
+        if (!finalTurnOrder.Contains(revivedHero))
+        {
+            finalTurnOrder.Add(revivedHero);
+            Debug.Log($"<color=cyan>{revivedHero.GetHeroData().GetHeroName()} was added back to the turn order!</color>");
+        }
+    }
 }

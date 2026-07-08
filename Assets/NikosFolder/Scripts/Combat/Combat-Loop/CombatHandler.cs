@@ -179,7 +179,7 @@ public class CombatHandler : MonoBehaviour
             currentActiveHero.GetHeroAnimatorManager().PlayAttack(abilityIndex);
         }
 
-        abilityToExecute.ExecuteAbilityEffect(currentActiveHero, targetActor);
+        abilityToExecute.ExecuteAbility(currentActiveHero, targetActor);
     }
 
     #endregion

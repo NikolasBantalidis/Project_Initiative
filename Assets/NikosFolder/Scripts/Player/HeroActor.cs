@@ -125,12 +125,14 @@ public class HeroActor : MonoBehaviour
             HeroRegistry.Register(playerCollider, this);
             Debug.Log($"<color=green>Registered:</color> {gameObject.name} successfully joined the Registry!");
             myHealth.OnDeath += HandleDeath;
+            myHealth.OnRevive += HandleRevive;
         }
     }
 
     private void OnDisable()
     {
         myHealth.OnDeath -= HandleDeath;
+        myHealth.OnRevive -= HandleRevive;
     }
 
 
@@ -186,9 +188,29 @@ public class HeroActor : MonoBehaviour
         {
             myInputHandler.enabled = false;
         }
-        if (childRenderer != null)
+    }
+
+    private void HandleRevive()
+    {
+        if (TurnManager.Instance != null)
         {
-            childRenderer.material = defaultWhiteMaterial;
+            TurnManager.Instance.AddHeroToOrder(this);
+        }
+        if (playerCollider != null)
+        {
+            playerCollider.enabled = true;
+        }
+        if (myHeroAnimatorManager != null)
+        {
+         myHeroAnimatorManager.PlayRevive();
+        }
+        if (movementScript != null)
+        {
+            movementScript.enabled = true;
+        }
+        if (myInputHandler != null)
+        {
+            myInputHandler.enabled = true;
         }
     }
 

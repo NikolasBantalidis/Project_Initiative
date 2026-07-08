@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cf3d448ddf1a62742a62a3492fa61ce6, type: 3}
+  m_Name: FighterUltimateDamageAbility
+  m_EditorClassIdentifier: Assembly-CSharp::AbilityData
+  abilityName: Ravage
+  abilityDescription: Ultimate Ability Costs 3 Action Points and deals between 50-70
+    damage
+  abilityIcon: {fileID: 21300000, guid: 7e029ccd4fa2a9d4c849194f47c7028f, type: 3}
+  abilityRange: 2
+  allowedTargets: 0
+  actionPointCost: 3
+  isRangedAbility: 0
+  customRangeSprite: {fileID: 0}
+  abilityEffects:
+  - {fileID: 11400000, guid: 6c5a98091d47a184cb7a9022b8975fe0, type: 2}

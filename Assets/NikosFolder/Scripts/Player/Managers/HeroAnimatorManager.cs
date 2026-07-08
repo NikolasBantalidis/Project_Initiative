@@ -10,6 +10,7 @@ public class HeroAnimatorManager : MonoBehaviour
     private readonly int damageHash = Animator.StringToHash("TakeDamage");
     private readonly int dodgeHash = Animator.StringToHash("Dodge");
     private readonly int dieHash = Animator.StringToHash("Death");
+    private readonly int reviveHash = Animator.StringToHash("Revive");
     private readonly int abilityIndexHash = Animator.StringToHash("AbilityIndex");
 
     public void SetRunning(bool isRunning)
@@ -49,5 +50,8 @@ public class HeroAnimatorManager : MonoBehaviour
     {
         if (animator != null) animator.SetTrigger(dieHash);
     }
-
+    public void PlayRevive()
+    {
+        if (animator != null) animator.SetTrigger(reviveHash);
+    }
 }

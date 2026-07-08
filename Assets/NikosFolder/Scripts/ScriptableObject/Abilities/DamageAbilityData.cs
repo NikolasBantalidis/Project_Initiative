@@ -1,13 +1,15 @@
+
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "New Damage Ability", menuName = "Scriptable Objects/Abilities/Damage Ability")]
-public class DamageAbilityData : AbilityData
+[CreateAssetMenu(fileName = "New Damage Effect", menuName = "Scriptable Objects/Effects/Damage Effect")]
+public class DamageAbilityData : AbilityEffect
 {
-    [SerializeField] private float baseDamage = 10f;
+    [SerializeField] private int minDamage = 1;
+    [SerializeField] private int maxDamage = 10;
     [SerializeField] private AbilityDamageType damageType;
     [SerializeField] private int apGeneratedOnHit = 0;
 
-    public override void ExecuteAbilityEffect(HeroActor caster, HeroActor target)
+    public override void ApplyEffect(HeroActor caster, HeroActor target)
     {
         HealthManager targetHealth = target.GetMyHealth();
         if (targetHealth == null) return;
@@ -18,11 +20,13 @@ public class DamageAbilityData : AbilityData
 
         int pityBonus = caster.GetConsecutiveMisses() * 3;
         int totalHitScore = d20Roll + attackerBonus + pityBonus;
+        int damageRoll = Random.Range(minDamage, maxDamage + 1);
+        float finalDamage = damageRoll;
 
         if (d20Roll == 20)
         {
             caster.ResetMisses();
-            float critDamage = baseDamage * 2f;
+            float critDamage = finalDamage * 2f;
             targetHealth.TakeDamage(critDamage, damageType);
             if (targetHealth.GetCurrentHealth() > 0)
             {
@@ -36,13 +40,13 @@ public class DamageAbilityData : AbilityData
         else if (totalHitScore >= targetAC)
         {
             caster.ResetMisses();
-            targetHealth.TakeDamage(baseDamage, damageType);
+            targetHealth.TakeDamage(finalDamage, damageType);
             if (targetHealth.GetCurrentHealth() > 0)
             {
                 if (target.GetHeroAnimatorManager() != null) target.GetHeroAnimatorManager().PlayTakeDamage();
             }
             if (apGeneratedOnHit > 0) caster.GainActionPoints(apGeneratedOnHit);
-            string log = $"hit for <color=#FFA500>{baseDamage} damage</color>";
+            string log = $"hit for <color=#FFA500>{finalDamage} damage</color>";
             CombatChatManagerScript.Instance.AddCombatLog(caster.GetOwnerID(), caster.GetHeroData().GetHeroName(), target.GetOwnerID(), target.GetHeroData().GetHeroName(), log);
         }
         else

@@ -22,7 +22,7 @@ MonoBehaviour:
   ownerId: 0
   heroTotalMovementSpeed: 20
   heroAbilities:
-  - {fileID: 11400000, guid: 241d0f5568dc8574daf18e6b4f342f62, type: 2}
-  - {fileID: 11400000, guid: b5403b2b46f934e4592cabdf2ef9213d, type: 2}
+  - {fileID: 11400000, guid: cd14a2a1bc4187a4aa88a410a108e238, type: 2}
+  - {fileID: 11400000, guid: 7adbe2de5aff2234ab7cd4e459da371e, type: 2}
   attackBonus: 5
   maxFury: 10

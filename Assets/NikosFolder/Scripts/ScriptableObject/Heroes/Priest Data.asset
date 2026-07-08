@@ -22,8 +22,8 @@ MonoBehaviour:
   ownerId: 0
   heroTotalMovementSpeed: 25
   heroAbilities:
-  - {fileID: 11400000, guid: 220f55ec1eb8a3e4a97b499dbf65007f, type: 2}
-  - {fileID: 11400000, guid: 90aff944630003e47a044bb5670ffe46, type: 2}
+  - {fileID: 11400000, guid: 65e1259d34dc4e34d90faa08ccc79d1f, type: 2}
+  - {fileID: 11400000, guid: a60df520f76afc940a760db02e1b6d8a, type: 2}
   attackBonus: 0
   maxDevotionCounters: 10
   devotionRegeneration: 1

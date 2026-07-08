@@ -6,6 +6,7 @@ public class HealthManager : MonoBehaviour
 {
     public event Action<float,float> OnHealthChange;
     public event Action OnDeath;
+    public event Action OnRevive;
 
     #region Private Variables
     private Dictionary<AbilityDamageType,float> resistances = new Dictionary<AbilityDamageType,float>();
@@ -60,6 +61,21 @@ public class HealthManager : MonoBehaviour
             currentHeroHealth = maxHeroHealth;
         }
         OnHealthChange?.Invoke(currentHeroHealth, maxHeroHealth);
+    }
+
+    public void RevivePlayerAmount(float amount)
+    {
+        if (currentHeroHealth > 0) return;
+
+        currentHeroHealth = amount;
+        if (currentHeroHealth > maxHeroHealth)
+        {
+            currentHeroHealth = maxHeroHealth;
+        }
+
+        OnHealthChange?.Invoke(currentHeroHealth, maxHeroHealth);
+
+        OnRevive?.Invoke();
     }
 
 }

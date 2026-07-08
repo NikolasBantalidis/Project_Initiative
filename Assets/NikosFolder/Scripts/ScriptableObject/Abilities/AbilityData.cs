@@ -1,7 +1,9 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
-public abstract class AbilityData : ScriptableObject
+[CreateAssetMenu(fileName = "New Master Ability", menuName = "Scriptable Objects/Abilities/Master Ability")]
+public  class AbilityData : ScriptableObject
 {
     #region Private Variables
     [SerializeField] private string abilityName;
@@ -12,6 +14,7 @@ public abstract class AbilityData : ScriptableObject
     [SerializeField] private int actionPointCost;
     [SerializeField] private bool isRangedAbility;
     [SerializeField] private Sprite customRangeSprite;
+    [SerializeField] private List<AbilityEffect> abilityEffects = new List<AbilityEffect>();
     #endregion
 
     #region Public Getters
@@ -25,5 +28,14 @@ public abstract class AbilityData : ScriptableObject
     public Sprite GetCustomRangeSprite() => customRangeSprite;
     #endregion
 
-    public abstract void ExecuteAbilityEffect(HeroActor caster, HeroActor target);
+    public void ExecuteAbility(HeroActor caster, HeroActor target)
+    {
+        foreach (AbilityEffect effect in abilityEffects)
+        {
+            if (effect != null)
+            {
+                effect.ApplyEffect(caster, target);
+            }
+        }
+    }
 }
