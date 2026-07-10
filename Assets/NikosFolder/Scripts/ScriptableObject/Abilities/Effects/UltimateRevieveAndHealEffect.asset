@@ -15,3 +15,11 @@ MonoBehaviour:
   minHeal: 10
   maxHeal: 30
   canRevive: 1
+  vfxData:
+    castingVfx: {fileID: 0}
+    castDelay: 0.3
+    projectilePrefab: {fileID: 0}
+    projectileSpeed: 10
+    impactDelay: 0.5
+    impactVfxPrefab: {fileID: 1233254026376546, guid: b6ac78dbb6751514392e2f44f82cc21f, type: 3}
+    missVfxPrefab: {fileID: 0}

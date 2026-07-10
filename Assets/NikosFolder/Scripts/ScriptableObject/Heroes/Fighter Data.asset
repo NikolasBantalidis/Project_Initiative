@@ -13,14 +13,14 @@ MonoBehaviour:
   m_Name: Fighter Data
   m_EditorClassIdentifier: Assembly-CSharp::FighterData
   heroName: Ragmar
-  heroHealth: 140
+  heroHealth: 120
   physicalResistance: 10
   magicalResistance: 10
   iniative: 3
   armourClass: 17
   heroPrefab: {fileID: 239754527332066540, guid: 7339b7168c0427a4eab6a6da0f6a93e9, type: 3}
   ownerId: 0
-  heroTotalMovementSpeed: 20
+  heroTotalMovementSpeed: 40
   heroAbilities:
   - {fileID: 11400000, guid: cd14a2a1bc4187a4aa88a410a108e238, type: 2}
   - {fileID: 11400000, guid: 7adbe2de5aff2234ab7cd4e459da371e, type: 2}

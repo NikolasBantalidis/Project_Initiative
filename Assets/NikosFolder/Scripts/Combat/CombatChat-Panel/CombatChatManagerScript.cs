@@ -18,6 +18,7 @@ public class CombatChatManagerScript : MonoBehaviour
        Instance = this;
     }
 
+    // Add a combat log message to the chat panel
     public void AddCombatLog(PlayerIDs attackerID, string attackerName, PlayerIDs targetID, string targetName, string actionText)
     {
         CombatChatMessageUI newMessage = Instantiate(chatMessagePrefab, chatContainer);
@@ -35,4 +36,24 @@ public class CombatChatManagerScript : MonoBehaviour
             chatScrollRect.verticalNormalizedPosition = 0f; 
         }
     }
+
+    // Overloaded method for logs without a target
+    public void AddCombatLog(PlayerIDs attackerID, string attackerName, string actionText)
+    {
+        CombatChatMessageUI newMessage = Instantiate(chatMessagePrefab, chatContainer);
+        newMessage.BuildLogMessage(attackerID, attackerName,actionText);
+        messageQueue.Enqueue(newMessage);
+
+        if (messageQueue.Count > maxMessages)
+        {
+            CombatChatMessageUI oldestMessage = messageQueue.Dequeue();
+            Destroy(oldestMessage.gameObject);
+        }
+        Canvas.ForceUpdateCanvases();
+        if (chatScrollRect != null)
+        {
+            chatScrollRect.verticalNormalizedPosition = 0f;
+        }
+    }
+
 }

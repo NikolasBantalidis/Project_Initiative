@@ -19,6 +19,7 @@ public class HeroActor : MonoBehaviour
     [SerializeField] private PlayerMovement myMovement;
     [SerializeField] private HeroAnimatorManager myHeroAnimatorManager;
     [SerializeField] private HeroColorizer myColorizer;
+    [SerializeField] private Transform handCastPoint;
 
     private bool isMyTurn = false;
     private int currentActionPoints;
@@ -39,6 +40,7 @@ public class HeroActor : MonoBehaviour
     public int GetMaxAP() => maxActionPointsForUI;
     public HeroAnimatorManager GetHeroAnimatorManager() => myHeroAnimatorManager;
     public int GetConsecutiveMisses() => consecutiveMisses;
+    public Transform GetHandCastPoint() => handCastPoint != null ? handCastPoint : transform;
     #endregion
 
     #region Methods
@@ -170,11 +172,7 @@ public class HeroActor : MonoBehaviour
         if (TurnManager.Instance != null)
         {
             TurnManager.Instance.RemoveHeroFromOrder(this);
-        } 
-        if (playerCollider != null)
-        {
-            playerCollider.enabled = false;
-        }
+        }   
         if (myHeroAnimatorManager != null)
         {
             myHeroAnimatorManager.PlayDeath();
@@ -195,10 +193,6 @@ public class HeroActor : MonoBehaviour
         if (TurnManager.Instance != null)
         {
             TurnManager.Instance.AddHeroToOrder(this);
-        }
-        if (playerCollider != null)
-        {
-            playerCollider.enabled = true;
         }
         if (myHeroAnimatorManager != null)
         {

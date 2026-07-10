@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: cf3d448ddf1a62742a62a3492fa61ce6, type: 3}
-  m_Name: MageBasicAbility 1
+  m_Name: UltimateMageAbility
   m_EditorClassIdentifier: Assembly-CSharp::AbilityData
   abilityName: Fire Storm
   abilityDescription: Range ability targets an area and deals 20-40 damage to all
@@ -18,8 +18,9 @@ MonoBehaviour:
   abilityIcon: {fileID: 21300000, guid: 9586e44ba92e1144bb60af74d0ff717c, type: 3}
   abilityRange: 8
   allowedTargets: 0
+  targetType: 2
   actionPointCost: 3
   isRangedAbility: 1
-  customRangeSprite: {fileID: 0}
+  customRangeSprite: {fileID: 21300000, guid: 946dc753e2e9e25498a246b712f04505, type: 3}
   abilityEffects:
-  - {fileID: 11400000, guid: c2b672bf305d17041b9b851c2c295f7b, type: 2}
+  - {fileID: 11400000, guid: 6798d8b42b3ecb4469ea5b2e050b4e42, type: 2}
