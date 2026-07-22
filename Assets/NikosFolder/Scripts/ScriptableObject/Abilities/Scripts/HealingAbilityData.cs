@@ -12,6 +12,12 @@ public class HealingAbilityData : AbilityEffect
     [SerializeField] private AbilityVfxData vfxData;
     #endregion
 
+    #region Public Getters
+    public bool GetCanRevive() => canRevive;
+    #endregion
+
+
+    #region Methods
     //Applies the healing effect to the target, considering whether the target is dead and if revival is allowed.
     public override void ApplyEffect(HeroActor caster, HeroActor target, Vector3 targetPosition)
     {
@@ -20,12 +26,6 @@ public class HealingAbilityData : AbilityEffect
         {
             bool isTargetDead = targetHealth.GetCurrentHealth() <= 0;
             if (isTargetDead && !canRevive) return;
-
-            if (caster.GetHeroAnimatorManager() != null)
-            {
-                caster.GetHeroAnimatorManager().SetLoading(false);
-                caster.GetHeroAnimatorManager().PlayAttack();
-            }
             int healRoll = UnityEngine.Random.Range(minHeal, maxHeal + 1);
             float finalHeal = healRoll;
 
@@ -53,6 +53,7 @@ public class HealingAbilityData : AbilityEffect
         }
     }
 
+    /// Coroutine to handle the casting and projectile sequence, including visual effects and payload execution.
     private IEnumerator LaunchSequence(HeroActor caster, Vector3 endPos, GameObject impactVFX, Action payload)
     {
         Transform castPoint = caster.GetHandCastPoint();
@@ -80,4 +81,5 @@ public class HealingAbilityData : AbilityEffect
             payload.Invoke();
         }
     }
+    #endregion
 }

@@ -222,8 +222,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 195693cd811e9424f826ee2cca0ae4a2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PathVisualizer
-  pathNodePrefab: {fileID: 4561000258275532355, guid: 933f052acc81d5f4d973ccb8f6d199bd, type: 3}
-  spacing: 0.5
+  pathNodePrefab: {fileID: 198563236803704106, guid: cd89c56a1fcd0534a946f51a4cf9e51b, type: 3}
+  spacing: 1.5
+  verticalOffset: 0.2
   agent: {fileID: 929370215828875250}
 --- !u!1 &239754527332066540
 GameObject:
@@ -285,6 +286,7 @@ MonoBehaviour:
   myMovement: {fileID: 4711519279599003757}
   myHeroAnimatorManager: {fileID: 1210582960505757007}
   myColorizer: {fileID: 3213163478301739701}
+  handCastPoint: {fileID: 0}
 --- !u!114 &4711519279599003757
 MonoBehaviour:
   m_ObjectHideFlags: 0

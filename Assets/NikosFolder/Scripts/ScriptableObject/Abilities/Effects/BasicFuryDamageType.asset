@@ -16,3 +16,14 @@ MonoBehaviour:
   maxDamage: 10
   damageType: 1
   apGeneratedOnHit: 1
+  vfxData:
+    castingVfx: {fileID: 1652400581503036, guid: 1f8b293f4d55bbc418cffe1b7505d6ed, type: 3}
+    castDelay: 1
+    projectilePrefab: {fileID: 0}
+    projectileSpeed: 10
+    impactDelay: 0
+    impactVfxPrefab: {fileID: 1489431029902184, guid: 4430919f14c50f84085d287cbcb2c30e, type: 3}
+    missVfxPrefab: {fileID: 1869712184636158, guid: 3b6cfde4f3deb8d4c9146d2e65ed12e4, type: 3}
+  playCastingVfxOnTarget: 1
+  targetVfxOffset: {x: 0, y: 0.5, z: 0}
+  preCastVfxDelay: 1

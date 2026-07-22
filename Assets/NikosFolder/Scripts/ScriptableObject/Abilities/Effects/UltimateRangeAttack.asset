@@ -24,6 +24,6 @@ MonoBehaviour:
     castDelay: 0.3
     projectilePrefab: {fileID: 2482454266765344999, guid: d9c1fac1f620ebd4f9e47ef7b9ca6bca, type: 3}
     projectileSpeed: 10
-    impactDelay: 0.5
-    impactVfxPrefab: {fileID: 1489431029902184, guid: 4430919f14c50f84085d287cbcb2c30e, type: 3}
-    missVfxPrefab: {fileID: 0}
+    impactDelay: 1.5
+    impactVfxPrefab: {fileID: 1259762591101698, guid: d9c1fac1f620ebd4f9e47ef7b9ca6bca, type: 3}
+    missVfxPrefab: {fileID: 1869712184636158, guid: 3b6cfde4f3deb8d4c9146d2e65ed12e4, type: 3}

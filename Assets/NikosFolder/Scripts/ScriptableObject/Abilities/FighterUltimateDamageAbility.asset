@@ -18,8 +18,11 @@ MonoBehaviour:
   abilityIcon: {fileID: 21300000, guid: 7e029ccd4fa2a9d4c849194f47c7028f, type: 3}
   abilityRange: 2
   allowedTargets: 0
+  targetType: 0
   actionPointCost: 3
   isRangedAbility: 0
   customRangeSprite: {fileID: 0}
+  animationType: 0
   abilityEffects:
   - {fileID: 11400000, guid: 6c5a98091d47a184cb7a9022b8975fe0, type: 2}
+  animationIndex: 1

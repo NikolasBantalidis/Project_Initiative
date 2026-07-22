@@ -244,7 +244,6 @@ public class CombatHandler : MonoBehaviour
             return;
         }
 
-        currentActiveHero.SpendActionPoints(cost);
         hasAttackedThisTurn = true;
 
         int abilityIndex = activeAbilities.IndexOf(abilityToExecute);
