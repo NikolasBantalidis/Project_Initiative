@@ -30,7 +30,7 @@ public class TimerManager:MonoBehaviour
     {
         Instance = this;
 
-        //Here i am going to add an "override" that changes the timer from the options panel and it transfers the timer float here 
+        
 
     }
 
@@ -39,7 +39,7 @@ public class TimerManager:MonoBehaviour
     public void StartTimer(float time)
     {
         StopTimer();
-        totalTimer = time; // for now this is like that because i havent made the options accesiblity stuff yet :0 karkinos
+        totalTimer = time; 
         currentTimer = totalTimer;
         OnTimerTicked?.Invoke(currentTimer);
         startTurnTimer = StartCoroutine(StartTurnTimerNumerator());
@@ -60,7 +60,6 @@ public class TimerManager:MonoBehaviour
     {
         while(currentTimer > 0)   
         { 
-            //Debug.Log($"Time Remaining For Turn : {currentTimer}");
             yield return new WaitForSeconds(1);
             currentTimer -= 1;
             OnTimerTicked?.Invoke(currentTimer);

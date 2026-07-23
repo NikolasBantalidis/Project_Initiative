@@ -8,6 +8,7 @@ public enum PlayerIDs
     Player2,
 }
 
+//This class is used to store the selected heroes for each player
 public class PlayerRoster
 {
     [SerializeField] private PlayerIDs playerID;
@@ -36,6 +37,7 @@ public class PlayerRoster
 
 }
 
+// This class is a singleton that manages the party roster for each player
 public class PartySaver : MonoBehaviour
 {
     public static PartySaver Instance;
@@ -50,7 +52,7 @@ public class PartySaver : MonoBehaviour
         {
             Instance = this;
             DontDestroyOnLoad(gameObject);
-            SetUpMatch(2);  // this for now hard coded
+            SetUpMatch(2);  
         }
         else
         {
