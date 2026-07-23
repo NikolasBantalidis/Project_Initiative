@@ -188,6 +188,7 @@ public class HeroActor : MonoBehaviour
         }
     }
 
+    //Handles the revival of the hero, re-enabling movement and input, and adding the hero back to the turn order.
     private void HandleRevive()
     {
         if (TurnManager.Instance != null)
